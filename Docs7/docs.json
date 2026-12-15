@@ -5,10 +5,27 @@
     "primary": "#16A34A"
   },
   "navigation": {
-    "groups": [
+    "anchors": [
       {
-        "group": "Guide",
-        "pages": ["index"]
+        "anchor": "Untitled Anchor",
+        "products": [
+          {
+            "product": "111",
+            "tabs": [
+              {
+                "tab": "Untitled Tab",
+                "groups": [
+                  {
+                    "group": "Guide",
+                    "pages": [
+                      "index"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   }
