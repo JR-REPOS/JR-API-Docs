@@ -1,3 +1,3 @@
-<a href="/">← Back to index</a>
+<a href="GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
 
 <!-- Placeholder for structured-output.md -->

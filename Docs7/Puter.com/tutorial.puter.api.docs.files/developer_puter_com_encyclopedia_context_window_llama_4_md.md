@@ -1,3 +1,3 @@
-<a href="/">← Back to index</a>
+<a href="Puter.com/docs.puter.sitemap">← Back to Puter.com</a>
 
 Not found
