@@ -1,4 +1,4 @@
-<a href="GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
+<a href="/GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
 
 # Access Google AI Studio with your Workspace account
 

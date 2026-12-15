@@ -68,7 +68,7 @@ docs7 dev
 
 Source: https://context7.com/docs/docs7/components/examples
 
-Wrap code fences in <RequestExample> or <ResponseExample> to pin API examples beside page content. The example shows a cURL request and a JSON 200 response.
+Wrap code fences in `<RequestExample>` or `<ResponseExample>` to pin API examples beside page content. The example shows a cURL request and a JSON 200 response.
 
 ```mdx
 <RequestExample>

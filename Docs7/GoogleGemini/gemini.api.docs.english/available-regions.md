@@ -1,4 +1,4 @@
-<a href="GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
+<a href="/GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
 
 [ข้ามไปที่เนื้อหาหลัก](https://ai.google.dev/gemini-api/docs/available-regions?hl=th#main-content)
 

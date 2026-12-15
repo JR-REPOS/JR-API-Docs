@@ -1,4 +1,4 @@
-<a href="GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
+<a href="/GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
 
 # Safety Guidance for Gemini API
 

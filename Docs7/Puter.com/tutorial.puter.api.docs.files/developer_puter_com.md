@@ -1,4 +1,4 @@
-<a href="Puter.com/docs.puter.sitemap">← Back to Puter.com</a>
+<a href="/Puter.com/docs.puter.sitemap">← Back to Puter.com</a>
 
 # Serverless Auth, Cloud, and AI
 

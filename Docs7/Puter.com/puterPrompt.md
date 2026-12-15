@@ -1,4 +1,4 @@
-<a href="Puter.com/docs.puter.sitemap">← Back to Puter.com</a>
+<a href="/Puter.com/docs.puter.sitemap">← Back to Puter.com</a>
 
 
 IMPORTANT: This file contains the concatenated documentation for puter.js, a JavaScript SDK for the Puter Web OS. Use this documentation to answer questions about puter.js, its features, usage, and APIs. 
