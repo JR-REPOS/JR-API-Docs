@@ -1,84 +1,75 @@
-<a href="/GoogleGemini/gemini_api_docs_sitemap">← Back to Google Gemini</a>
+<a href="/">← Home</a>
 
 ## gemini_api_docs_sitemap.md
 
-
-```
 ## Quickstart
 
-/gemini-api/docs/quickstart
-/gemini-api/docs/api-key
-/gemini-api/docs/libraries
-/gemini-api/docs/openai
-
+- [quickstart](/GoogleGemini/gemini.api.docs.english/quickstart)
+- [api-key](/GoogleGemini/gemini.api.docs.english/api-key)
+- [libraries](/GoogleGemini/gemini.api.docs.english/libraries)
+- [openai](/GoogleGemini/gemini.api.docs.english/openai)
 
 ## Models
 
-/gemini-api/docs/models
-/gemini-api/docs/pricing
-/gemini-api/docs/rate-limits
-/gemini-api/docs/billing
+- [models](/GoogleGemini/gemini.api.docs.english/models)
+- [pricing](/GoogleGemini/gemini.api.docs.english/pricing)
+- [rate-limits](/GoogleGemini/gemini.api.docs.english/rate-limits)
+- [billing](/GoogleGemini/gemini.api.docs.english/billing)
 
 ## Model Capabilities
 
-/gemini-api/docs/text-generation
-/gemini-api/docs/image-generation
-/gemini-api/docs/video
-/gemini-api/docs/long-context
-/gemini-api/docs/structured-output
-/gemini-api/docs/thinking
-/gemini-api/docs/function-calling
-/gemini-api/docs/document-processing
-/gemini-api/docs/image-understanding
-/gemini-api/docs/video-understanding
-/gemini-api/docs/audio
-/gemini-api/docs/code-execution
+- [text-generation](/GoogleGemini/gemini.api.docs.english/text-generation)
+- [image-generation](/GoogleGemini/gemini.api.docs.english/image-generation)
+- [video](/GoogleGemini/gemini.api.docs.english/video)
+- [long-context](/GoogleGemini/gemini.api.docs.english/long-context)
+- [structured-output](/GoogleGemini/gemini.api.docs.english/structured-output)
+- [thinking](/GoogleGemini/gemini.api.docs.english/thinking)
+- [function-calling](/GoogleGemini/gemini.api.docs.english/function-calling)
+- [document-processing](/GoogleGemini/gemini.api.docs.english/document-processing)
+- [image-understanding](/GoogleGemini/gemini.api.docs.english/image-understanding)
+- [video-understanding](/GoogleGemini/gemini.api.docs.english/video-understanding)
+- [audio](/GoogleGemini/gemini.api.docs.english/audio)
+- [code-execution](/GoogleGemini/gemini.api.docs.english/code-execution)
 
- Grounding with Google Search
-  |
-  |= /gemini-api/docs/grounding
-  |= /gemini-api/docs/grounding/search-suggestions
+### Grounding with Google Search
 
+- [grounding](/GoogleGemini/gemini.api.docs.english/grounding)
+- [grounding/search-suggestions](/GoogleGemini/gemini.api.docs.english/grounding-search-suggestions)
 
 ## Guides
 
-/gemini-api/docs/prompting-strategies
-/gemini-api/docs/live
-/gemini-api/docs/caching
-/gemini-api/docs/files
-/gemini-api/docs/tokens
+- [prompting-strategies](/GoogleGemini/gemini.api.docs.english/prompting-strategies)
+- [live](/GoogleGemini/gemini.api.docs.english/live)
+- [caching](/GoogleGemini/gemini.api.docs.english/caching)
+- [files](/GoogleGemini/gemini.api.docs.english/files)
+- [tokens](/GoogleGemini/gemini.api.docs.english/tokens)
+- [embeddings](/GoogleGemini/gemini.api.docs.english/embeddings)
 
--Fine-tuning
-  |
-  |=/gemini-api/docs/model-tuning
-  |=/gemini-api/docs/model-tuning/tutorial
+### Fine-tuning
 
-/gemini-api/docs/embeddings
+- [model-tuning](/GoogleGemini/gemini.api.docs.english/model-tuning)
+- [model-tuning/tutorial](/GoogleGemini/gemini.api.docs.english/model-tuning-tutorial)
 
--Safety
-  |
-  |=/gemini-api/docs/safety-settings
-  |=/gemini-api/docs/safety-guidance
+### Safety
 
--Additional resources  
-  |
-  |=/gemini-api/docs/migrate
-  |=/gemini-api/docs/ai-studio-quickstart
-  |=/gemini-api/docs/learnlm
-  |=/gemini-api/docs/migrate-to-cloud
-  |=/gemini-api/docs/oauth
-  |=/gemini-api/docs/troubleshoot-ai-studio
-  |=/gemini-api/docs/workspace
-  
+- [safety-settings](/GoogleGemini/gemini.api.docs.english/safety-settings)
+- [safety-guidance](/GoogleGemini/gemini.api.docs.english/safety-guidance)
+
+### Additional resources
+
+- [migrate](/GoogleGemini/gemini.api.docs.english/migrate)
+- [ai-studio-quickstart](/GoogleGemini/gemini.api.docs.english/ai-studio-quickstart)
+- [learnlm](/GoogleGemini/gemini.api.docs.english/learnlm)
+- [migrate-to-cloud](/GoogleGemini/gemini.api.docs.english/migrate-to-cloud)
+- [oauth](/GoogleGemini/gemini.api.docs.english/oauth)
+- [troubleshoot-ai-studio](/GoogleGemini/gemini.api.docs.english/troubleshoot-ai-studio)
+- [workspace](/GoogleGemini/gemini.api.docs.english/workspace)
+
 ## Resources
 
-/gemini-api/docs/changelog
-/gemini-api/docs/troubleshooting
-/gemini-api/docs/gemini-for-research
-/gemini-api/terms
-/gemini-api/docs/available-regions
-/gemini-api/docs/usage-policies
-
-```
-
-
+- [changelog](/GoogleGemini/gemini.api.docs.english/changelog)
+- [troubleshooting](/GoogleGemini/gemini.api.docs.english/troubleshooting)
+- [gemini-for-research](/GoogleGemini/gemini.api.docs.english/gemini-for-research)
+- [terms](/GoogleGemini/gemini.api.docs.english/terms)
+- [available-regions](/GoogleGemini/gemini.api.docs.english/available-regions)
+- [usage-policies](/GoogleGemini/gemini.api.docs.english/usage-policies)

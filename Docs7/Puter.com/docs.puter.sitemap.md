@@ -1,125 +1,135 @@
-<a href="/Puter.com/docs.puter.sitemap">← Back to Puter.com</a>
+<a href="/">← Home</a>
 
-##https://docs.puter.com/ ##
+## https://docs.puter.com/
 
-```
-* Getting Started 
-Introduction
-Getting Started
-Examples
-Security and Permissions
-User Pays Model
+### [Getting Started](/Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_getting_started_with_puterjs)
 
-* AI
-chat(),
-txt2img(),
-img2txt()
-txt2speech()
+- Introduction
+- Getting Started
+- Examples
+- Security and Permissions
+- User Pays Model
 
-* Cloud Storage
-write()
-read()
-mkdir()
-readdir()
-rename()
-copy()
-move()
-stat()
-delete()
-upload()
+### [AI](/Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_gemini_api)
 
-* Key-Value Store
-set()
-get()
-incr()
-decr()
-del()
-list()
-flush()
+- chat()
+- txt2img()
+- img2txt()
+- txt2speech()
 
-* Hosting
-create()
-list()
-delete()
-update()
-get()
+### [Cloud Storage](/Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_upload_to_your_website_for_free)
 
-* Auth
-signIn()
-signOut()
-isSignedIn()
-getUser()
+- write()
+- read()
+- mkdir()
+- readdir()
+- rename()
+- copy()
+- move()
+- stat()
+- delete()
+- upload()
 
-* Perms
-grantUser()
-grantGroup()
-grantApp()
-grantAppAnyUser()
-grantOrigin()
-revokeUser()
-revokeGroup()
-revokeApp()
-revokeAppAnyUser()
-revokeOrigin()
+### [Key-Value Store](/Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_a_cloud_key_value_store_to_your_app_a_free_alternative_to_dynamodb)
 
-* Threads
-create()
-get()
-edit()
-delete()
-list()
-subscribe()
+- set()
+- get()
+- incr()
+- decr()
+- del()
+- list()
+- flush()
 
-* Apps
-create()
-list()
-delete()
-update()
-get()
+### [Hosting](/Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_serverless_ai_forever_free_for_developers)
 
-* UI
-authenticateWithPuter()
-alert()GUI
-prompt()GUI
-createWindow()GUI
-exit()GUI
-launchApp()GUI
-parentApp()GUI
-setMenubar()GUI
-on()GUI
-onLaunchedWithItems()GUI
-wasLaunchedWithItems()GUI
-onWindowClose()GUI
-setWindowHeight()GUI
-setWindowPosition()GUI
-setWindowSize()GUI
-setWindowTitle()GUI
-setWindowWidth()GUI
-setWindowX()GUI
-setWindowY()GUI
-showOpenFilePicker()
-showSaveFilePicker()
-showDirectoryPicker()
-showColorPicker()GUI
-showFontPicker()GUI
-socialShare()GUI
+- create()
+- list()
+- delete()
+- update()
+- get()
 
-* Drivers
-call
-call("ipgeo", )
-call("newsdata", )
-call("weather", )
+### [Auth](/Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_auth_api)
 
-* Utilities
-appID
-env
-print()
-randName()
- 
-* Objects
-AppConnection
-App
-FSItem
-Subdomain
+- signIn()
+- signOut()
+- isSignedIn()
+- getUser()
 
-111
+### [Perms](/Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_auth_api)
+
+- grantUser()
+- grantGroup()
+- grantApp()
+- grantAppAnyUser()
+- grantOrigin()
+- revokeUser()
+- revokeGroup()
+- revokeApp()
+- revokeAppAnyUser()
+- revokeOrigin()
+
+### [Threads](/Puter.com/tutorials.puter.sitemap)
+
+- create()
+- get()
+- edit()
+- delete()
+- list()
+- subscribe()
+
+### [Apps](/Puter.com/tutorials.puter.sitemap)
+
+- create()
+- list()
+- delete()
+- update()
+- get()
+
+### [UI](/Puter.com/tutorials.puter.sitemap)
+
+- authenticateWithPuter()
+- alert() GUI
+- prompt() GUI
+- createWindow() GUI
+- exit() GUI
+- launchApp() GUI
+- parentApp() GUI
+- setMenubar() GUI
+- on() GUI
+- onLaunchedWithItems() GUI
+- wasLaunchedWithItems() GUI
+- onWindowClose() GUI
+- setWindowHeight() GUI
+- setWindowPosition() GUI
+- setWindowSize() GUI
+- setWindowTitle() GUI
+- setWindowWidth() GUI
+- setWindowX() GUI
+- setWindowY() GUI
+- showOpenFilePicker()
+- showSaveFilePicker()
+- showDirectoryPicker()
+- showColorPicker() GUI
+- showFontPicker() GUI
+- socialShare() GUI
+
+### [Drivers](/Puter.com/tutorials.puter.sitemap)
+
+- call
+- call("ipgeo")
+- call("newsdata")
+- call("weather")
+
+### [Utilities](/Puter.com/tutorials.puter.sitemap)
+
+- appID
+- env
+- print()
+- randName()
+
+### [Objects](/Puter.com/tutorials.puter.sitemap)
+
+- AppConnection
+- App
+- FSItem
+- Subdomain
