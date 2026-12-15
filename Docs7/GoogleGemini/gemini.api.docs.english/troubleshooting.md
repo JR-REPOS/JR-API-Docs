@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Troubleshooting guide
 
 Use this guide to help you diagnose and resolve common issues that arise when you call the Gemini API. You may encounter issues from either the Gemini API backend service or the client SDKs. Our client SDKs are open sourced in the following repositories:

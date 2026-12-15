@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Use Google Search Suggestions
 
 To use Grounding with Google Search, you must enable Google Search Suggestions, which help users find search results corresponding to a grounded response.

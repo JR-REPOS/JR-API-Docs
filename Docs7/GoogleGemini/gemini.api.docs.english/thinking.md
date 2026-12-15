@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Gemini Thinking
 
 The Gemini 2.5 series models use an internal "thinking process" during response generation. This process contributes to their improved reasoning capabilities and helps them use multi-step planning to solve complex tasks. This makes these models especially good at coding, advanced mathematics, data analysis, and other tasks that require planning or thinking.

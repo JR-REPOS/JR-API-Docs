@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Serverless Auth, Cloud, and AI
 
 Puter.js provides authentication, cloud storage, database, OpenAI, Claude, Llama, and more,

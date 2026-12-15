@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Files API
 
 The Gemini family of artificial intelligence (AI) models is built to handle various types of input data, including text, images, and audio. Since these models can handle more than one type or _mode_ of data, the Gemini models are called _multimodal models_ or explained as having _multimodal capabilities_.

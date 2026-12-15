@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Code execution
 
 The Gemini API provides a code execution tool that enables the model to generate and run Python code. The model can then learn iteratively from the code execution results until it arrives at a final output. You can use code execution to build applications that benefit from code-based reasoning. For example, you can use code execution to solve equations or process text. You can also use the [libraries](#supported-libraries) included in the code execution environment to perform more specialized tasks.

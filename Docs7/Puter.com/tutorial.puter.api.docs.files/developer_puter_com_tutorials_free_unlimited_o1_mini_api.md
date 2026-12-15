@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 ## [Tutorials](https://developer.puter.com/tutorials/)
 
 # Free, Unlimited o1-mini API

@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # API Keys
 
 ## Get started with API keys

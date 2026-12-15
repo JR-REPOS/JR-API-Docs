@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Prompting Strategies for Gemini
 
 ## Core Principles

@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 
 ## DragSelect CSS Classes
 [Skip to main content](https://dragselect.com/docs/API/CSS-Classes#__docusaurus_skipToContent_fallback)

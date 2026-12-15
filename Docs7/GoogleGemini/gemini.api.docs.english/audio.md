@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Audio understanding
 
 Gemini can analyze and understand audio input, enabling use cases like the following:

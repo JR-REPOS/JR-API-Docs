@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Puter.js Tutorials
 
 [**Getting started with Puter.js** AuthAICloud StorageDatabase](https://developer.puter.com/tutorials/getting-started-with-puterjs)

@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 ## [Tutorials](https://developer.puter.com/tutorials/)
 
 # Add Key-Value Store to Your App: A Free Alternative to DynamoDB

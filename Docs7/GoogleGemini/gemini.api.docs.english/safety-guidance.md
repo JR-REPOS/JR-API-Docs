@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Safety Guidance for Gemini API
 
 ## Responsible AI Development

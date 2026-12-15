@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Generate video using Veo
 
 The Gemini API provides access to [Veo 2](https://deepmind.google/technologies/veo/), Google's most capable video generation model to date. Veo generates videos in a wide range of cinematic and visual styles, capturing prompt nuance to render intricate details consistently across frames.

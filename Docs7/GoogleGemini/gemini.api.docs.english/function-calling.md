@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Function Calling with the Gemini API
 
 Function calling lets you connect models to external tools and APIs. Instead of generating text responses, the model understands when to call specific functions and provides the necessary parameters to execute real-world actions. This allows the model to act as a bridge between natural language and real-world actions and data. Function calling has 3 primary use cases:

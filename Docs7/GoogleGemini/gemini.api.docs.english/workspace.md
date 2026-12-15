@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Access Google AI Studio with your Workspace account
 
 All [Google Workspace](https://workspace.google.com/) users have access to AI Studio by default. If you're a Workspace user and you want to get started with AI Studio, check out the [AI Studio quickstart](https://ai.google.dev/gemini-api/docs/ai-studio-quickstart).

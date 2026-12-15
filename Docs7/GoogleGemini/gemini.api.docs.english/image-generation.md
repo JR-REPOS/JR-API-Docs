@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Generate images
 
 The Gemini API supports image generation using [Gemini 2.0 Flash Experimental](#gemini) and using [Imagen 3](#imagen). This guide helps you get started with both models.

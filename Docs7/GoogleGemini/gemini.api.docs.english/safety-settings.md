@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Safety Settings in Gemini
 
 ## Overview

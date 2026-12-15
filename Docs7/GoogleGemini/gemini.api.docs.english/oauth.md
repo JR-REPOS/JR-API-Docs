@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Authentication with OAuth quickstart
 
 The easiest way to authenticate to the Gemini API is to configure an API key, as described in the Gemini API quickstart. If you need stricter access controls, you can use OAuth instead. This guide will help you set up authentication with OAuth.

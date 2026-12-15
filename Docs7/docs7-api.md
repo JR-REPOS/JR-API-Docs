@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 ### Run CLI without installing (npx)
 
 Source: https://context7.com/docs/docs7/quickstart

@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 ## [Encyclopedia](https://developer.puter.com/encyclopedia/)
 
 # OpenRouter

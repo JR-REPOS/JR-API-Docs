@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 ## gemini_api_docs_sitemap.md
 
 

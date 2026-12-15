@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Document understanding
 
 The Gemini API supports PDF input, including long documents (up to 3600 pages). Gemini models process PDFs with native vision, and are therefore able to understand both text and image contents inside documents. With native PDF vision support, Gemini models are able to:

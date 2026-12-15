@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Text generation
 
 The Gemini API can generate text output in response to various inputs, including text, images, video, and audio. This guide shows you how to generate text using text and image inputs. It also covers streaming, chat, and system instructions.

@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 ## [Tutorials](https://developer.puter.com/tutorials/)
 
 # Add Upload to Your Website for Free

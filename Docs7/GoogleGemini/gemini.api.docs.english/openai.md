@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 [Skip to main content](https://ai.google.dev/gemini-api/docs/openai#main-content)
 
 [![Google AI for Developers](https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg)](https://ai.google.dev/)

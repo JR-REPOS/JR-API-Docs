@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Gemini API quickstart
 
 This quickstart shows you how to install your SDK of choice from the new Google Gen AI SDK, and then make your first Gemini API request.

@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Accelerate discovery with Gemini for Research
 
 Gemini models can be used to advance foundational research across disciplines. Here are ways that you can explore Gemini for your research:

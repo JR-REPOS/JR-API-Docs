@@ -1,3 +1,5 @@
+<button onclick="history.back()">← Back</button>
+
 # Video understanding
 
 Gemini models can process videos, enabling many frontier developer use cases that would have historically required domain specific models. Some of Gemini's vision capabilities include the ability to:
