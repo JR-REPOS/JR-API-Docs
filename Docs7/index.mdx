@@ -16,15 +16,17 @@ plus 2 files at the repository root. The `.git/` and `.kilo/` directories
 (version-control and tooling metadata) are present at the root but are not
 counted or listed below.
 
+> **Note:** All content directories have been copied into `Docs7/` so links work within the Mintlify site. The original directories at the repository root remain unchanged.
+
 ## Summary
 
 | Location | Contents | Files |
 | --- | --- | ---: |
 | Repository root | `AGENTS.md`, `README.md` | 2 |
 | `Docs7/` | Mintlify-style docs (`docs.json`, `index.mdx`) | 2 |
-| `DragSelect/` | API docs + raw JSON scrapes in `DragSelect Raw/` | 22 |
-| `GoogleGemini/` | Gemini API docs + sitemap | 46 |
-| `Puter.com/` | Puter tutorials/encyclopedia + sitemaps | 33 |
+| `Docs7/DragSelect/` | API docs + raw JSON scrapes in `DragSelect Raw/` | 22 |
+| `Docs7/GoogleGemini/` | Gemini API docs + sitemap | 46 |
+| `Docs7/Puter.com/` | Puter tutorials/encyclopedia + sitemaps | 33 |
 | **Total** |  | **105** |
 
 Directory tree (content directories only):
@@ -34,18 +36,20 @@ Directory tree (content directories only):
 ├── AGENTS.md
 ├── README.md
 ├── Docs7/                         (2 files)
-├── DragSelect/                    (22 files)
-│   └── DragSelect Raw/            (20 files)
-├── GoogleGemini/                  (46 files)
-│   └── gemini.api.docs.english/   (45 files)
-└── Puter.com/                     (33 files)
-    └── tutorial.puter.api.docs.files/  (30 files)
+│   ├── DragSelect/                (22 files)
+│   │   └── DragSelect Raw/        (20 files)
+│   ├── GoogleGemini/              (46 files)
+│   │   └── gemini.api.docs.english/   (45 files)
+│   └── Puter.com/                 (33 files)
+│       └── tutorial.puter.api.docs.files/  (30 files)
 ```
 
 ## Repository root (2 files)
 
 - <a href="../AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> — repository conventions and layout notes
 - <a href="../README.md" target="_blank" rel="noopener noreferrer">README.md</a> — one-line title (`# API-Docs`)
+
+> **Note:** The repository root files (AGENTS.md, README.md) are outside the Docs7 site. Links open in a new tab to the GitHub source.
 
 ## Docs7 (2 files)
 
@@ -54,15 +58,15 @@ Mintlify-style documentation site configuration and this page.
 - <a href="docs.json" target="_blank" rel="noopener noreferrer">docs.json</a> — Mintlify navigation and site configuration (the only structured config in the repository)
 - <a href="index.mdx" target="_blank" rel="noopener noreferrer">index.mdx</a> — this inventory page
 
-## DragSelect (22 files)
+## Docs7/DragSelect (22 files)
 
 DragSelect API documentation, plus raw scraped JSON snapshots kept as data
 under `DragSelect/DragSelect Raw/`.
 
 ### `DragSelect/` (2 files)
 
-- <a href="../DragSelect/dragselectAPIDocs.md" target="_blank" rel="noopener noreferrer">dragselectAPIDocs.md</a>
-- <a href="../DragSelect/dragselectDocsAPI.md.txt" target="_blank" rel="noopener noreferrer">dragselectDocsAPI.md.txt</a>
+- <a href="DragSelect/dragselectAPIDocs.md" target="_blank" rel="noopener noreferrer">dragselectAPIDocs.md</a>
+- <a href="DragSelect/dragselectDocsAPI.md.txt" target="_blank" rel="noopener noreferrer">dragselectDocsAPI.md.txt</a>
 
 ### `DragSelect/DragSelect Raw/` (20 files)
 
@@ -70,170 +74,170 @@ Raw scraped snapshots from dragselect.com — treat as data, not source to refac
 
 #### API reference (6 files)
 
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_API_CSS-Classes.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_CSS-Classes.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Events.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Events.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Methods.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Methods.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Overrides.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Overrides.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Settings.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Settings.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_category_API.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_category_API.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_API_CSS-Classes.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_CSS-Classes.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Events.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Events.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Methods.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Methods.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Overrides.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Overrides.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_API_Settings.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_API_Settings.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_category_API.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_category_API.json</a>
 
 #### Guided examples (10 files)
 
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Accessibility.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Accessibility.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Area.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Area.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Custom-Selection-Filter-Override.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Custom-Selection-Filter-Override.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_CustomDnD.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_CustomDnD.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_DropZones.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_DropZones.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Mobile-Touch.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Mobile-Touch.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Publish-Subscribe.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Publish-Subscribe.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_React.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_React.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Simple.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Simple.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Updating-Settings.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Updating-Settings.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Accessibility.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Accessibility.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Area.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Area.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Custom-Selection-Filter-Override.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Custom-Selection-Filter-Override.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_CustomDnD.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_CustomDnD.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_DropZones.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_DropZones.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Mobile-Touch.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Mobile-Touch.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Publish-Subscribe.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Publish-Subscribe.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_React.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_React.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Simple.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Simple.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_guided-examples_Updating-Settings.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_guided-examples_Updating-Settings.json</a>
 
 #### Intro, info, and categories (4 files)
 
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_category_guided-examples.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_category_guided-examples.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_info.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_info.json</a>
-- <a href="../DragSelect/DragSelect%20Raw/dragselect.com_docs_intro.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_intro.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_category_guided-examples.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_category_guided-examples.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_info.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_info.json</a>
+- <a href="DragSelect/DragSelect%20Raw/dragselect.com_docs_intro.json" target="_blank" rel="noopener noreferrer">dragselect.com_docs_intro.json</a>
 
-## GoogleGemini (46 files)
+## Docs7/GoogleGemini (46 files)
 
 Gemini API documentation in English, plus a sitemap.
 
 ### `GoogleGemini/` (1 file)
 
-- <a href="../GoogleGemini/gemini_api_docs_sitemap.md" target="_blank" rel="noopener noreferrer">gemini_api_docs_sitemap.md</a>
+- <a href="GoogleGemini/gemini_api_docs_sitemap.md" target="_blank" rel="noopener noreferrer">gemini_api_docs_sitemap.md</a>
 
 ### `GoogleGemini/gemini.api.docs.english/` (45 files)
 
 
 #### Getting started, accounts, and billing (9 files)
 
-- <a href="../GoogleGemini/gemini.api.docs.english/ai-studio-quickstart.md" target="_blank" rel="noopener noreferrer">ai-studio-quickstart.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/api-key.md" target="_blank" rel="noopener noreferrer">api-key.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/available-regions.md" target="_blank" rel="noopener noreferrer">available-regions.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/billing.md" target="_blank" rel="noopener noreferrer">billing.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/libraries.md" target="_blank" rel="noopener noreferrer">libraries.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/oauth.md" target="_blank" rel="noopener noreferrer">oauth.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/pricing.md" target="_blank" rel="noopener noreferrer">pricing.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/quickstart.md" target="_blank" rel="noopener noreferrer">quickstart.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/rate-limits.md" target="_blank" rel="noopener noreferrer">rate-limits.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/ai-studio-quickstart.md" target="_blank" rel="noopener noreferrer">ai-studio-quickstart.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/api-key.md" target="_blank" rel="noopener noreferrer">api-key.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/available-regions.md" target="_blank" rel="noopener noreferrer">available-regions.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/billing.md" target="_blank" rel="noopener noreferrer">billing.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/libraries.md" target="_blank" rel="noopener noreferrer">libraries.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/oauth.md" target="_blank" rel="noopener noreferrer">oauth.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/pricing.md" target="_blank" rel="noopener noreferrer">pricing.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/quickstart.md" target="_blank" rel="noopener noreferrer">quickstart.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/rate-limits.md" target="_blank" rel="noopener noreferrer">rate-limits.md</a>
 
 #### Models and tuning (5 files)
 
-- <a href="../GoogleGemini/gemini.api.docs.english/gemini-for-research.md" target="_blank" rel="noopener noreferrer">gemini-for-research.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/learnlm.md" target="_blank" rel="noopener noreferrer">learnlm.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/model-tuning-tutorial.md" target="_blank" rel="noopener noreferrer">model-tuning-tutorial.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/model-tuning.md" target="_blank" rel="noopener noreferrer">model-tuning.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/models.md" target="_blank" rel="noopener noreferrer">models.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/gemini-for-research.md" target="_blank" rel="noopener noreferrer">gemini-for-research.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/learnlm.md" target="_blank" rel="noopener noreferrer">learnlm.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/model-tuning-tutorial.md" target="_blank" rel="noopener noreferrer">model-tuning-tutorial.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/model-tuning.md" target="_blank" rel="noopener noreferrer">model-tuning.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/models.md" target="_blank" rel="noopener noreferrer">models.md</a>
 
 #### Generation, output, and prompting (9 files)
 
-- <a href="../GoogleGemini/gemini.api.docs.english/caching.md" target="_blank" rel="noopener noreferrer">caching.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/code-execution.md" target="_blank" rel="noopener noreferrer">code-execution.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/function-calling.md" target="_blank" rel="noopener noreferrer">function-calling.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/long-context.md" target="_blank" rel="noopener noreferrer">long-context.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/prompting-strategies.md" target="_blank" rel="noopener noreferrer">prompting-strategies.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/structured-output.md" target="_blank" rel="noopener noreferrer">structured-output.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/text-generation.md" target="_blank" rel="noopener noreferrer">text-generation.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/thinking.md" target="_blank" rel="noopener noreferrer">thinking.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/tokens.md" target="_blank" rel="noopener noreferrer">tokens.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/caching.md" target="_blank" rel="noopener noreferrer">caching.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/code-execution.md" target="_blank" rel="noopener noreferrer">code-execution.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/function-calling.md" target="_blank" rel="noopener noreferrer">function-calling.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/long-context.md" target="_blank" rel="noopener noreferrer">long-context.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/prompting-strategies.md" target="_blank" rel="noopener noreferrer">prompting-strategies.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/structured-output.md" target="_blank" rel="noopener noreferrer">structured-output.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/text-generation.md" target="_blank" rel="noopener noreferrer">text-generation.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/thinking.md" target="_blank" rel="noopener noreferrer">thinking.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/tokens.md" target="_blank" rel="noopener noreferrer">tokens.md</a>
 
 #### Media and document capabilities (9 files)
 
-- <a href="../GoogleGemini/gemini.api.docs.english/audio.md" target="_blank" rel="noopener noreferrer">audio.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/document-processing.md" target="_blank" rel="noopener noreferrer">document-processing.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/embeddings.md" target="_blank" rel="noopener noreferrer">embeddings.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/files.md" target="_blank" rel="noopener noreferrer">files.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/image-generation.md" target="_blank" rel="noopener noreferrer">image-generation.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/image-understanding.md" target="_blank" rel="noopener noreferrer">image-understanding.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/live.md" target="_blank" rel="noopener noreferrer">live.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/video-understanding.md" target="_blank" rel="noopener noreferrer">video-understanding.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/video.md" target="_blank" rel="noopener noreferrer">video.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/audio.md" target="_blank" rel="noopener noreferrer">audio.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/document-processing.md" target="_blank" rel="noopener noreferrer">document-processing.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/embeddings.md" target="_blank" rel="noopener noreferrer">embeddings.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/files.md" target="_blank" rel="noopener noreferrer">files.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/image-generation.md" target="_blank" rel="noopener noreferrer">image-generation.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/image-understanding.md" target="_blank" rel="noopener noreferrer">image-understanding.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/live.md" target="_blank" rel="noopener noreferrer">live.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/video-understanding.md" target="_blank" rel="noopener noreferrer">video-understanding.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/video.md" target="_blank" rel="noopener noreferrer">video.md</a>
 
 #### Grounding and compatibility (3 files)
 
-- <a href="../GoogleGemini/gemini.api.docs.english/grounding-search-suggestions.md" target="_blank" rel="noopener noreferrer">grounding-search-suggestions.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/grounding.md" target="_blank" rel="noopener noreferrer">grounding.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/openai.md" target="_blank" rel="noopener noreferrer">openai.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/grounding-search-suggestions.md" target="_blank" rel="noopener noreferrer">grounding-search-suggestions.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/grounding.md" target="_blank" rel="noopener noreferrer">grounding.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/openai.md" target="_blank" rel="noopener noreferrer">openai.md</a>
 
 #### Safety, policies, migration, and workspace (7 files)
 
-- <a href="../GoogleGemini/gemini.api.docs.english/migrate-to-cloud.md" target="_blank" rel="noopener noreferrer">migrate-to-cloud.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/migrate.md" target="_blank" rel="noopener noreferrer">migrate.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/safety-guidance.md" target="_blank" rel="noopener noreferrer">safety-guidance.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/safety-settings.md" target="_blank" rel="noopener noreferrer">safety-settings.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/terms.md" target="_blank" rel="noopener noreferrer">terms.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/usage-policies.md" target="_blank" rel="noopener noreferrer">usage-policies.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/workspace.md" target="_blank" rel="noopener noreferrer">workspace.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/migrate-to-cloud.md" target="_blank" rel="noopener noreferrer">migrate-to-cloud.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/migrate.md" target="_blank" rel="noopener noreferrer">migrate.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/safety-guidance.md" target="_blank" rel="noopener noreferrer">safety-guidance.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/safety-settings.md" target="_blank" rel="noopener noreferrer">safety-settings.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/terms.md" target="_blank" rel="noopener noreferrer">terms.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/usage-policies.md" target="_blank" rel="noopener noreferrer">usage-policies.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/workspace.md" target="_blank" rel="noopener noreferrer">workspace.md</a>
 
 #### Troubleshooting and reference (3 files)
 
-- <a href="../GoogleGemini/gemini.api.docs.english/changelog.md" target="_blank" rel="noopener noreferrer">changelog.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/troubleshoot-ai-studio.md" target="_blank" rel="noopener noreferrer">troubleshoot-ai-studio.md</a>
-- <a href="../GoogleGemini/gemini.api.docs.english/troubleshooting.md" target="_blank" rel="noopener noreferrer">troubleshooting.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/changelog.md" target="_blank" rel="noopener noreferrer">changelog.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/troubleshoot-ai-studio.md" target="_blank" rel="noopener noreferrer">troubleshoot-ai-studio.md</a>
+- <a href="GoogleGemini/gemini.api.docs.english/troubleshooting.md" target="_blank" rel="noopener noreferrer">troubleshooting.md</a>
 
-## Puter.com (33 files)
+## Docs7/Puter.com (33 files)
 
 Puter tutorials and encyclopedia articles, plus sitemaps.
 
 ### `Puter.com/` (3 files)
 
-- <a href="../Puter.com/docs.puter.sitemap.md" target="_blank" rel="noopener noreferrer">docs.puter.sitemap.md</a>
-- <a href="../Puter.com/puterPrompt.md" target="_blank" rel="noopener noreferrer">puterPrompt.md</a>
-- <a href="../Puter.com/tutorials.puter.sitemap.md" target="_blank" rel="noopener noreferrer">tutorials.puter.sitemap.md</a>
+- <a href="Puter.com/docs.puter.sitemap.md" target="_blank" rel="noopener noreferrer">docs.puter.sitemap.md</a>
+- <a href="Puter.com/puterPrompt.md" target="_blank" rel="noopener noreferrer">puterPrompt.md</a>
+- <a href="Puter.com/tutorials.puter.sitemap.md" target="_blank" rel="noopener noreferrer">tutorials.puter.sitemap.md</a>
 
 ### `Puter.com/tutorial.puter.api.docs.files/` (30 files)
 
 
 #### Index pages (3 files)
 
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com.md" target="_blank" rel="noopener noreferrer">developer_puter_com.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com.md" target="_blank" rel="noopener noreferrer">developer_puter_com.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials.md</a>
 
 #### Encyclopedia entries (7 files)
 
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_claude_3_7_sonnet.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_claude_3_7_sonnet.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_context_window.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_context_window.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_context_window_llama_4_md.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_context_window_llama_4_md.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_gemini_2_0_flash.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_gemini_2_0_flash.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_llama_4.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_llama_4.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_openrouter.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_openrouter.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_vibe_coding.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_vibe_coding.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_claude_3_7_sonnet.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_claude_3_7_sonnet.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_context_window.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_context_window.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_context_window_llama_4_md.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_context_window_llama_4_md.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_gemini_2_0_flash.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_gemini_2_0_flash.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_llama_4.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_llama_4.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_openrouter.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_openrouter.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_vibe_coding.md" target="_blank" rel="noopener noreferrer">developer_puter_com_encyclopedia_vibe_coding.md</a>
 
 #### Tutorials — free / unlimited APIs (16 files)
 
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_gemini_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_gemini_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_auth_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_auth_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_claude_35_sonnet_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_claude_35_sonnet_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_claude_37_sonnet_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_claude_37_sonnet_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_cloud_save_api_for_games.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_cloud_save_api_for_games.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_codestral_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_codestral_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_deepseek_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_deepseek_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_grok_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_grok_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_llama_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_llama_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_mistral_large_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_mistral_large_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_o1_mini_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_o1_mini_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_o3_mini_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_o3_mini_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_ocr_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_ocr_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_openai_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_openai_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_openrouter_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_openrouter_api.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_text_to_speech_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_text_to_speech_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_gemini_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_gemini_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_auth_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_auth_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_claude_35_sonnet_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_claude_35_sonnet_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_claude_37_sonnet_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_claude_37_sonnet_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_cloud_save_api_for_games.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_cloud_save_api_for_games.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_codestral_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_codestral_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_deepseek_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_deepseek_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_grok_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_grok_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_llama_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_llama_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_mistral_large_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_mistral_large_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_o1_mini_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_o1_mini_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_o3_mini_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_o3_mini_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_ocr_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_ocr_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_openai_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_openai_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_openrouter_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_openrouter_api.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_text_to_speech_api.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_free_unlimited_text_to_speech_api.md</a>
 
 #### Tutorials — guides and other topics (4 files)
 
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_a_cloud_key_value_store_to_your_app_a_free_alternative_to_dynamodb.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_add_a_cloud_key_value_store_to_your_app_a_free_alternative_to_dynamodb.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_upload_to_your_website_for_free.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_add_upload_to_your_website_for_free.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_getting_started_with_puterjs.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_getting_started_with_puterjs.md</a>
-- <a href="../Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_serverless_ai_forever_free_for_developers.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_serverless_ai_forever_free_for_developers.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_a_cloud_key_value_store_to_your_app_a_free_alternative_to_dynamodb.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_add_a_cloud_key_value_store_to_your_app_a_free_alternative_to_dynamodb.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_upload_to_your_website_for_free.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_add_upload_to_your_website_for_free.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_getting_started_with_puterjs.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_getting_started_with_puterjs.md</a>
+- <a href="Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_serverless_ai_forever_free_for_developers.md" target="_blank" rel="noopener noreferrer">developer_puter_com_tutorials_serverless_ai_forever_free_for_developers.md</a>
 
 ## Completeness check
 
 - Repository root: 2 files
 - `Docs7/`: 2 files
-- `DragSelect/`: 22 files (2 top-level + 20 in `DragSelect Raw/`)
-- `GoogleGemini/`: 46 files (1 top-level + 45 in `gemini.api.docs.english/`)
-- `Puter.com/`: 33 files (3 top-level + 30 in `tutorial.puter.api.docs.files/`)
+- `Docs7/DragSelect/`: 22 files (2 top-level + 20 in `DragSelect Raw/`)
+- `Docs7/GoogleGemini/`: 46 files (1 top-level + 45 in `gemini.api.docs.english/`)
+- `Docs7/Puter.com/`: 33 files (3 top-level + 30 in `tutorial.puter.api.docs.files/`)
 - **Total: 105 files**

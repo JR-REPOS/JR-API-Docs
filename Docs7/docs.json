@@ -1,24 +1,225 @@
 {
   "$schema": "https://context7.com/schema/docs7.json",
-  "name": "My docs",
+  "name": "API-Docs",
   "colors": {
     "primary": "#16A34A"
   },
   "navigation": {
     "anchors": [
       {
-        "anchor": "Untitled Anchor",
+        "anchor": "Documentation",
         "products": [
           {
-            "product": "111",
+            "product": "main",
             "tabs": [
               {
-                "tab": "Untitled Tab",
+                "tab": "Overview",
                 "groups": [
                   {
-                    "group": "Guide",
+                    "group": "Getting Started",
                     "pages": [
                       "index"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "DragSelect",
+                "groups": [
+                  {
+                    "group": "API Reference",
+                    "pages": [
+                      "DragSelect/dragselectAPIDocs",
+                      "DragSelect/dragselectDocsAPI"
+                    ]
+                  },
+                  {
+                    "group": "Raw Data (API Reference)",
+                    "pages": [
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_API_CSS-Classes",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_API_Events",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_API_Methods",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_API_Overrides",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_API_Settings",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_category_API"
+                    ]
+                  },
+                  {
+                    "group": "Raw Data (Guided Examples)",
+                    "pages": [
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_Accessibility",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_Area",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_Custom-Selection-Filter-Override",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_CustomDnD",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_DropZones",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_Mobile-Touch",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_Publish-Subscribe",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_React",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_Simple",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_guided-examples_Updating-Settings"
+                    ]
+                  },
+                  {
+                    "group": "Raw Data (Intro & Categories)",
+                    "pages": [
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_category_guided-examples",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_info",
+                      "DragSelect/DragSelect Raw/dragselect.com_docs_intro"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "Google Gemini",
+                "groups": [
+                  {
+                    "group": "Sitemap",
+                    "pages": [
+                      "GoogleGemini/gemini_api_docs_sitemap"
+                    ]
+                  },
+                  {
+                    "group": "Getting Started, Accounts & Billing",
+                    "pages": [
+                      "GoogleGemini/gemini.api.docs.english/ai-studio-quickstart",
+                      "GoogleGemini/gemini.api.docs.english/api-key",
+                      "GoogleGemini/gemini.api.docs.english/available-regions",
+                      "GoogleGemini/gemini.api.docs.english/billing",
+                      "GoogleGemini/gemini.api.docs.english/libraries",
+                      "GoogleGemini/gemini.api.docs.english/oauth",
+                      "GoogleGemini/gemini.api.docs.english/pricing",
+                      "GoogleGemini/gemini.api.docs.english/quickstart",
+                      "GoogleGemini/gemini.api.docs.english/rate-limits"
+                    ]
+                  },
+                  {
+                    "group": "Models & Tuning",
+                    "pages": [
+                      "GoogleGemini/gemini.api.docs.english/gemini-for-research",
+                      "GoogleGemini/gemini.api.docs.english/learnlm",
+                      "GoogleGemini/gemini.api.docs.english/model-tuning-tutorial",
+                      "GoogleGemini/gemini.api.docs.english/model-tuning",
+                      "GoogleGemini/gemini.api.docs.english/models"
+                    ]
+                  },
+                  {
+                    "group": "Generation, Output & Prompting",
+                    "pages": [
+                      "GoogleGemini/gemini.api.docs.english/caching",
+                      "GoogleGemini/gemini.api.docs.english/code-execution",
+                      "GoogleGemini/gemini.api.docs.english/function-calling",
+                      "GoogleGemini/gemini.api.docs.english/long-context",
+                      "GoogleGemini/gemini.api.docs.english/prompting-strategies",
+                      "GoogleGemini/gemini.api.docs.english/structured-output",
+                      "GoogleGemini/gemini.api.docs.english/text-generation",
+                      "GoogleGemini/gemini.api.docs.english/thinking",
+                      "GoogleGemini/gemini.api.docs.english/tokens"
+                    ]
+                  },
+                  {
+                    "group": "Media & Document Capabilities",
+                    "pages": [
+                      "GoogleGemini/gemini.api.docs.english/audio",
+                      "GoogleGemini/gemini.api.docs.english/document-processing",
+                      "GoogleGemini/gemini.api.docs.english/embeddings",
+                      "GoogleGemini/gemini.api.docs.english/files",
+                      "GoogleGemini/gemini.api.docs.english/image-generation",
+                      "GoogleGemini/gemini.api.docs.english/image-understanding",
+                      "GoogleGemini/gemini.api.docs.english/live",
+                      "GoogleGemini/gemini.api.docs.english/video-understanding",
+                      "GoogleGemini/gemini.api.docs.english/video"
+                    ]
+                  },
+                  {
+                    "group": "Grounding & Compatibility",
+                    "pages": [
+                      "GoogleGemini/gemini.api.docs.english/grounding-search-suggestions",
+                      "GoogleGemini/gemini.api.docs.english/grounding",
+                      "GoogleGemini/gemini.api.docs.english/openai"
+                    ]
+                  },
+                  {
+                    "group": "Safety, Policies, Migration & Workspace",
+                    "pages": [
+                      "GoogleGemini/gemini.api.docs.english/migrate-to-cloud",
+                      "GoogleGemini/gemini.api.docs.english/migrate",
+                      "GoogleGemini/gemini.api.docs.english/safety-guidance",
+                      "GoogleGemini/gemini.api.docs.english/safety-settings",
+                      "GoogleGemini/gemini.api.docs.english/terms",
+                      "GoogleGemini/gemini.api.docs.english/usage-policies",
+                      "GoogleGemini/gemini.api.docs.english/workspace"
+                    ]
+                  },
+                  {
+                    "group": "Troubleshooting & Reference",
+                    "pages": [
+                      "GoogleGemini/gemini.api.docs.english/changelog",
+                      "GoogleGemini/gemini.api.docs.english/troubleshoot-ai-studio",
+                      "GoogleGemini/gemini.api.docs.english/troubleshooting"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tab": "Puter.com",
+                "groups": [
+                  {
+                    "group": "Sitemaps",
+                    "pages": [
+                      "Puter.com/docs.puter.sitemap",
+                      "Puter.com/puterPrompt",
+                      "Puter.com/tutorials.puter.sitemap"
+                    ]
+                  },
+                  {
+                    "group": "Index Pages",
+                    "pages": [
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials"
+                    ]
+                  },
+                  {
+                    "group": "Encyclopedia Entries",
+                    "pages": [
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_claude_3_7_sonnet",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_context_window",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_context_window_llama_4_md",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_gemini_2_0_flash",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_llama_4",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_openrouter",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_encyclopedia_vibe_coding"
+                    ]
+                  },
+                  {
+                    "group": "Tutorials — Free / Unlimited APIs",
+                    "pages": [
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_gemini_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_auth_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_claude_35_sonnet_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_claude_37_sonnet_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_cloud_save_api_for_games",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_codestral_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_deepseek_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_grok_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_llama_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_mistral_large_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_o1_mini_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_o3_mini_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_ocr_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_openai_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_openrouter_api",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_free_unlimited_text_to_speech_api"
+                    ]
+                  },
+                  {
+                    "group": "Tutorials — Guides & Other Topics",
+                    "pages": [
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_a_cloud_key_value_store_to_your_app_a_free_alternative_to_dynamodb",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_add_upload_to_your_website_for_free",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_getting_started_with_puterjs",
+                      "Puter.com/tutorial.puter.api.docs.files/developer_puter_com_tutorials_serverless_ai_forever_free_for_developers"
                     ]
                   }
                 ]
