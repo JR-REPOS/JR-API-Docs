@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free, Unlimited OpenAI API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h2><a href="https://developer.puter.com/tutorials/">Tutorials</a></h2>
+<h1>Free, Unlimited OpenAI API</h1>
+<p>Updated: April 22, 2025</p>
+<p>This tutorial will show you how to use Puter.js to access OpenAI API capabilities for free, without needing an OpenAI API key. Puter.js is completely free and open-source, allowing you to provide your users with powerful AI capabilities without any API keys or usage restrictions. Using Puter.js, you can access GPT-4o, GPT-4.1, GPT-4.5, o1, o3, o4, DALL-E, ... directly from your frontend code without any server-side setup.</p>
+<p>Puter is the pioneer of the <a href="https://docs.puter.com/user-pays-model/">&quot;User Pays&quot; model</a>, which allows developers to incorporate AI capabilities into their applications while each user will cover their own usage costs. This model enables developers to access advanced AI capabilities for free, without any API keys or server-side setup.</p>
+<h2>Getting Started</h2>
+<p>You can use puter.js without any API keys or sign-ups. To start using Puter.js, include the following script tag in your HTML file, either in the <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code> section:</p>
+<pre><code class="language-hljs">&lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+
+</code></pre>
+<p>Nothing else is required to start using Puter.js for free access to OpenAI API models and capabilities.</p>
+<h2>Example 1Use GPT-4o for text generation</h2>
+<p>To generate text using GPT-4o, use the <a href="https://docs.puter.com/AI/chat/"><code>puter.ai.chat()</code></a> function:</p>
+<pre><code class="language-javascript">puter.ai.chat(&quot;What are the benefits of exercise?&quot;)
+    .then(response =&gt; {
+        puter.print(response);
+    });
+
+</code></pre>
+<p>Full code example:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        puter.ai.chat(&quot;What are the benefits of exercise?&quot;)
+            .then(response =&gt; {
+                puter.print(response);
+            });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Example 2Generate images with DALL-E 3</h2>
+<p>To create images using DALL-E 3, use the <a href="https://docs.puter.com/AI/txt2img/"><code>puter.ai.txt2img()</code></a> function:</p>
+<pre><code class="language-javascript">puter.ai.txt2img(&quot;A futuristic cityscape at night&quot;)
+    .then(imageElement =&gt; {
+        document.body.appendChild(imageElement);
+    });
+
+</code></pre>
+<p>Full code example:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        puter.ai.txt2img(&quot;A futuristic cityscape at night&quot;)
+            .then(imageElement =&gt; {
+                document.body.appendChild(imageElement);
+            });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Example 3Analyze images with GPT-4o Vision</h2>
+<p>To analyze images using GPT-4o Vision, provide an image URL to <a href="https://docs.puter.com/AI/chat/"><code>puter.ai.chat()</code></a>:</p>
+<pre><code class="language-javascript">puter.ai.chat(
+    &quot;What do you see in this image?&quot;,
+    &quot;https://assets.puter.site/doge.jpeg&quot;
+)
+.then(response =&gt; {
+    puter.print(response);
+});
+
+</code></pre>
+<p>Full code example:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        puter.ai.chat(
+            &quot;What do you see in this image?&quot;,
+            &quot;https://assets.puter.site/doge.jpeg&quot;
+        )
+        .then(response =&gt; {
+            puter.print(response);
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Example 4Use different OpenAI models</h2>
+<p>You can specify different OpenAI models using the <code>model</code> parameter, for example <code>gpt-4.1</code>, <code>o3-mini</code>, <code>o1-mini</code>, or <code>gpt-4o</code>:</p>
+<pre><code class="language-javascript">
+// Using gpt-4.1 model
+puter.ai.chat(
+    &quot;Write a short poem about coding&quot;,
+    { model: &quot;gpt-4.1&quot; }
+).then(response =&gt; {
+    puter.print(response);
+});
+
+// Using o3-mini model
+puter.ai.chat(
+    &quot;Write a short poem about coding&quot;,
+    { model: &quot;o3-mini&quot; }
+).then(response =&gt; {
+    puter.print(response);
+});
+
+// Using o1-mini model
+puter.ai.chat(
+    &quot;Write a short poem about coding&quot;,
+    { model: &quot;o1-mini&quot; }
+).then(response =&gt; {
+    puter.print(response);
+});
+
+// Using 4o model
+puter.ai.chat(
+    &quot;Write a short poem about coding&quot;,
+    { model: &quot;gpt-4o&quot; }
+).then(response =&gt; {
+    puter.print(response);
+});
+
+</code></pre>
+<p>Full code example:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        // Using gpt-4.1 model
+        puter.ai.chat(
+            &quot;Write a short poem about coding&quot;,
+            { model: &quot;gpt-4.1&quot; }
+        ).then(response =&gt; {
+            puter.print(&quot;&lt;h2&gt;Using gpt-4.1 model&lt;/h2&gt;&quot;);
+            puter.print(response);
+        });
+
+        // Using o3-mini model
+        puter.ai.chat(
+            &quot;Write a short poem about coding&quot;,
+            { model: &quot;o3-mini&quot; }
+        ).then(response =&gt; {
+            puter.print(&quot;&lt;h2&gt;Using o3-mini model&lt;/h2&gt;&quot;);
+            puter.print(response);
+        });
+
+        // Using o1-mini model
+        puter.ai.chat(
+            &quot;Write a short poem about coding&quot;,
+            { model: &quot;o1-mini&quot; }
+        ).then(response =&gt; {
+            puter.print(&quot;&lt;h2&gt;Using o1-mini model&lt;/h2&gt;&quot;);
+            puter.print(response);
+        });
+
+        // Using 4o model
+        puter.ai.chat(
+            &quot;Write a short poem about coding&quot;,
+            { model: &quot;gpt-4o&quot; }
+        ).then(response =&gt; {
+            puter.print(&quot;&lt;h2&gt;Using gpt-4o model&lt;/h2&gt;&quot;);
+            puter.print(response);
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Example 5Stream responses for longer queries</h2>
+<p>For longer responses, use streaming to get results in real-time:</p>
+<pre><code class="language-javascript">async function streamResponse() {
+    const response = await puter.ai.chat(
+        &quot;Explain the theory of relativity in detail&quot;,
+        {stream: true}
+    );
+
+    for await (const part of response) {
+        puter.print(part?.text);
+    }
+}
+
+streamResponse();
+
+</code></pre>
+<p>Full code example:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function streamResponse() {
+            const response = await puter.ai.chat(
+                &quot;Explain the theory of relativity in detail&quot;,
+                {stream: true}
+            );
+
+            for await (const part of response) {
+                puter.print(part?.text);
+            }
+        }
+
+        streamResponse();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>List of supported models</h2>
+<p>The following OpenAI models are supported by Puter.js:</p>
+<pre><code class="language-hljs">gpt-4.1
+gpt-4.1-mini
+gpt-4.1-nano
+gpt-4.5-preview
+gpt-4o
+gpt-4o-mini
+o1
+o1-mini
+o1-pro
+o3
+o3-mini
+o4-mini
+
+</code></pre>
+<p>That's it! You now have a free alternative to the OpenAI API using Puter.js. This allows you to access GPT-4o, o4, o3-mini, o1-mini, DALL-E, ... capabilities without needing an API key or a backend. True serverless AI!</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-claude-35-sonnet-api">Free, Unlimited Claude API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openrouter-api">Free, Unlimited OpenRouter API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-grok-api">Free, Unlimited Grok API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-llama-api">Free, Unlimited Llama API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-gemini-api">Free, Unlimited Gemini API</a></li>
+</ul>
+<h2>Ready to Build Your First App?</h2>
+<p>Start creating powerful web applications with Puter.js today!</p>
+<p><a href="https://docs.puter.com/getting-started/">Get Started Now</a></p>
+<p><a href="https://docs.puter.com/">Read the Docs</a>• <a href="https://docs.puter.com/playground/">Try the Playground</a></p>
+
+</article>
+</body>
+</html>

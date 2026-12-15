@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video understanding</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Video understanding</h1>
+<p>Gemini models can process videos, enabling many frontier developer use cases that would have historically required domain specific models. Some of Gemini's vision capabilities include the ability to:</p>
+<ul>
+<li>Describe, segment, and extract information from videos up to 90 minutes long</li>
+<li>Answer questions about video content</li>
+<li>Refer to specific timestamps within a video</li>
+</ul>
+<p>Gemini was built to be multimodal from the ground up and we continue to push the frontier of what is possible. This guide shows how to use the Gemini API to generate text responses based on video inputs.</p>
+<h3>Before you begin</h3>
+<p>Before calling the Gemini API, ensure you have <a href="https://ai.google.dev/gemini-api/docs/downloads">your SDK of choice</a> installed, and a <a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API key</a> configured and ready to use.</p>
+<h2>Video input</h2>
+<p>You can provide videos as input to Gemini in the following ways:</p>
+<ul>
+<li><a href="#upload-video">Upload a video file</a> using the File API before making a request to <code>generateContent</code>. Use this method for files larger than 20MB, videos longer than approximately 1 minute, or when you want to reuse the file across multiple requests.</li>
+<li><a href="#inline-video">Pass inline video data</a> with the request to <code>generateContent</code>. Use this method for smaller files (&lt;20MB) and shorter durations.</li>
+<li><a href="#youtube">Include a YouTube URL</a> directly in the prompt.</li>
+</ul>
+<h3>Upload a video file {#upload-video}</h3>
+<p>You can use the <a href="https://ai.google.dev/gemini-api/docs/files">Files API</a> to upload a video file. Always use the Files API when the total request size (including the file, text prompt, system instructions, etc.) is larger than 20 MB, the video duration is significant, or if you intend to use the same video in multiple prompts.</p>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client(api_key=&quot;GOOGLE_API_KEY&quot;)
+
+myfile = client.files.upload(file=&quot;path/to/sample.mp4&quot;)
+
+response = client.models.generate_content(
+    model=&quot;gemini-2.0-flash&quot;, contents=[myfile, &quot;Summarize this video. Then create a quiz with an answer key based on the information in this video.&quot;]
+)
+
+print(response.text)
+</code></pre>
+<p>To learn more about working with media files, see <a href="https://ai.google.dev/gemini-api/docs/files">Files API</a>.</p>
+<h3>Pass video data inline {#inline-video}</h3>
+<p>Instead of uploading a video file using the File API, you can pass smaller videos directly in the request to <code>generateContent</code>. This is suitable for shorter videos under 20MB total request size.</p>
+<p>Here's an example:</p>
+<pre><code class="language-python"># Only for videos of size &lt;20Mb
+video_file_name = &quot;/path/to/your/video.mp4&quot;
+video_bytes = open(video_file_name, 'rb').read()
+
+response = client.models.generate_content(
+    model='models/gemini-2.0-flash',
+    contents=types.Content(
+        parts=[
+            types.Part(
+                inline_data=types.Blob(data=video_bytes, mime_type='video/mp4')
+            ),
+            types.Part(text='Please summarize the video in 3 sentences.')
+        ]
+    )
+)
+</code></pre>
+<h3>Include a YouTube URL {#youtube}</h3>
+<p>The Gemini API and AI Studio support YouTube URLs as a file data <code>Part</code>. You can include a YouTube URL with a prompt asking the model to summarize, translate, or otherwise interact with the video content.</p>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>You can't upload more than 8 hours of YouTube video per day</li>
+<li>You can upload only 1 video per request</li>
+<li>You can only upload public videos (not private or unlisted videos)</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-python">response = client.models.generate_content(
+    model='models/gemini-2.0-flash',
+    contents=types.Content(
+        parts=[
+            types.Part(
+                file_data=types.FileData(file_uri='https://www.youtube.com/watch?v=9hE5-98ZeCg')
+            ),
+            types.Part(text='Please summarize the video in 3 sentences.')
+        ]
+    )
+)
+</code></pre>
+<h2>Refer to timestamps in the content</h2>
+<p>You can ask questions about specific points in time within the video using timestamps of the form <code>MM:SS</code>.</p>
+<p>For example:</p>
+<pre><code class="language-python">prompt = &quot;What are the examples given at 00:05 and 00:10 supposed to show us?&quot;
+</code></pre>
+<h2>Transcribe video and provide visual descriptions</h2>
+<p>The Gemini models can transcribe and provide visual descriptions of video content by processing both the audio track and visual frames. For visual descriptions, the model samples the video at a rate of <strong>1 frame per second</strong>. This sampling rate may affect the level of detail in the descriptions, particularly for videos with rapidly changing visuals.</p>
+<p>Example:</p>
+<pre><code class="language-python">prompt = &quot;Transcribe the audio from this video, giving timestamps for salient events in the video. Also provide visual descriptions.&quot;
+</code></pre>
+<h2>Supported video formats</h2>
+<p>Gemini supports the following video format MIME types:</p>
+<ul>
+<li><code>video/mp4</code></li>
+<li><code>video/mpeg</code></li>
+<li><code>video/mov</code></li>
+<li><code>video/avi</code></li>
+<li><code>video/x-flv</code></li>
+<li><code>video/mpg</code></li>
+<li><code>video/webm</code></li>
+<li><code>video/wmv</code></li>
+<li><code>video/3gpp</code></li>
+</ul>
+<h2>Technical details about videos</h2>
+<ul>
+<li><p><strong>Supported models &amp; context</strong>: All Gemini 2.0 and 2.5 models can process video data.</p>
+<ul>
+<li>Models with a 2M context window can process videos up to 2 hours long, while models with a 1M context window can process videos up to 1 hour long.</li>
+</ul>
+</li>
+<li><p><strong>File API processing</strong>: When using the File API, videos are sampled at 1 frame per second (FPS) and audio is processed at 1Kbps (single channel). Timestamps are added every second.</p>
+<ul>
+<li>These rates are subject to change in the future for improvements in inference.</li>
+</ul>
+</li>
+<li><p><strong>Token calculation</strong>: Each second of video is tokenized as follows:</p>
+<ul>
+<li>Individual frames (sampled at 1 FPS): 258 tokens per frame</li>
+<li>Audio: 32 tokens per second</li>
+<li>Metadata is also included</li>
+<li>Total: Approximately 300 tokens per second of video</li>
+</ul>
+</li>
+<li><p><strong>Timestamp format</strong>: When referring to specific moments in a video within your prompt, use the <code>MM:SS</code> format (e.g., <code>01:15</code> for 1 minute and 15 seconds).</p>
+</li>
+<li><p><strong>Best practices</strong>:</p>
+<ul>
+<li>Use only one video per prompt request for optimal results</li>
+<li>If combining text and a single video, place the text prompt <em>after</em> the video part in the <code>contents</code> array</li>
+<li>Be aware that fast action sequences might lose detail due to the 1 FPS sampling rate. Consider slowing down such clips if necessary.</li>
+</ul>
+</li>
+</ul>
+<h2>What's next</h2>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/system-instructions">System instructions</a>: System instructions let you steer the behavior of the model based on your specific needs and use cases.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/files">Files API</a>: Learn more about uploading and managing files for use with Gemini.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/file-prompting-strategies">File prompting strategies</a>: The Gemini API supports prompting with text, image, audio, and video data.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/safety-guidance">Safety guidance</a>: Sometimes generative AI models produce unexpected outputs, such as outputs that are inaccurate, biased, or offensive. Post-processing and human evaluation are essential to limit the risk of harm from such outputs.</li>
+</ul>
+
+</article>
+</body>
+</html>

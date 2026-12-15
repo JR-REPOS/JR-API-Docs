@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompting Strategies for Gemini</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Prompting Strategies for Gemini</h1>
+<h2>Core Principles</h2>
+<h3>Clarity</h3>
+<ul>
+<li>Be specific and direct</li>
+<li>Use clear, unambiguous language</li>
+<li>Break down complex tasks</li>
+<li>Provide context when needed</li>
+</ul>
+<h3>Structure</h3>
+<ul>
+<li>Use consistent formatting</li>
+<li>Organize multi-part requests</li>
+<li>Include relevant examples</li>
+<li>Set clear expectations</li>
+</ul>
+<h3>Context Management</h3>
+<ul>
+<li>Provide necessary background</li>
+<li>Maintain conversation history</li>
+<li>Reference previous interactions</li>
+<li>Handle context length limits</li>
+</ul>
+<h2>Effective Techniques</h2>
+<h3>Task Definition</h3>
+<pre><code class="language-python"># Bad
+&quot;Write something about AI&quot;
+
+# Good
+&quot;Write a 300-word technical overview of large language models, focusing on their architecture, training process, and current limitations&quot;
+</code></pre>
+<h3>Format Specification</h3>
+<pre><code class="language-python"># Bad
+&quot;Give me a list of programming languages&quot;
+
+# Good
+&quot;List 5 popular programming languages in a markdown table with columns for: 
+1. Language name
+2. Primary use case
+3. Key features&quot;
+</code></pre>
+<h3>System Design</h3>
+<pre><code class="language-python"># Bad
+&quot;Create an API&quot;
+
+# Good
+&quot;Design a RESTful API for a book management system. Include:
+1. Endpoint definitions
+2. Request/response formats
+3. Authentication method
+4. Error handling approach
+Use OpenAPI/Swagger format for the specification&quot;
+</code></pre>
+<h2>Advanced Strategies</h2>
+<h3>Temperature Control</h3>
+<ul>
+<li>Higher (&gt;0.7): More creative, varied outputs</li>
+<li>Lower (&lt;0.3): More focused, deterministic</li>
+<li>Zero (0.0): Most consistent results</li>
+</ul>
+<h3>Chain of Thought</h3>
+<ol>
+<li>Break down complex problems</li>
+<li>Show intermediate steps</li>
+<li>Guide logical progression</li>
+<li>Validate each step</li>
+</ol>
+<h3>Few-Shot Learning</h3>
+<pre><code class="language-python"># Example format
+&quot;Convert these sentences to past tense:
+
+Input: &quot;I walk to the store&quot;
+Output: &quot;I walked to the store&quot;
+
+Input: &quot;She runs fast&quot;
+Output: &quot;She ran fast&quot;
+
+Input: &quot;They sing well&quot;
+Output: ...&quot;
+</code></pre>
+<h2>Domain-Specific Tips</h2>
+<h3>Code Generation</h3>
+<ul>
+<li>Specify language and version</li>
+<li>Include error handling requirements</li>
+<li>Define input/output formats</li>
+<li>Request comments and documentation</li>
+</ul>
+<h3>Content Creation</h3>
+<ul>
+<li>Define tone and style</li>
+<li>Specify target audience</li>
+<li>Set length requirements</li>
+<li>Include formatting preferences</li>
+</ul>
+<h3>Data Analysis</h3>
+<ul>
+<li>Specify data format</li>
+<li>Define analysis objectives</li>
+<li>Request visualization types</li>
+<li>Include statistical methods</li>
+</ul>
+<h2>Common Pitfalls</h2>
+<h3>To Avoid</h3>
+<ol>
+<li>Vague instructions</li>
+<li>Inconsistent formatting</li>
+<li>Missing context</li>
+<li>Ambiguous requirements</li>
+<li>Overloading with information</li>
+</ol>
+<h3>Best Practices</h3>
+<ol>
+<li>Test and iterate prompts</li>
+<li>Monitor token usage</li>
+<li>Implement error handling</li>
+<li>Cache successful prompts</li>
+<li>Document effective patterns</li>
+</ol>
+<h2>Response Handling</h2>
+<h3>Validation</h3>
+<ul>
+<li>Check output format</li>
+<li>Verify completeness</li>
+<li>Assess quality</li>
+<li>Test edge cases</li>
+</ul>
+<h3>Refinement</h3>
+<ul>
+<li>Iterate on responses</li>
+<li>Provide feedback</li>
+<li>Adjust parameters</li>
+<li>Fine-tune prompts</li>
+</ul>
+<h2>Security Considerations</h2>
+<h3>Input Sanitization</h3>
+<ul>
+<li>Validate user input</li>
+<li>Remove sensitive data</li>
+<li>Check for injections</li>
+<li>Monitor for abuse</li>
+</ul>
+<h3>Output Filtering</h3>
+<ul>
+<li>Review generated content</li>
+<li>Apply content filters</li>
+<li>Implement safety checks</li>
+<li>Monitor for harmful content</li>
+</ul>
+<h2>Examples Repository</h2>
+<h3>Basic Examples</h3>
+<pre><code class="language-python"># Classification
+&quot;Classify this email as SPAM or HAM: [email content]&quot;
+
+# Summarization
+&quot;Summarize this article in 3 bullet points: [article]&quot;
+
+# Translation
+&quot;Translate this text to Spanish, maintaining formal tone: [text]&quot;
+</code></pre>
+<h3>Advanced Examples</h3>
+<pre><code class="language-python"># Multi-step reasoning
+&quot;Solve this math problem step by step: [problem]&quot;
+
+# Code review
+&quot;Review this code for security issues and suggest improvements: [code]&quot;
+
+# Data extraction
+&quot;Extract key metrics from this report in JSON format: [report]&quot;
+</code></pre>
+<p>Remember to regularly review and update your prompting strategies based on model updates and real-world performance.</p>
+
+</article>
+</body>
+</html>

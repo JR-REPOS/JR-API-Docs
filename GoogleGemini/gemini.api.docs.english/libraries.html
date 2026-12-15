@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini API Libraries and SDKs</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Gemini API Libraries and SDKs</h1>
+<h2>Official Libraries</h2>
+<h3>Python SDK</h3>
+<pre><code class="language-python">import google.generativeai as genai
+
+genai.configure(api_key='YOUR_API_KEY')
+</code></pre>
+<p>The Python SDK provides a high-level interface for:</p>
+<ul>
+<li>Text generation</li>
+<li>Image understanding</li>
+<li>Video analysis</li>
+<li>Function calling</li>
+<li>Chat conversations</li>
+<li>Safety settings management</li>
+</ul>
+<h3>Node.js SDK</h3>
+<pre><code class="language-javascript">const { GoogleGenerativeAI } = require('@google/generative-ai');
+
+const genAI = new GoogleGenerativeAI('YOUR_API_KEY');
+</code></pre>
+<p>Features include:</p>
+<ul>
+<li>Promise-based API</li>
+<li>TypeScript support</li>
+<li>Streaming responses</li>
+<li>Error handling</li>
+<li>Rate limiting</li>
+</ul>
+<h2>REST API</h2>
+<p>Direct REST API access is available for any language:</p>
+<pre><code class="language-bash">curl \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent
+</code></pre>
+<h2>Community Libraries</h2>
+<p>Various community-maintained libraries exist for:</p>
+<ul>
+<li>Go</li>
+<li>Ruby</li>
+<li>PHP</li>
+<li>Java</li>
+<li>C#/.NET</li>
+<li>Rust</li>
+</ul>
+<p>Check the Google AI documentation for up-to-date list of verified libraries.</p>
+<h2>Best Practices</h2>
+<h3>SDK Selection</h3>
+<ul>
+<li>Use official SDKs when available</li>
+<li>Consider language-specific features</li>
+<li>Check community support and updates</li>
+<li>Review documentation quality</li>
+</ul>
+<h3>Version Management</h3>
+<ul>
+<li>Keep SDKs updated</li>
+<li>Follow semantic versioning</li>
+<li>Test before upgrading</li>
+<li>Monitor deprecation notices</li>
+</ul>
+<h3>Error Handling</h3>
+<ul>
+<li>Implement proper try-catch blocks</li>
+<li>Handle rate limits gracefully</li>
+<li>Log errors appropriately</li>
+<li>Have fallback strategies</li>
+</ul>
+<h3>Security</h3>
+<ul>
+<li>Never expose API keys</li>
+<li>Use environment variables</li>
+<li>Implement request timeouts</li>
+<li>Validate inputs</li>
+</ul>
+<h2>Examples</h2>
+<h3>Python Chat Example</h3>
+<pre><code class="language-python">model = genai.GenerativeModel('gemini-pro')
+chat = model.start_chat()
+response = chat.send_message('Hello, how can I help?')
+print(response.text)
+</code></pre>
+<h3>Node.js Image Analysis</h3>
+<pre><code class="language-javascript">const model = genAI.getGenerativeModel({ model: 'gemini-pro-vision' });
+const result = await model.generateContent([
+  'Describe this image:',
+  { inlineData: { data: imageBase64, mimeType: 'image/jpeg' } },
+]);
+</code></pre>
+<h2>Testing and Development</h2>
+<ul>
+<li>Use test API keys</li>
+<li>Mock API responses</li>
+<li>Write integration tests</li>
+<li>Set up CI/CD pipelines</li>
+<li>Monitor SDK updates</li>
+</ul>
+<p>Remember to always check the official documentation for the most up-to-date information about available libraries and best practices.</p>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Function Calling with the Gemini API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Function Calling with the Gemini API</h1>
+<p>Function calling lets you connect models to external tools and APIs. Instead of generating text responses, the model understands when to call specific functions and provides the necessary parameters to execute real-world actions. This allows the model to act as a bridge between natural language and real-world actions and data. Function calling has 3 primary use cases:</p>
+<ul>
+<li><strong>Augment Knowledge:</strong> Access information from external sources like databases, APIs, and knowledge bases.</li>
+<li><strong>Extend Capabilities:</strong> Use external tools to perform computations and extend the limitations of the model, such as using a calculator or creating charts.</li>
+<li><strong>Take Actions:</strong> Interact with external systems using APIs, such as scheduling appointments, creating invoices, sending emails, or controlling smart home devices</li>
+</ul>
+<h2>How Function Calling Works</h2>
+<p>Function calling involves a structured interaction between your application, the model, and external functions. Here's a breakdown of the process:</p>
+<ol>
+<li><p><strong>Define Function Declaration:</strong> Define the function declaration in your application code. Function Declarations describe the function's name, parameters, and purpose to the model.</p>
+</li>
+<li><p><strong>Call LLM with function declarations:</strong> Send user prompt along with the function declaration(s) to the model. It analyzes the request and determines if a function call would be helpful. If so, it responds with a structured JSON object.</p>
+</li>
+<li><p><strong>Execute Function Code (Your Responsibility):</strong> The Model <em>does not</em> execute the function itself. It's your application's responsibility to process the response and check for Function Call:</p>
+<ul>
+<li><strong>Yes</strong>: Extract the name and args of the function and execute the corresponding function in your application.</li>
+<li><strong>No:</strong> The model has provided a direct text response to the prompt.</li>
+</ul>
+</li>
+<li><p><strong>Create User friendly response:</strong> If a function was executed, capture the result and send it back to the model in a subsequent turn of the conversation. It will use the result to generate a final, user-friendly response that incorporates the information from the function call.</p>
+</li>
+</ol>
+<p>This process can be repeated over multiple turns, allowing for complex interactions and workflows. The model also supports calling multiple functions in a single turn (parallel function calling) and in sequence (compositional function calling).</p>
+<h2>Function declarations</h2>
+<p>When you implement function calling in a prompt, you create a <code>tools</code> object, which contains one or more <em><code>function declarations</code></em>. You define functions using JSON, specifically with a <a href="https://ai.google.dev/api/caching#Schema">select subset</a> of the <a href="https://spec.openapis.org/oas/v3.0.3#schemawr">OpenAPI schema</a> format. A single function declaration can include the following parameters:</p>
+<ul>
+<li><code>name</code> (string): A unique name for the function (<code>get_weather_forecast</code>, <code>send_email</code>). Use descriptive names without spaces or special characters (use underscores or camelCase).</li>
+<li><code>description</code> (string): A clear and detailed explanation of the function's purpose and capabilities. This is crucial for the model to understand when to use the function. Be specific and provide examples if helpful (&quot;Finds theaters based on location and optionally movie title which is currently playing in theaters.&quot;).</li>
+<li><code>parameters</code> (object): Defines the input parameters the function expects.<ul>
+<li><code>type</code> (string): Specifies the overall data type, such as <code>object</code>.</li>
+<li><code>properties</code> (object): Lists individual parameters, each with:<ul>
+<li><code>type</code> (string): The data type of the parameter, such as <code>string</code>, <code>integer</code>, <code>boolean, array</code>.</li>
+<li><code>description</code> (string): A description of the parameter's purpose and format. Provide examples and constraints (&quot;The city and state, e.g., 'San Francisco, CA' or a zip code e.g., '95616'.&quot;).</li>
+<li><code>enum</code> (array, optional): If the parameter values are from a fixed set, use &quot;enum&quot; to list the allowed values instead of just describing them in the description. This improves accuracy (&quot;enum&quot;: [&quot;daylight&quot;, &quot;cool&quot;, &quot;warm&quot;]).</li>
+</ul>
+</li>
+<li><code>required</code> (array): An array of strings listing the parameter names that are mandatory for the function to operate.</li>
+</ul>
+</li>
+</ul>
+<h2>Parallel Function Calling</h2>
+<p>In addition to single turn function calling, you can also call multiple functions at once. Parallel function calling lets you execute multiple functions at once and is used when the functions are not dependent on each other. This is useful in scenarios like gathering data from multiple independent sources, such as retrieving customer details from different databases or checking inventory levels across various warehouses or performing multiple actions such as converting your apartment into a disco.</p>
+<h2>Compositional Function Calling</h2>
+<p>Gemini 2.0 supports compositional function calling, meaning the model can chain multiple function calls together. For example, to answer &quot;Get the temperature in my current location&quot;, the Gemini API might invoke both a <code>get_current_location()</code> function and a <code>get_weather()</code> function that takes the location as a parameter.</p>
+<h2>Function calling modes</h2>
+<p>The Gemini API lets you control how the model uses the provided tools (function declarations). Specifically, you can set the mode within the <code>function_calling_config</code>.</p>
+<ul>
+<li><code>AUTO (Default)</code>: The model decides whether to generate a natural language response or suggest a function call based on the prompt and context. This is the most flexible mode and recommended for most scenarios.</li>
+<li><code>ANY</code>: The model is constrained to always predict a function call and guarantee function schema adherence. If <code>allowed_function_names</code> is not specified, the model can choose from any of the provided function declarations. If <code>allowed_function_names</code> is provided as a list, the model can only choose from the functions in that list. Use this mode when you require a function call in response to every prompt (if applicable).</li>
+<li><code>NONE</code>: The model is <em>prohibited</em> from making function calls. This is equivalent to sending a request without any function declarations. Use this to temporarily disable function calling without removing your tool definitions.</li>
+</ul>
+<h2>Automatic Function Calling (Python Only)</h2>
+<p>When using the Python SDK, you can provide Python functions directly as tools. The SDK automatically converts the Python function to declarations, handles the function call execution and response cycle for you. The Python SDK then automatically:</p>
+<ol>
+<li>Detects function call responses from the model.</li>
+<li>Call the corresponding Python function in your code.</li>
+<li>Sends the function response back to the model.</li>
+<li>Returns the model's final text response.</li>
+</ol>
+<h3>Automatic Function schema declaration</h3>
+<p>Automatic schema extraction from Python functions doesn't work in all cases. For example: it doesn't handle cases where you describe the fields of a nested dictionary-object. The API is able to describe any of the following types:</p>
+<pre><code class="language-python">AllowedType = (int | float | bool | str | list['AllowedType'] | dict[str, AllowedType])
+</code></pre>
+<h2>Multi-tool use: Combine Native Tools with Function Calling</h2>
+<p>With Gemini 2.0, you can enable multiple tools combining native tools with function calling at the same time. For example, you can combine Grounding with Google Search, code execution, and custom function declarations.</p>
+<h2>Use Model Context Protocol (MCP)</h2>
+<p><a href="https://modelcontextprotocol.io/introduction">Model Context Protocol (MCP)</a> is an open standard to connect AI applications with external tools, data sources, and systems. MCP provides a common protocol for models to access context, such as functions (tools), data sources (resources), or predefined prompts. You can use models with MCP server using their tool calling capabilities.</p>
+<p>MCP servers expose the tools as JSON schema definitions, which can be used with Gemini compatible function declarations. This lets you to use a MCP server with Gemini models directly.</p>
+<h2>Supported Models</h2>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th>Function Calling</th>
+  <th>Parallel Function Calling</th>
+  <th>Compositional Function Calling&lt;br&gt;(Live API only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Gemini 2.0 Flash</td>
+  <td>✔️</td>
+  <td>✔️</td>
+  <td>✔️</td>
+</tr>
+<tr>
+  <td>Gemini 2.0 Flash-Lite</td>
+  <td>X</td>
+  <td>X</td>
+  <td>X</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Flash</td>
+  <td>✔️</td>
+  <td>✔️</td>
+  <td>✔️</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Pro</td>
+  <td>✔️</td>
+  <td>✔️</td>
+  <td>✔️</td>
+</tr>
+</tbody>
+</table>
+<h2>Best Practices</h2>
+<ul>
+<li><strong>Function and Parameter Descriptions:</strong> Be extremely clear and specific in your descriptions. The model relies on these to choose the correct function and provide appropriate arguments.</li>
+<li><strong>Naming:</strong> Use descriptive function names (without spaces, periods, or dashes).</li>
+<li><strong>Strong Typing:</strong> Use specific types (integer, string, enum) for parameters to reduce errors. If a parameter has a limited set of valid values, use an enum.</li>
+<li><strong>Tool Selection:</strong> While the model can use an arbitrary number of tools, providing too many can increase the risk of selecting an incorrect or suboptimal tool. For best results, aim to provide only the relevant tools for the context or task, ideally keeping the active set to a maximum of 10-20. Consider dynamic tool selection based on conversation context if you have a large total number of tools.</li>
+<li><strong>Prompt Engineering:</strong><ul>
+<li>Provide context: Tell the model its role (e.g., &quot;You are a helpful weather assistant.&quot;).</li>
+<li>Give instructions: Specify how and when to use functions (e.g., &quot;Don't guess dates; always use a future date for forecasts.&quot;).</li>
+<li>Encourage clarification: Instruct the model to ask clarifying questions if needed.</li>
+</ul>
+</li>
+<li><strong>Temperature:</strong> Use a low temperature (e.g., 0) for more deterministic and reliable function calls.</li>
+<li><strong>Validation:</strong> If a function call has significant consequences (e.g., placing an order), validate the call with the user before executing it.</li>
+<li><strong>Error Handling</strong>: Implement robust error handling in your functions to gracefully handle unexpected inputs or API failures. Return informative error messages that the model can use to generate helpful responses to the user.</li>
+<li><strong>Security:</strong> Be mindful of security when calling external APIs. Use appropriate authentication and authorization mechanisms. Avoid exposing sensitive data in function calls.</li>
+<li><strong>Token Limits:</strong> Function descriptions and parameters count towards your input token limit. If you're hitting token limits, consider limiting the number of functions or the length of the descriptions, break down complex tasks into smaller, more focused function sets.</li>
+</ul>
+<h2>Notes and Limitations</h2>
+<ul>
+<li>Only a <a href="https://ai.google.dev/api/caching#FunctionDeclaration">subset of the OpenAPI schema</a> is supported.</li>
+<li>Supported parameter types in Python are limited.</li>
+<li>Automatic function calling is a Python SDK feature only.</li>
+</ul>
+
+</article>
+</body>
+</html>

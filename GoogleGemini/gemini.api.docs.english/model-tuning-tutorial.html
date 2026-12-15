@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine-tuning tutorial</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#main-content">Skip to main content</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python&amp;hl=ko">한국어</a></li>
+</ul>
+<p><a href="https://ai.google.dev/_d/signin?continue=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fdocs%2Fmodel-tuning%2Ftutorial%3Flang%3Dpython&amp;prompt=select_account">Sign in</a></p>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#limitations">Limitations</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#fine-tuning-datasets">Fine-tuning datasets</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#tuned-models">Tuned models</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#list-tuned-models">List tuned models</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#create-tuned-model">Create a tuned model</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#try-model">Try the model</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#not-implemented">Not implemented</a></li>
+</ul>
+<p>Introducing Gemini 2.5 Flash, Veo 2, and updates to the Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">Learn more</a></p>
+<ul>
+<li><a href="https://ai.google.dev/">Home</a></li>
+<li><a href="https://ai.google.dev/gemini-api">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Models</a></li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<h1>Fine-tuning tutorial</h1>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#limitations">Limitations</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#fine-tuning-datasets">Fine-tuning datasets</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#tuned-models">Tuned models</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#list-tuned-models">List tuned models</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#create-tuned-model">Create a tuned model</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#try-model">Try the model</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python#not-implemented">Not implemented</a></li>
+</ul>
+<p>PythonREST</p>
+<p>This tutorial will help you get started with the Gemini API tuning service
+using either the Python SDK or the REST API using
+<a href="https://curl.se/">curl</a>. The examples show how to tune the text model behind
+the Gemini API text generation service.</p>
+<h3>Before you begin</h3>
+<p>Before calling the Gemini API, ensure you have <a href="https://ai.google.dev/gemini-api/docs/downloads">your SDK of choice</a>
+installed, and a <a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API key</a> configured and ready to use.</p>
+<table>
+<thead>
+<tr>
+  <th></th>
+  <th></th>
+  <th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://ai.google.dev/gemini-api/docs/model-tuning/python"><img src="https://ai.google.dev/static/site-assets/images/docs/notebook-site-button.png" alt="" />View on ai.google.dev</a></td>
+  <td><a href="https://colab.research.google.com/github/google/generative-ai-docs/blob/main/site/en/gemini-api/docs/model-tuning/python.ipynb"><img src="https://www.tensorflow.org/images/colab_logo_32px.png" alt="" />Try a Colab notebook</a></td>
+  <td><a href="https://github.com/google/generative-ai-docs/blob/main/site/en/gemini-api/docs/model-tuning/python.ipynb"><img src="https://www.tensorflow.org/images/GitHub-Mark-32px.png" alt="" />View notebook on GitHub</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Limitations</h2>
+<p>Before tuning a model, you should be aware of the following limitations:</p>
+<h3>Fine-tuning datasets</h3>
+<p>Fine-tuning datasets for Gemini 1.5 Flash have the following limitations:</p>
+<ul>
+<li>The maximum input size per example is 40,000 characters.</li>
+<li>The maximum output size per example is 5,000 characters.</li>
+<li>Only input-output pair examples are supported. Chat-style multi-turn
+conversations are not supported.</li>
+</ul>
+<h3>Tuned models</h3>
+<p>Tuned models have the following limitations:</p>
+<ul>
+<li>The input limit of a tuned Gemini 1.5 Flash model is 40,000 characters.</li>
+<li>JSON mode is not supported with tuned models.</li>
+<li>Only text input is supported.</li>
+</ul>
+<h2>List tuned models</h2>
+<p>You can check your existing tuned models with the
+<a href="https://ai.google.dev/api/tuning#method:-tunedmodels.list"><code>tunedModels.list</code></a> method.</p>
+<pre><code>from google import genai
+from google.genai import types
+client = genai.Client() # Get the key from the GOOGLE_API_KEY env variable
+
+for model_info in client.models.list():
+    print(model_info.name)
+
+</code></pre>
+<h2>Create a tuned model</h2>
+<p>To create a tuned model, you need to pass your <a href="https://ai.google.dev/api/tuning#Dataset">dataset</a> to
+the model in the <a href="https://ai.google.dev/api/tuning#method:-tunedmodels.create"><code>tunedModels.create</code></a>
+method.</p>
+<p>For this example, you will tune a model to generate the next number in the
+sequence. For example, if the input is <code>1</code>, the model should output <code>2</code>. If the
+input is <code>one hundred</code>, the output should be <code>one hundred one</code>.</p>
+<pre><code># create tuning model
+training_dataset =  [\
+    [&quot;1&quot;, &quot;2&quot;],\
+    [&quot;3&quot;, &quot;4&quot;],\
+    [&quot;-3&quot;, &quot;-2&quot;],\
+    [&quot;twenty two&quot;, &quot;twenty three&quot;],\
+    [&quot;two hundred&quot;, &quot;two hundred one&quot;],\
+    [&quot;ninety nine&quot;, &quot;one hundred&quot;],\
+    [&quot;8&quot;, &quot;9&quot;],\
+    [&quot;-98&quot;, &quot;-97&quot;],\
+    [&quot;1,000&quot;, &quot;1,001&quot;],\
+    [&quot;10,100,000&quot;, &quot;10,100,001&quot;],\
+    [&quot;thirteen&quot;, &quot;fourteen&quot;],\
+    [&quot;eighty&quot;, &quot;eighty one&quot;],\
+    [&quot;one&quot;, &quot;two&quot;],\
+    [&quot;three&quot;, &quot;four&quot;],\
+    [&quot;seven&quot;, &quot;eight&quot;],\
+]
+training_dataset=types.TuningDataset(
+        examples=[\
+            types.TuningExample(\
+                text_input=i,\
+                output=o,\
+            )\
+            for i,o in training_dataset\
+        ],
+    )
+tuning_job = client.tunings.tune(
+    base_model='models/gemini-1.5-flash-001-tuning',
+    training_dataset=training_dataset,
+    config=types.CreateTuningJobConfig(
+        epoch_count= 5,
+        batch_size=4,
+        learning_rate=0.001,
+        tuned_model_display_name=&quot;test tuned model&quot;
+    )
+)
+
+# generate content with the tuned model
+response = client.models.generate_content(
+    model=tuning_job.tuned_model.model,
+    contents='III',
+)
+
+print(response.text)
+
+</code></pre>
+<p>The optimal values for epoch count, batch size, and learning rate are dependent
+on your dataset and other constraints of your use case. To learn more about
+these values, see
+<a href="https://ai.google.dev/gemini-api/docs/model-tuning#advanced-settings">Advanced tuning settings</a> and
+<a href="https://ai.google.dev/api/tuning#Hyperparameters">Hyperparameters</a>.</p>
+<h2>Try the model</h2>
+<p>You can use the
+<a href="https://ai.google.dev/api/tuning#method:-tunedmodels.generatecontent"><code>tunedModels.generateContent</code></a>
+method and specify the name of the tuned model to test its performance.</p>
+<pre><code>response = client.models.generate_content(
+    model=tuning_job.tuned_model.model,
+    contents='III'
+)
+
+</code></pre>
+<h2>Not implemented</h2>
+<p>Some features (progress reporting, updating the description, and
+deleting tuned models) has not yet been implemented in the new SDK.</p>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+<p>Last updated 2025-04-28 UTC.</p>
+<p>The new page has loaded.</p>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document understanding</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Document understanding</h1>
+<p>The Gemini API supports PDF input, including long documents (up to 3600 pages). Gemini models process PDFs with native vision, and are therefore able to understand both text and image contents inside documents. With native PDF vision support, Gemini models are able to:</p>
+<ul>
+<li>Analyze diagrams, charts, and tables inside documents</li>
+<li>Extract information into structured output formats</li>
+<li>Answer questions about visual and text contents in documents</li>
+<li>Summarize documents</li>
+<li>Transcribe document content (e.g. to HTML) preserving layouts and formatting, for use in downstream applications</li>
+</ul>
+<h2>PDF input</h2>
+<p>For PDF payloads under 20MB, you can choose between uploading base64 encoded documents or directly uploading locally stored files.</p>
+<h3>Technical details</h3>
+<p>Gemini 1.5 Pro and 1.5 Flash support a maximum of 3,600 document pages. Document pages must be in one of the following text data MIME types:</p>
+<ul>
+<li>PDF - <code>application/pdf</code></li>
+<li>JavaScript - <code>application/x-javascript</code>, <code>text/javascript</code></li>
+<li>Python - <code>application/x-python</code>, <code>text/x-python</code></li>
+<li>TXT - <code>text/plain</code></li>
+<li>HTML - <code>text/html</code></li>
+<li>CSS - <code>text/css</code></li>
+<li>Markdown - <code>text/md</code></li>
+<li>CSV - <code>text/csv</code></li>
+<li>XML - <code>text/xml</code></li>
+<li>RTF - <code>text/rtf</code></li>
+</ul>
+<p>Each document page is equivalent to 258 tokens.</p>
+<p>While there are no specific limits to the number of pixels in a document besides the model's context window, larger pages are scaled down to a maximum resolution of 3072x3072 while preserving their original aspect ratio, while smaller pages are scaled up to 768x768 pixels. There is no cost reduction for pages at lower sizes, other than bandwidth, or performance improvement for pages at higher resolution.</p>
+<p>For best results:</p>
+<ul>
+<li>Rotate pages to the correct orientation before uploading.</li>
+<li>Avoid blurry pages.</li>
+<li>If using a single page, place the text prompt after the page.</li>
+</ul>
+<h3>Large PDFs</h3>
+<p>You can use the File API to upload a document of any size. Always use the File API when the total request size (including the files, text prompt, system instructions, etc.) is larger than 20 MB.</p>
+<p>Call <a href="https://ai.google.dev/api/rest/v1beta/media/upload"><code>media.upload</code></a> to upload a file using the File API. The following code uploads a document file and then uses the file in a call to <a href="https://ai.google.dev/api/generate-content#method:-models.generatecontent"><code>models.generateContent</code></a>.</p>
+<p>You can verify the API successfully stored the uploaded file and get its metadata by calling <a href="https://ai.google.dev/api/rest/v1beta/files/get"><code>files.get</code></a>. Only the <code>name</code> (and by extension, the <code>uri</code>) are unique.</p>
+<h3>Multiple PDFs</h3>
+<p>The Gemini API is capable of processing multiple PDF documents in a single request, as long as the combined size of the documents and the text prompt stays within the model's context window.</p>
+
+</article>
+</body>
+</html>

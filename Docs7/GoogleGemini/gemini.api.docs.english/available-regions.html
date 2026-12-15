@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ภูมิภาคที่พร้อมให้บริการสำหรับ Google AI Studio และ Gemini API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=th#main-content">ข้ามไปที่เนื้อหาหลัก</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=ko">한국어</a></li>
+</ul>
+<p><a href="https://ai.google.dev/_d/signin?continue=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fdocs%2Favailable-regions%3Fhl%3Dth&amp;prompt=select_account">ลงชื่อเข้าใช้</a></p>
+<ul>
+<li>ในหน้านี้</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=th#available_regions">ภูมิภาคที่สามารถใช้บริการได้</a></li>
+</ul>
+<p>ขอแนะนำ Gemini 2.5 Flash, Veo 2 และการอัปเดต Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">ดูข้อมูลเพิ่มเติม</a></p>
+<p><img src="https://ai.google.dev/_static/images/translated.svg?hl=th" alt="" /></p>
+<p>หน้านี้ได้รับการแปลโดย <a href="https://cloud.google.com/translate/?hl=th">Cloud Translation API</a></p>
+<ul>
+<li><a href="https://ai.google.dev/?hl=th">หน้าแรก</a></li>
+<li><a href="https://ai.google.dev/gemini-api?hl=th">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs?hl=th">โมเดล</a></li>
+</ul>
+<p>ข้อมูลนี้มีประโยชน์ไหม</p>
+<p>ส่งความคิดเห็น</p>
+<h1>ภูมิภาคที่พร้อมให้บริการสำหรับ Google AI Studio และ Gemini API</h1>
+<ul>
+<li>ในหน้านี้</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/available-regions?hl=th#available_regions">ภูมิภาคที่สามารถใช้บริการได้</a></li>
+</ul>
+<p>หากคุณไปที่หน้านี้หลังจากพยายามเปิด <a href="https://makersuite.google.com/?hl=th">Google AI Studio</a> อาจเป็นเพราะ Google AI Studio ไม่พร้อมให้บริการในภูมิภาคของคุณ หรือคุณไม่มีคุณสมบัติตรงตามข้อกำหนดด้านอายุ (18+) ดูข้อมูลเพิ่มเติมเกี่ยวกับภูมิภาคที่พร้อมให้บริการได้ในส่วนต่อไปนี้และดูข้อกำหนดอื่นๆ ได้ใน <a href="https://ai.google.dev/gemini-api/terms?hl=th">ข้อกำหนดในการให้บริการ</a></p>
+<h2>ภูมิภาคที่สามารถใช้บริการได้</h2>
+<p>Gemini API และ Google AI Studio พร้อมให้บริการในประเทศและเขตแดนต่อไปนี้ หากคุณไม่ได้อยู่ในประเทศหรือเขตแดนเหล่านี้ ให้ลองใช้ <a href="https://cloud.google.com/vertex-ai?hl=th#build-with-gemini">Gemini API ใน Vertex AI</a></p>
+<ul>
+<li>แอลเบเนีย</li>
+<li>แอลจีเรีย</li>
+<li>อเมริกันซามัว</li>
+<li>แองโกลา</li>
+<li>แองกวิลลา</li>
+<li>แอนตาร์กติกา</li>
+<li>แอนทีกาและบาร์บิวดา</li>
+<li>อาร์เจนตินา</li>
+<li>อาร์เมเนีย</li>
+<li>อารูบา</li>
+<li>ออสเตรเลีย</li>
+<li>ออสเตรีย</li>
+<li>อาเซอร์ไบจาน</li>
+<li>บาฮามาส</li>
+<li>บาห์เรน</li>
+<li>บังกลาเทศ</li>
+<li>บาร์เบโดส</li>
+<li>เบลเยียม</li>
+<li>เบลีซ</li>
+<li>เบนิน</li>
+<li>เบอร์มิวดา</li>
+<li>ภูฏาน</li>
+<li>โบลิเวีย</li>
+<li>บอสเนีย</li>
+<li>บอตสวานา</li>
+<li>บราซิล</li>
+<li>บริติชอินเดียนโอเชียนเทร์ริทอรี</li>
+<li>หมู่เกาะบริติชเวอร์จิน</li>
+<li>บรูไน</li>
+<li>บัลแกเรีย</li>
+<li>บูร์กินาฟาโซ</li>
+<li>บุรุนดี</li>
+<li>กาบูเวร์ดี</li>
+<li>กัมพูชา</li>
+<li>แคเมอรูน</li>
+<li>แคนาดา</li>
+<li>เนเธอร์แลนด์แคริบเบียน</li>
+<li>หมู่เกาะเคย์แมน</li>
+<li>สาธารณรัฐแอฟริกากลาง</li>
+<li>ชาด</li>
+<li>ชิลี</li>
+<li>เกาะคริสต์มาส</li>
+<li>หมู่เกาะโคโคส (คีลิง)</li>
+<li>โคลอมเบีย</li>
+<li>คอโมโรส</li>
+<li>หมู่เกาะคุก</li>
+<li>โกตดิวัวร์</li>
+<li>คอสตาริกา</li>
+<li>โครเอเชีย</li>
+<li>คูราเซา</li>
+<li>สาธารณรัฐเช็ก</li>
+<li>สาธารณรัฐประชาธิปไตยคองโก</li>
+<li>เดนมาร์ก</li>
+<li>จิบูตี</li>
+<li>โดมินิกา</li>
+<li>สาธารณรัฐโดมินิกัน</li>
+<li>เอกวาดอร์</li>
+<li>อียิปต์</li>
+<li>เอลซัลวาดอร์</li>
+<li>อิเควทอเรียลกินี</li>
+<li>เอริเทรีย</li>
+<li>เอสโตเนีย</li>
+<li>เอสวาตินี</li>
+<li>เอธิโอเปีย</li>
+<li>หมู่เกาะฟอล์กแลนด์ (หมู่เกาะมัลวีนัส)</li>
+<li>หมู่เกาะแฟโร</li>
+<li>ฟิจิ</li>
+<li>ฟินแลนด์</li>
+<li>ฝรั่งเศส</li>
+<li>กาบอง</li>
+<li>แกมเบีย</li>
+<li>จอร์เจีย</li>
+<li>เยอรมนี</li>
+<li>กานา</li>
+<li>ยิบรอลตาร์</li>
+<li>กรีซ</li>
+<li>กรีนแลนด์</li>
+<li>เกรนาดา</li>
+<li>กวม</li>
+<li>กัวเตมาลา</li>
+<li>เกิร์นซีย์</li>
+<li>กินี</li>
+<li>กินี-บิสเซา</li>
+<li>กายอานา</li>
+<li>เฮติ</li>
+<li>เกาะเฮิร์ดและหมู่เกาะแมกดอนัลด์</li>
+<li>เฮอร์เซโกวีนา</li>
+<li>ฮอนดูรัส</li>
+<li>ฮังการี</li>
+<li>ไอซ์แลนด์</li>
+<li>อินเดีย</li>
+<li>อินโดนีเซีย</li>
+<li>อิรัก</li>
+<li>ไอร์แลนด์</li>
+<li>ไอล์ออฟแมน</li>
+<li>อิสราเอล</li>
+<li>อิตาลี</li>
+<li>จาเมกา</li>
+<li>ญี่ปุ่น</li>
+<li>เจอร์ซี</li>
+<li>จอร์แดน</li>
+<li>คาซัคสถาน</li>
+<li>เคนยา</li>
+<li>คิริบาส</li>
+<li>คอซอวอ</li>
+<li>คีร์กีซสถาน</li>
+<li>คูเวต</li>
+<li>ลาว</li>
+<li>ลัตเวีย</li>
+<li>เลบานอน</li>
+<li>เลโซโท</li>
+<li>ไลบีเรีย</li>
+<li>ลิเบีย</li>
+<li>ลิกเตนสไตน์</li>
+<li>ลิทัวเนีย</li>
+<li>ลักเซมเบิร์ก</li>
+<li>มาดากัสการ์</li>
+<li>มาลาวี</li>
+<li>มาเลเซีย</li>
+<li>มัลดีฟส์</li>
+<li>มาลี</li>
+<li>มอลตา</li>
+<li>หมู่เกาะมาร์แชล</li>
+<li>มอริเตเนีย</li>
+<li>มอริเชียส</li>
+<li>เม็กซิโก</li>
+<li>ไมโครนีเซีย</li>
+<li>มองโกเลีย</li>
+<li>มอนเตเนโกร</li>
+<li>มอนต์เซอร์รัต</li>
+<li>โมร็อกโก</li>
+<li>โมซัมบิก</li>
+<li>นามิเบีย</li>
+<li>นาอูรู</li>
+<li>เนปาล</li>
+<li>เนเธอร์แลนด์</li>
+<li>นิวแคลิโดเนีย</li>
+<li>นิวซีแลนด์</li>
+<li>นิการากัว</li>
+<li>ไนเจอร์</li>
+<li>ไนจีเรีย</li>
+<li>นีวเว</li>
+<li>เกาะนอร์ฟอล์ก</li>
+<li>มาซิโดเนียเหนือ</li>
+<li>หมู่เกาะนอร์เทิร์นมาเรียนา</li>
+<li>นอร์เวย์</li>
+<li>โอมาน</li>
+<li>ปากีสถาน</li>
+<li>ปาเลา</li>
+<li>ปาเลสไตน์</li>
+<li>ปานามา</li>
+<li>ปาปัวนิวกินี</li>
+<li>ปารากวัย</li>
+<li>เปรู</li>
+<li>ฟิลิปปินส์</li>
+<li>หมู่เกาะพิตแคร์น</li>
+<li>โปแลนด์</li>
+<li>โปรตุเกส</li>
+<li>เปอร์โตริโก</li>
+<li>กาตาร์</li>
+<li>สาธารณรัฐไซปรัส</li>
+<li>สาธารณรัฐคองโก</li>
+<li>โรมาเนีย</li>
+<li>รวันดา</li>
+<li>เซนต์บาร์เธเลมี</li>
+<li>เซนต์คิตส์และเนวิส</li>
+<li>เซนต์ลูเชีย</li>
+<li>แซงปิแยร์และมีเกอลง</li>
+<li>เซนต์วินเซนต์และเกรนาดีนส์</li>
+<li>เซนต์เฮเลนา แอสเซนชัน และตริสตันดากูนยา</li>
+<li>ซามัว</li>
+<li>เซาตูเมและปรินซิปี</li>
+<li>ซาอุดีอาระเบีย</li>
+<li>เซเนกัล</li>
+<li>เซอร์เบีย</li>
+<li>เซเชลส์</li>
+<li>เซียร์ราลีโอน</li>
+<li>สิงคโปร์</li>
+<li>สโลวาเกีย</li>
+<li>สโลวีเนีย</li>
+<li>หมู่เกาะโซโลมอน</li>
+<li>โซมาเลีย</li>
+<li>แอฟริกาใต้</li>
+<li>เกาะเซาท์จอร์เจียและหมู่เกาะเซาท์แซนด์วิช</li>
+<li>เกาหลีใต้</li>
+<li>เซาท์ซูดาน</li>
+<li>สเปน</li>
+<li>ศรีลังกา</li>
+<li>ซูดาน</li>
+<li>ซูรินาเม</li>
+<li>สวีเดน</li>
+<li>สวิตเซอร์แลนด์</li>
+<li>ไต้หวัน</li>
+<li>ทาจิกิสถาน</li>
+<li>แทนซาเนีย</li>
+<li>ไทย</li>
+<li>ติมอร์เลสเต</li>
+<li>โตโก</li>
+<li>โตเกเลา</li>
+<li>ตองกา</li>
+<li>ตรินิแดดและโตเบโก</li>
+<li>ตูนิเซีย</li>
+<li>ตุรกี</li>
+<li>เติร์กเมนิสถาน</li>
+<li>หมู่เกาะเติกส์และหมู่เกาะเคคอส</li>
+<li>ตูวาลู</li>
+<li>ยูกันดา</li>
+<li>ยูเครน</li>
+<li>สหราชอาณาจักร</li>
+<li>สหรัฐอาหรับเอมิเรตส์</li>
+<li>สหรัฐอเมริกา</li>
+<li>หมู่เกาะรอบนอกของสหรัฐอเมริกา</li>
+<li>หมู่เกาะเวอร์จินของสหรัฐอเมริกา</li>
+<li>อุรุกวัย</li>
+<li>อุซเบกิสถาน</li>
+<li>วานูอาตู</li>
+<li>เวเนซูเอลา</li>
+<li>เวียดนาม</li>
+<li>วอลิสและฟูตูนา</li>
+<li>ซาฮาราตะวันตก</li>
+<li>เยเมน</li>
+<li>แซมเบีย</li>
+<li>ซิมบับเว</li>
+</ul>
+<p>ข้อมูลนี้มีประโยชน์ไหม</p>
+<p>ส่งความคิดเห็น</p>
+<p>เนื้อหาของหน้าเว็บนี้ได้รับอนุญาตภายใต้ <a href="https://creativecommons.org/licenses/by/4.0/">ใบอนุญาตที่ต้องระบุที่มาของครีเอทีฟคอมมอนส์ 4.0</a> และตัวอย่างโค้ดได้รับอนุญาตภายใต้ <a href="https://www.apache.org/licenses/LICENSE-2.0">ใบอนุญาต Apache 2.0</a> เว้นแต่จะระบุไว้เป็นอย่างอื่น โปรดดูรายละเอียดที่ <a href="https://developers.google.com/site-policies?hl=th">นโยบายเว็บไซต์ Google Developers</a> Java เป็นเครื่องหมายการค้าจดทะเบียนของ Oracle และ/หรือบริษัทในเครือ</p>
+<p>อัปเดตล่าสุด 2025-02-11 UTC</p>
+
+</article>
+</body>
+</html>

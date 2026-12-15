@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serverless AI, Forever Free for Developers</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h2><a href="https://developer.puter.com/tutorials/">Tutorials</a></h2>
+<h1>Serverless AI, Forever Free for Developers</h1>
+<p>Updated: April 2, 2025</p>
+<p>This tutorial will show you how to add powerful AI capabilities to your web applications using Puter.js, completely free and without any API keys or usage restrictions. Using Puter.js, you can leverage multiple AI models including GPT-4o, Claude 3.5 Sonnet, and Llama for various tasks like text generation, analysis, and more.</p>
+<p>Puter offers a simple way to add AI to your applications through its <a href="https://docs.puter.com/user-pays-model/">&quot;User Pays&quot; model</a>. Instead of developers managing API keys and billing, users pay for their own AI usage. This straightforward approach makes it easy for developers to add AI features without the usual complexity and costs.</p>
+<h2>Getting Started</h2>
+<p>Puter.js works without any API keys or sign-ups. To start using Puter.js, include the following script tag in your HTML file, either in the <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code> section:</p>
+<pre><code class="language-hljs">&lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+
+</code></pre>
+<p>You're now ready to use Puter.js for free AI capabilities. No API keys or sign-ups are required.</p>
+<h2>Example 1Basic Text Generation with GPT-4o</h2>
+<p>Here's a simple example showing how to generate text using GPT-4o:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        puter.ai.chat(&quot;Explain quantum computing in simple terms&quot;).then(response =&gt; {
+            document.write(response);
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example demonstrates the most basic usage of the AI capabilities. The <code>puter.ai.chat()</code> function sends your prompt to the GPT-4o model and returns the response. By default, Puter.js uses GPT-4o mini, which is optimized for speed and efficiency.</p>
+<h2>Example 2Using Claude 3.5 Sonnet for Complex Tasks</h2>
+<p>Claude 3.5 Sonnet is particularly good at complex reasoning and detailed analysis:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        puter.ai.chat(&quot;Analyze the potential impact of quantum computing on cryptography&quot;, {
+            model: 'claude-3-5-sonnet'
+        }).then(response =&gt; {
+            document.write(response);
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example shows how to specify a different model using the options parameter. Claude 3.5 Sonnet is well-suited for tasks requiring deep analysis or technical understanding.</p>
+<h2>Example 3Streaming Responses with Llama</h2>
+<p>For longer responses, you can use streaming to get results in real-time:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function streamResponse() {
+            const response = await puter.ai.chat(
+                &quot;Write a detailed analysis of renewable energy sources&quot;,
+                {
+                    model: 'meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo',
+                    stream: true
+                }
+            );
+
+            for await (const part of response) {
+                document.write(part?.text);
+            }
+        }
+
+        streamResponse();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example demonstrates streaming with Llama, which is particularly useful for longer responses. The streaming approach provides a better user experience by showing the response as it's generated rather than waiting for the complete response.</p>
+<h2>Example 4Vision Capabilities</h2>
+<p>You can also analyze images using GPT-4 Vision:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;img src=&quot;https://assets.puter.site/doge.jpeg&quot; id=&quot;image&quot;&gt;
+    &lt;script&gt;
+        puter.ai.chat(
+            &quot;What do you see in this image?&quot;,
+            &quot;https://assets.puter.site/doge.jpeg&quot;
+        ).then(response =&gt; {
+            document.write(response);
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example shows how to use GPT-4 Vision capabilities to analyze images. You can pass an image URL as the second parameter to have the AI analyze its contents.</p>
+<h2>Best Practices</h2>
+<p>When implementing AI in your web applications with Puter.js:</p>
+<ol>
+<li><p>Choose the appropriate model for your use case:</p>
+<ul>
+<li>GPT-4o mini: Best for quick, general-purpose responses</li>
+<li>Claude 3.5 Sonnet: Ideal for complex analysis and technical tasks</li>
+<li>Llama: Good for general tasks with different model sizes available</li>
+<li>GPT-4o: Best for vision-related tasks</li>
+</ul>
+</li>
+<li><p>Use streaming for longer responses to improve user experience</p>
+</li>
+<li><p>Handle errors gracefully and provide feedback to users when the AI is processing</p>
+</li>
+<li><p>Consider rate limiting your requests to ensure fair usage</p>
+</li>
+</ol>
+<h2>Related</h2>
+<ul>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openai-api">Free, Unlimited OpenAI API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-claude-35-sonnet-api">Free, Unlimited Claude API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-text-to-speech-api">Free, Unlimited Text-to-Speech API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-ocr-api">Free, Unlimited OCR API</a></li>
+</ul>
+<h2>Ready to Build Your First App?</h2>
+<p>Start creating powerful web applications with Puter.js today!</p>
+<p><a href="https://docs.puter.com/getting-started/">Get Started Now</a></p>
+<p><a href="https://docs.puter.com/">Read the Docs</a>• <a href="https://docs.puter.com/playground/">Try the Playground</a></p>
+
+</article>
+</body>
+</html>

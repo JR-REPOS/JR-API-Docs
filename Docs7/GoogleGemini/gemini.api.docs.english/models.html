@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini models</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Gemini models</h1>
+<h2>Model variants</h2>
+<p>The Gemini API offers different models that are optimized for specific use cases. Here's a brief overview of Gemini variants that are available:</p>
+<table>
+<thead>
+<tr>
+  <th>Model variant</th>
+  <th>Input(s)</th>
+  <th>Output</th>
+  <th>Optimized for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Gemini 2.5 Flash Preview 04-17</td>
+  <td>Audio, images, videos, and text</td>
+  <td>Text</td>
+  <td>Adaptive thinking, cost efficiency</td>
+</tr>
+<tr>
+  <td>Gemini 2.5 Pro Preview</td>
+  <td>Audio, images, videos, and text</td>
+  <td>Text</td>
+  <td>Enhanced thinking and reasoning, multimodal understanding, advanced coding, and more</td>
+</tr>
+<tr>
+  <td>Gemini 2.0 Flash</td>
+  <td>Audio, images, videos, and text</td>
+  <td>Text, images (experimental), and audio (coming soon)</td>
+  <td>Next generation features, speed, thinking, realtime streaming, and multimodal generation</td>
+</tr>
+<tr>
+  <td>Gemini 2.0 Flash-Lite</td>
+  <td>Audio, images, videos, and text</td>
+  <td>Text</td>
+  <td>Cost efficiency and low latency</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Flash</td>
+  <td>Audio, images, videos, and text</td>
+  <td>Text</td>
+  <td>Fast and versatile performance across a diverse variety of tasks</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Flash-8B</td>
+  <td>Audio, images, videos, and text</td>
+  <td>Text</td>
+  <td>High volume and lower intelligence tasks</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Pro</td>
+  <td>Audio, images, videos, and text</td>
+  <td>Text</td>
+  <td>Complex reasoning tasks requiring more intelligence</td>
+</tr>
+<tr>
+  <td>Gemini Embedding</td>
+  <td>Text</td>
+  <td>Text embeddings</td>
+  <td>Measuring the relatedness of text strings</td>
+</tr>
+<tr>
+  <td>Imagen 3</td>
+  <td>Text</td>
+  <td>Images</td>
+  <td>Most advanced image generation model</td>
+</tr>
+<tr>
+  <td>Veo 2</td>
+  <td>Text, images</td>
+  <td>Video</td>
+  <td>High quality video generation</td>
+</tr>
+<tr>
+  <td>Gemini 2.0 Flash Live</td>
+  <td>Audio, video, and text</td>
+  <td>Text, audio</td>
+  <td>Low-latency bidirectional voice and video interactions</td>
+</tr>
+</tbody>
+</table>
+<h2>Detailed Model Information</h2>
+<h3>Gemini 2.5 Flash Preview 04-17</h3>
+<ul>
+<li>Best model in terms of price-performance</li>
+<li>Input token limit: 1,048,576</li>
+<li>Output token limit: 65,536</li>
+<li>Capabilities: Code execution, Function calling, Search, Structured outputs, Thinking</li>
+<li>Latest update: April 2025</li>
+<li>Knowledge cutoff: January 2025</li>
+</ul>
+<h3>Gemini 2.5 Pro Preview</h3>
+<ul>
+<li>State-of-the-art thinking model</li>
+<li>Input token limit: 1,048,576</li>
+<li>Output token limit: 65,536</li>
+<li>Capabilities: Structured outputs, Caching, Function calling, Code execution, Search grounding, Thinking</li>
+<li>Latest update: March 2025</li>
+<li>Knowledge cutoff: January 2025</li>
+</ul>
+<h3>Gemini 2.0 Flash</h3>
+<ul>
+<li>Next-gen features and improved capabilities</li>
+<li>Input token limit: 1,048,576</li>
+<li>Output token limit: 8,192</li>
+<li>Capabilities: Structured outputs, Caching, Function calling, Code execution, Search, Image generation (experimental), Audio generation (coming soon), Live API, Thinking (experimental)</li>
+<li>Latest update: February 2025</li>
+<li>Knowledge cutoff: August 2024</li>
+</ul>
+<p>[Additional models and details omitted for brevity]</p>
+<h2>Model Version Name Patterns</h2>
+<p>Gemini models are available in either preview, stable, or experimental versions:</p>
+<ul>
+<li><strong>Latest stable:</strong> <code>&lt;model&gt;-&lt;generation&gt;-&lt;variation&gt;</code> (e.g., <code>gemini-2.0-flash</code>)</li>
+<li><strong>Stable:</strong> <code>&lt;model&gt;-&lt;generation&gt;-&lt;variation&gt;-&lt;version&gt;</code> (e.g., <code>gemini-2.0-flash-001</code>)</li>
+<li><strong>Preview:</strong> <code>&lt;model&gt;-&lt;generation&gt;-&lt;variation&gt;-&lt;version&gt;</code> (e.g., <code>gemini-2.5-pro-preview-03-25</code>)</li>
+<li><strong>Experimental:</strong> <code>&lt;model&gt;-&lt;generation&gt;-&lt;variation&gt;-&lt;version&gt;</code> (e.g., <code>gemini-2.0-pro-exp-02-05</code>)</li>
+</ul>
+<h2>Supported Languages</h2>
+<p>Gemini models support 43 languages including:</p>
+<ul>
+<li>English (en)</li>
+<li>Chinese simplified and traditional (zh)</li>
+<li>French (fr)</li>
+<li>German (de)</li>
+<li>Japanese (ja)</li>
+<li>Spanish (es)
+[And many more...]</li>
+</ul>
+<p><em>Note: A token is equivalent to about 4 characters for Gemini models. 100 tokens are about 60-80 English words.</em></p>
+
+</article>
+</body>
+</html>

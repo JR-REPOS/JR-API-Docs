@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context caching</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#main-content">Skip to main content</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python&amp;hl=ko">한국어</a></li>
+</ul>
+<p><a href="https://ai.google.dev/_d/signin?continue=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fdocs%2Fcaching%3Flang%3Dpython&amp;prompt=select_account">Sign in</a></p>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#when-to-use-caching">When to use context caching</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#how-to-use">How to use context caching</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#generate-content">Generate content using a cache</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#list-caches">List caches</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#update-cache">Update a cache</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#delete-cache">Delete a cache</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#cost-efficiency">How caching reduces costs</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#considerations">Additional considerations</a></li>
+</ul>
+<p>Introducing Gemini 2.5 Flash, Veo 2, and updates to the Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">Learn more</a></p>
+<ul>
+<li><a href="https://ai.google.dev/">Home</a></li>
+<li><a href="https://ai.google.dev/gemini-api">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Models</a></li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<h1>Context caching</h1>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#when-to-use-caching">When to use context caching</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#how-to-use">How to use context caching</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#generate-content">Generate content using a cache</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#list-caches">List caches</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#update-cache">Update a cache</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#delete-cache">Delete a cache</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#cost-efficiency">How caching reduces costs</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#considerations">Additional considerations</a></li>
+</ul>
+<p>PythonJavaScriptGoREST</p>
+<p>In a typical AI workflow, you might pass the same input tokens over and over to
+a model. Using the Gemini API context caching feature, you can pass some content
+to the model once, cache the input tokens, and then refer to the cached tokens
+for subsequent requests. At certain volumes, using cached tokens is lower cost
+than passing in the same corpus of tokens repeatedly.</p>
+<p>When you cache a set of tokens, you can choose how long you want the cache to
+exist before the tokens are automatically deleted. This caching duration is
+called the <em>time to live</em> (TTL). If not set, the TTL defaults to 1 hour. The
+cost for caching depends on the input token size and how long you want the
+tokens to persist.</p>
+<p>Context caching varies from <a href="https://ai.google.dev/gemini-api/docs/models">model to model</a>.</p>
+<h2>When to use context caching</h2>
+<p>Context caching is particularly well suited to scenarios where a substantial
+initial context is referenced repeatedly by shorter requests. Consider using
+context caching for use cases such as:</p>
+<ul>
+<li>Chatbots with extensive <a href="https://ai.google.dev/gemini-api/docs/system-instructions">system instructions</a></li>
+<li>Repetitive analysis of lengthy video files</li>
+<li>Recurring queries against large document sets</li>
+<li>Frequent code repository analysis or bug fixing</li>
+</ul>
+<h2>How to use context caching</h2>
+<p>This section assumes that you've installed a Gemini SDK (or have curl installed)
+and that you've configured an API key, as shown in the
+<a href="https://ai.google.dev/gemini-api/docs/quickstart">quickstart</a>.</p>
+<h3>Generate content using a cache</h3>
+<p>The following example shows how to generate content using a cached system
+instruction and video file.</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#videos">Videos</a><a href="https://ai.google.dev/gemini-api/docs/caching?lang=python#pdfs">PDFs</a>More</p>
+<pre><code>import os
+import pathlib
+import requests
+import time
+
+from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+# Download video file
+url = 'https://storage.googleapis.com/generativeai-downloads/data/SherlockJr._10min.mp4'
+path_to_video_file = pathlib.Path('SherlockJr._10min.mp4')
+if not path_to_video_file.exists():
+  with path_to_video_file.open('wb') as wf:
+    response = requests.get(url, stream=True)
+    for chunk in response.iter_content(chunk_size=32768):
+      wf.write(chunk)
+
+# Upload the video using the Files API
+video_file = client.files.upload(file=path_to_video_file)
+
+# Wait for the file to finish processing
+while video_file.state.name == 'PROCESSING':
+  print('Waiting for video to be processed.')
+  time.sleep(2)
+  video_file = client.files.get(name=video_file.name)
+
+print(f'Video processing complete: {video_file.uri}')
+
+# You must use an explicit version suffix: &quot;-flash-001&quot;, not just &quot;-flash&quot;.
+model='models/gemini-2.0-flash-001'
+
+# Create a cache with a 5 minute TTL
+cache = client.caches.create(
+    model=model,
+    config=types.CreateCachedContentConfig(
+      display_name='sherlock jr movie', # used to identify the cache
+      system_instruction=(
+          'You are an expert video analyzer, and your job is to answer '
+          'the user\'s query based on the video file you have access to.'
+      ),
+      contents=[video_file],
+      ttl=&quot;300s&quot;,
+  )
+)
+
+# Construct a GenerativeModel which uses the created cache.
+response = client.models.generate_content(
+  model = model,
+  contents= (
+    'Introduce different characters in the movie by describing '
+    'their personality, looks, and names. Also list the timestamps '
+    'they were introduced for the first time.'),
+  config=types.GenerateContentConfig(cached_content=cache.name)
+)
+
+print(response.usage_metadata)
+
+# The output should look something like this:
+#
+# prompt_token_count: 696219
+# cached_content_token_count: 696190
+# candidates_token_count: 214
+# total_token_count: 696433
+
+print(response.text)
+
+</code></pre>
+<pre><code>from google import genai
+from google.genai import types
+import io
+import httpx
+
+client = genai.Client()
+
+long_context_pdf_path = &quot;https://www.nasa.gov/wp-content/uploads/static/history/alsj/a17/A17_FlightPlan.pdf&quot;
+
+# Retrieve and upload the PDF using the File API
+doc_io = io.BytesIO(httpx.get(long_context_pdf_path).content)
+
+document = client.files.upload(
+  file=doc_io,
+  config=dict(mime_type='application/pdf')
+)
+
+model_name = &quot;gemini-2.0-flash-001&quot;
+system_instruction = &quot;You are an expert analyzing transcripts.&quot;
+
+# Create a cached content object
+cache = client.caches.create(
+    model=model_name,
+    config=types.CreateCachedContentConfig(
+      system_instruction=system_instruction,
+      contents=[document],
+    )
+)
+
+# Display the cache details
+print(f'{cache=}')
+
+# Generate content using the cached prompt and document
+response = client.models.generate_content(
+  model=model_name,
+  contents=&quot;Please summarize this transcript&quot;,
+  config=types.GenerateContentConfig(
+    cached_content=cache.name
+  ))
+
+# (Optional) Print usage metadata for insights into the API call
+print(f'{response.usage_metadata=}')
+
+# Print the generated text
+print('\n\n', response.text)
+
+</code></pre>
+<h3>List caches</h3>
+<p>It's not possible to retrieve or view cached content, but you can retrieve
+cache metadata ( <code>name</code>, <code>model</code>, <code>display_name</code>, <code>usage_metadata</code>,
+<code>create_time</code>, <code>update_time</code>, and <code>expire_time</code>).</p>
+<p>To list metadata for all uploaded caches, use <code>CachedContent.list()</code>:</p>
+<pre><code>for cache in client.caches.list():
+  print(cache)
+
+</code></pre>
+<p>To fetch the metadata for one cache object, if you know its name, use <code>get</code>:</p>
+<pre><code>client.caches.get(name=name)
+
+</code></pre>
+<h3>Update a cache</h3>
+<p>You can set a new <code>ttl</code> or <code>expire_time</code> for a cache. Changing anything else
+about the cache isn't supported.</p>
+<p>The following example shows how to update the <code>ttl</code> of a cache using
+<code>client.caches.update()</code>.</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client.caches.update(
+  name = cache.name,
+  config  = types.UpdateCachedContentConfig(
+      ttl='300s'
+  )
+)
+
+</code></pre>
+<p>To set the expiry time, it will accepts either a <code>datetime</code> object
+or an ISO-formatted datetime string ( <code>dt.isoformat()</code>, like
+<code>2025-01-27T16:02:36.473528+00:00</code>). Your time must include a time zone
+( <code>datetime.utcnow()</code> doesn't attach a time zone,
+<code>datetime.now(datetime.timezone.utc)</code> does attach a time zone).</p>
+<pre><code>from google import genai
+from google.genai import types
+import datetime
+
+# You must use a time zone-aware time.
+in10min = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=10)
+
+client.caches.update(
+  name = cache.name,
+  config  = types.UpdateCachedContentConfig(
+      expire_time=in10min
+  )
+)
+
+</code></pre>
+<h3>Delete a cache</h3>
+<p>The caching service provides a delete operation for manually removing content
+from the cache. The following example shows how to delete a cache:</p>
+<pre><code>client.caches.delete(cache.name)
+
+</code></pre>
+<h2>How caching reduces costs</h2>
+<p>Context caching is a paid feature designed to reduce overall operational costs.
+Billing is based on the following factors:</p>
+<ol>
+<li><strong>Cache token count:</strong> The number of input tokens cached, billed at a
+reduced rate when included in subsequent prompts.</li>
+<li><strong>Storage duration:</strong> The amount of time cached tokens are stored (TTL),
+billed based on the TTL duration of cached token count. There are no minimum
+or maximum bounds on the TTL.</li>
+<li><strong>Other factors:</strong> Other charges apply, such as for non-cached input tokens
+and output tokens.</li>
+</ol>
+<p>For up-to-date pricing details, refer to the Gemini API <a href="https://ai.google.dev/pricing">pricing\
+page</a>. To learn how to count tokens, see the <a href="https://ai.google.dev/gemini-api/docs/tokens">Token\
+guide</a>.</p>
+<h2>Additional considerations</h2>
+<p>Keep the following considerations in mind when using context caching:</p>
+<ul>
+<li>The <em>minimum</em> input token count for context caching is 4,096, and the
+<em>maximum</em> is the same as the maximum for the given model. (For more on
+counting tokens, see the <a href="https://ai.google.dev/gemini-api/docs/tokens">Token guide</a>).</li>
+<li>The model doesn't make any distinction between cached tokens and regular
+input tokens. Cached content is a prefix to the prompt.</li>
+<li>There are no special rate or usage limits on context caching; the standard
+rate limits for <code>GenerateContent</code> apply, and token limits include cached
+tokens.</li>
+<li>The number of cached tokens is returned in the <code>usage_metadata</code> from the
+create, get, and list operations of the cache service, and also in
+<code>GenerateContent</code> when using the cache.</li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+<p>Last updated 2025-04-24 UTC.</p>
+<p>The new page has loaded.</p>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generate video using Veo</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Generate video using Veo</h1>
+<p>The Gemini API provides access to <a href="https://deepmind.google/technologies/veo/">Veo 2</a>, Google's most capable video generation model to date. Veo generates videos in a wide range of cinematic and visual styles, capturing prompt nuance to render intricate details consistently across frames.</p>
+<p>This guide will help you get started with Veo using the Gemini API.</p>
+<p>For video prompting guidance, check out the <a href="#prompt-guide">Veo prompt guide</a> section.</p>
+<h3>Before you begin</h3>
+<p>Before calling the Gemini API, ensure you have <a href="https://ai.google.dev/gemini-api/docs/downloads">your SDK of choice</a> installed, and a <a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API key</a> configured and ready to use.</p>
+<p>To use Veo with the Google Gen AI SDKs, ensure that you have one of the following versions installed:</p>
+<ul>
+<li><a href="https://pypi.org/project/google-genai/">Python</a> v1.10.0 or later</li>
+<li><a href="https://www.npmjs.com/package/@google/genai">TypeScript and JavaScript</a> v0.8.0 or later</li>
+<li><a href="https://pkg.go.dev/google.golang.org/genai">Go</a> v1.0.0 or later</li>
+</ul>
+<h2>Generate videos</h2>
+<p>This section provides code examples for generating videos <a href="#generate-from-text">using text prompts</a> and <a href="#generate-from-images">using images</a>.</p>
+<h3>Generate from text</h3>
+<p>You can use the following code to generate videos with Veo:</p>
+<pre><code class="language-python">import time
+from google import genai
+from google.genai import types
+
+client = genai.Client()  # read API key from GOOGLE_API_KEY
+
+operation = client.models.generate_videos(
+    model=&quot;veo-2.0-generate-001&quot;,
+    prompt=&quot;Panning wide shot of a calico kitten sleeping in the sunshine&quot;,
+    config=types.GenerateVideosConfig(
+        person_generation=&quot;dont_allow&quot;,  # &quot;dont_allow&quot; or &quot;allow_adult&quot;
+        aspect_ratio=&quot;16:9&quot;,  # &quot;16:9&quot; or &quot;9:16&quot;
+    ),
+)
+
+while not operation.done:
+    time.sleep(20)
+    operation = client.operations.get(operation)
+
+for n, generated_video in enumerate(operation.response.generated_videos):
+    client.files.download(file=generated_video.video)
+    generated_video.video.save(f&quot;video{n}.mp4&quot;)  # save the video
+</code></pre>
+<p>This code takes about 2-3 minutes to run, though it may take longer if resources are constrained. If you see an error message instead of a video, this means that resources are constrained and your request couldn't be completed. In this case, run the code again.</p>
+<p>Generated videos are stored on the server for 2 days, after which they are removed. If you want to save a local copy of your generated video, you must run <code>result()</code> and <code>save()</code> within 2 days of generation.</p>
+<h3>Generate from images</h3>
+<p>You can also generate videos using images. First generate an image using <a href="https://ai.google.dev/gemini-api/docs/image-generation">Imagen</a>:</p>
+<pre><code class="language-python">prompt=&quot;Panning wide shot of a calico kitten sleeping in the sunshine&quot;,
+
+imagen = client.models.generate_images(
+    model=&quot;imagen-3.0-generate-002&quot;,
+    prompt=prompt,
+    config=types.GenerateImagesConfig(
+      aspect_ratio=&quot;16:9&quot;,
+      number_of_images=1
+    )
+)
+
+imagen.generated_images[0].image
+</code></pre>
+<p>Then generate a video using the resulting image as the first frame:</p>
+<pre><code class="language-python">operation = client.models.generate_videos(
+    model=&quot;veo-2.0-generate-001&quot;,
+    prompt=prompt,
+    image = imagen.generated_images[0].image,
+    config=types.GenerateVideosConfig(
+      # person_generation is not allowed for image-to-video generation
+      aspect_ratio=&quot;16:9&quot;,  # &quot;16:9&quot; or &quot;9:16&quot;
+      number_of_videos=2
+    ),
+)
+
+# Wait for videos to generate
+while not operation.done:
+   time.sleep(20)
+   operation = client.operations.get(operation)
+
+for n, video in enumerate(operation.response.generated_videos):
+    fname = f'with_image_input{n}.mp4'
+    print(fname)
+    client.files.download(file=video.video)
+    video.video.save(fname)
+</code></pre>
+<h2>Veo model parameters</h2>
+<ul>
+<li><code>prompt</code>: The text prompt for the video. When present, the <code>image</code> parameter is optional.</li>
+<li><code>image</code>: The image to use as the first frame for the video. When present, the <code>prompt</code> parameter is optional.</li>
+<li><code>negativePrompt</code>: Text string that describes anything you want to <em>discourage</em> the model from generating</li>
+<li><code>aspectRatio</code>: Changes the aspect ratio of the generated video. Supported values are <code>&quot;16:9&quot;</code> and <code>&quot;9:16&quot;</code>. The default is <code>&quot;16:9&quot;</code>.</li>
+<li><code>personGeneration</code>: Allow the model to generate videos of people. The following values are supported:<ul>
+<li>Text-to-video generation:<ul>
+<li><code>&quot;dont_allow&quot;</code>: Don't allow the inclusion of people or faces.</li>
+<li><code>&quot;allow_adult&quot;</code>: Generate videos that include adults, but not children.</li>
+</ul>
+</li>
+<li>Image-to-video generation:<ul>
+<li>Not allowed; server will reject the request if parameter is used.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>numberOfVideos</code>: Output videos requested, either <code>1</code> or <code>2</code>.</li>
+<li><code>durationSeconds</code>: Length of each output video in seconds, between <code>5</code> and <code>8</code>.</li>
+<li><code>enhance_prompt</code>: Enable or disable the prompt rewriter. Enabled by default.</li>
+</ul>
+<h2>Specifications</h2>
+<p>| <strong>Modalities</strong> | - Text-to-video generation&lt;br&gt;- Image-to-video generation |
+| <strong>Request latency</strong> | - Min: 11 seconds&lt;br&gt;- Max: 6 minutes (during peak hours) |
+| <strong>Variable length generation</strong> | 5-8 seconds |
+| <strong>Resolution</strong> | 720p |
+| <strong>Frame rate</strong> | 24fps |
+| <strong>Aspect ratio</strong> | - 16:9 - landscape&lt;br&gt;- 9:16 - portrait |
+| <strong>Input languages (text-to-video)</strong> | English |</p>
+<p>Videos created by Veo are watermarked using <a href="https://deepmind.google/technologies/synthid/">SynthID</a>, our tool for watermarking and identifying AI-generated content, and are passed through safety filters and memorization checking processes that help mitigate privacy, copyright and bias risks.</p>
+<h2>Things to try</h2>
+<p>To get the most out of Veo, incorporate video-specific terminology into your prompts. Veo understands a wide range of terms related to:</p>
+<ul>
+<li><strong>Shot composition:</strong> Specify the framing and number of subjects in the shot (e.g., &quot;single shot,&quot; &quot;two shot,&quot; &quot;over-the-shoulder shot&quot;).</li>
+<li><strong>Camera positioning and movement:</strong> Control the camera's location and movement using terms like &quot;eye level,&quot; &quot;high angle,&quot; &quot;worms eye,&quot; &quot;dolly shot,&quot; &quot;zoom shot,&quot; &quot;pan shot,&quot; and &quot;tracking shot.&quot;</li>
+<li><strong>Focus and lens effects:</strong> Use terms like &quot;shallow focus,&quot; &quot;deep focus,&quot; &quot;soft focus,&quot; &quot;macro lens,&quot; and &quot;wide-angle lens&quot; to achieve specific visual effects.</li>
+<li><strong>Overall style and subject:</strong> Guide Veo's creative direction by specifying styles like &quot;sci-fi,&quot; &quot;romantic comedy,&quot; &quot;action movie,&quot; or &quot;animation.&quot; You can also describe the subjects and backgrounds you want, such as &quot;cityscape,&quot; &quot;nature,&quot; &quot;vehicles,&quot; or &quot;animals.&quot;</li>
+</ul>
+<h2>Veo prompt guide {#prompt-guide}</h2>
+<p>This section contains examples of videos you can create using Veo, and shows you how to modify prompts to produce distinct results.</p>
+<h3>Safety filters</h3>
+<p>Veo applies safety filters across Gemini to help ensure that generated videos and uploaded photos don't contain offensive content. Prompts that violate our <a href="https://ai.google.dev/gemini-api/docs/usage-policies#abuse-monitoring">terms and guidelines</a> are blocked.</p>
+<h3>Prompt writing basics</h3>
+<p>Good prompts are descriptive and clear. To get your generated video as close as possible to what you want, start with identifying your core idea, and then refine your idea by adding keywords and modifiers.</p>
+<p>The following elements should be included in your prompt:</p>
+<ul>
+<li><strong>Subject</strong>: The object, person, animal, or scenery that you want in your video.</li>
+<li><strong>Context</strong>: The background or context in which the subject is placed.</li>
+<li><strong>Action</strong>: What the subject is doing (for example, <em>walking</em>, <em>running</em>, or <em>turning their head</em>).</li>
+<li><strong>Style</strong>: This can be general or very specific. Consider using specific film style keywords, such as <em>horror film</em>, <em>film noir</em>, or animated styles like <em>cartoon</em> style.</li>
+<li><strong>Camera motion</strong>: [Optional] What the camera is doing, such as <em>aerial view</em>, <em>eye-level</em>, <em>top-down shot</em>, or <em>low-angle shot</em>.</li>
+<li><strong>Composition</strong>: [Optional] How the shot is framed, such as <em>wide shot</em>, <em>close-up</em>, or <em>extreme close-up</em>.</li>
+<li><strong>Ambiance</strong>: [Optional] How the color and light contribute to the scene, such as <em>blue tones</em>, <em>night</em>, or <em>warm tones</em>.</li>
+</ul>
+<h4>More tips for writing prompts</h4>
+<ul>
+<li><strong>Use descriptive language</strong>: Use adjectives and adverbs to paint a clear picture for Veo.</li>
+<li><strong>Provide context</strong>: If necessary, include background information to help your model understand what you want.</li>
+<li><strong>Reference specific artistic styles</strong>: If you have a particular aesthetic in mind, reference specific artistic styles or art movements.</li>
+<li><strong>Utilize prompt engineering tools</strong>: Consider exploring prompt engineering tools or resources to help you refine your prompts and achieve optimal results.</li>
+<li><strong>Enhance facial details</strong>: Specify facial details as a focus of the photo like using the word <em>portrait</em> in the prompt.</li>
+</ul>
+<h3>Example prompts and output</h3>
+<h4>Icicles</h4>
+<p>Close up shot (composition) of melting icicles (subject) on a frozen rock wall (context) with cool blue tones (ambiance), zoomed in (camera motion) maintaining close-up detail of water drips (action).</p>
+<h4>Film noir scene</h4>
+<p>A cinematic close-up shot follows a desperate man in a weathered green trench coat as he dials a rotary phone mounted on a gritty brick wall, bathed in the eerie glow of a green neon sign. The camera dollies in, revealing the tension in his jaw and the desperation etched on his face as he struggles to make the call. The shallow depth of field focuses on his furrowed brow and the black rotary phone, blurring the background into a sea of neon colors and indistinct shadows, creating a sense of urgency and isolation.</p>
+<h3>Negative prompts</h3>
+<p>Negative prompts can be a powerful tool to help specify elements you <em>don't</em> want in the video. Describe what you want to discourage the model from generating after the phrase &quot;Negative prompt&quot;. Follow these tips:</p>
+<ul>
+<li>❌ Don't use instructive language or words like <em>no</em> or <em>don't</em>. For example, &quot;No walls&quot; or &quot;don't show walls&quot;.</li>
+<li>✅ Do describe what you don't want to see. For example, &quot;wall, frame&quot;, which means that you don't want a wall or a frame in the video.</li>
+</ul>
+<h3>Aspect ratios</h3>
+<p>Gemini Veo video generation supports two aspect ratios:</p>
+<table>
+<thead>
+<tr>
+  <th><strong>Aspect ratio</strong></th>
+  <th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Widescreen (16:9)</td>
+  <td>The most common aspect ratio for televisions, monitors, and mobile phone screens (landscape). Use this when you want to capture more of the background, like in scenic landscapes.</td>
+</tr>
+<tr>
+  <td>Portrait (9:16)</td>
+  <td>Rotated widescreen. This aspect ratio has been popularized by short form video applications, such as Youtube shorts. Use this for portraits or tall objects with strong vertical orientations, such as buildings, trees, waterfall, or buildings.</td>
+</tr>
+</tbody>
+</table>
+<h2>What's next</h2>
+<ul>
+<li>Gain more experience generating AI videos with the <a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_Veo.ipynb">Veo Colab</a></li>
+<li>Check out examples using Veo 2 on the <a href="https://deepmind.google/technologies/veo/">Google DeepMind site</a></li>
+</ul>
+
+</article>
+</body>
+</html>

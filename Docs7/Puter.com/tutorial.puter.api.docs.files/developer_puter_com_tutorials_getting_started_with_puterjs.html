@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started with Puter.js</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h2><a href="https://developer.puter.com/tutorials/">Tutorials</a></h2>
+<h1>Getting Started with Puter.js</h1>
+<p>Puter.js adds serverless auth, cloud, and AI features directly to your frontend code. From cloud storage and database to GPT-4o and Sonnet 3.7, Puter.js has you covered. Sound amazing? well it gets even better, Puter.js is also 100% free forever and <a href="https://github.com/heyputer/puter/">open-source</a>!</p>
+<p>This tutorial will guide you through the process of setting up and using Puter.js in your project to access its powerful features. Let's get started!</p>
+<h2>Installation</h2>
+<p>To begin using Puter.js, simply add it to your HTML file using the following script tag either in the <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code> of your HTML file:</p>
+<pre><code class="language-hljs">&lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+
+</code></pre>
+<p>That's it! You're now ready to start using Puter.js in your web application. No need to install any dependencies or set up a server. No API keys or configuration required.</p>
+<h2>Example 1Add GPT-4o to your web application</h2>
+<p>Once you've added the Puter.js script to your web application, a global <code>puter</code> object will be available for you to use. This object contains all of the functionality provided by Puter.js. For example, to use GPT-4o mini, you can call the puter.ai.chat function:</p>
+<pre><code class="language-hljs">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        puter.ai.chat(`Why did the chicken cross the road?`).then(puter.print);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>In this example, we're using the <a href="https://docs.puter.com/AI/chat/"><code>puter.ai.chat</code></a> function to generate text with GPT-4o. The generated text is then printed to the console using the <a href="https://docs.puter.com/Utils/print/"><code>puter.print</code></a> function. You can replace the input text with any prompt you'd like to generate text for.</p>
+<h2>Example 2Add cloud storage to your web application</h2>
+<p>Let's try another example, this time using cloud storage to write and read a file:</p>
+<pre><code class="language-hljs">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function fileDemo() {
+            // Write a file
+            await puter.fs.write('hello.txt', 'Hello, Puter!');
+            puter.print('File written successfully&lt;br&gt;');
+
+            // Read the file
+            const fileContent = await puter.fs.read('hello.txt');
+            puter.print('File content: ', await fileContent.text(), '&lt;br&gt;');
+        }
+
+        fileDemo();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>In this example, we're using the <a href="https://docs.puter.com/FS/write/"><code>puter.fs.write</code></a> function to write a file to the cloud storage. We then use the <a href="https://docs.puter.com/FS/read/"><code>puter.fs.read</code></a> function to read the file and print its content to the console. You can replace the file name and content with your own data.</p>
+<h2>Example 3Cloud Key-Value Store</h2>
+<p>Let's use Puter.js to store and retrieve data from the cloud key-value store. In this example, we'll save a user preference to the cloud and then retrieve it:</p>
+<pre><code class="language-hljs">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function kvDemo() {
+            // Set a value
+            await puter.kv.set('user_preference', 'dark_mode');
+            puter.print('Preference saved&lt;br&gt;');
+
+            // Get the value
+            const preference = await puter.kv.get('user_preference');
+            puter.print('User preference:', preference, '&lt;br&gt;');
+        }
+
+        kvDemo();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>In this example, we're using the <a href="https://docs.puter.com/KV/set/"><code>puter.kv.set</code></a> function to save a user preference to the cloud key-value store. We then use the <a href="https://docs.puter.com/KV/get/"><code>puter.kv.get</code></a> function to retrieve the preference and print it to the console. You can replace the key and value with your own data.</p>
+<h2>Example 4Authentication</h2>
+<p>Puter.js handles authentication automatically. When your code tries to access any cloud services, the user will be prompted to sign in with their Puter.com account if they haven't already. You can build your app as if the user is already signed in, and Puter.js will handle the authentication process for you when needed.</p>
+<p>If you want to explicitly check if a user is signed in or trigger the sign-in process, you can use the following methods:</p>
+<pre><code class="language-hljs">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function authDemo() {
+            // Check if user is signed in
+            const isSignedIn = puter.auth.isSignedIn();
+            puter.print('Is user signed in? ', isSignedIn, '&lt;br&gt;');
+
+            if (!isSignedIn) {
+                // Trigger sign-in process
+                await puter.auth.signIn();
+                puter.print('User signed in successfully&lt;br&gt;');
+            }
+
+            // Get user info
+            const user = await puter.auth.getUser();
+            puter.print('User info:', JSON.stringify(user));
+        }
+
+        authDemo();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This is all you need to use GPT-4o mini in your app. No backend code, no configuration, and no API keys. Just include the Puter.js script, and you're ready to start.</p>
+<p>Puter.js offers many more features, including <a href="https://docs.puter.com/playground/?example=hosting-create">hosting static websites</a>, <a href="https://docs.puter.com/playground/?example=ai-txt2img">generating images with DALL-E 3</a>, and more. Explore the <a href="https://docs.puter.com/">Puter.js documentation</a> to discover all the possibilities and start building powerful, serverless web applications with ease! Remember, Puter.js is designed to be simple and straightforward, allowing you to focus on building your application without worrying about backend infrastructure or complex setups. Happy coding!</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openai-api">Free, Unlimited OpenAI API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-claude-35-sonnet-api">Free, Unlimited Claude API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openrouter-api">Free, Unlimited OpenRouter API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-text-to-speech-api">Free, Unlimited Text-to-Speech API</a></li>
+</ul>
+<h2>Ready to Build Your First App?</h2>
+<p>Start creating powerful web applications with Puter.js today!</p>
+<p><a href="https://docs.puter.com/getting-started/">Get Started Now</a></p>
+<p><a href="https://docs.puter.com/">Read the Docs</a>• <a href="https://docs.puter.com/playground/">Try the Playground</a></p>
+
+</article>
+</body>
+</html>

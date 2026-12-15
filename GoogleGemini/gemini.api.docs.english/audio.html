@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio understanding</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Audio understanding</h1>
+<p>Gemini can analyze and understand audio input, enabling use cases like the following:</p>
+<ul>
+<li>Describe, summarize, or answer questions about audio content.</li>
+<li>Provide a transcription of the audio.</li>
+<li>Analyze specific segments of the audio.</li>
+</ul>
+<p>This guide shows you how to use the Gemini API to generate a text response to audio input.</p>
+<h3>Before you begin</h3>
+<p>Before calling the Gemini API, ensure you have <a href="https://ai.google.dev/gemini-api/docs/downloads">your SDK of choice</a> installed, and a <a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API key</a> configured and ready to use.</p>
+<h2>Input audio</h2>
+<p>You can provide audio data to Gemini in the following ways:</p>
+<ul>
+<li>Upload an audio file before making a request to <code>generateContent</code>.</li>
+<li>Pass inline audio data with the request to <code>generateContent</code>.</li>
+</ul>
+<h3>Upload an audio file</h3>
+<p>You can use the Files API to upload an audio file. Always use the Files API when the total request size (including the files, text prompt, system instructions, etc.) is larger than 20 MB.</p>
+<p>The following code uploads an audio file and then uses the file in a call to <code>generateContent</code>:</p>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client(api_key=&quot;GOOGLE_API_KEY&quot;)
+
+myfile = client.files.upload(file=&quot;path/to/sample.mp3&quot;)
+
+response = client.models.generate_content(
+    model=&quot;gemini-2.0-flash&quot;, contents=[&quot;Describe this audio clip&quot;, myfile]
+)
+
+print(response.text)
+</code></pre>
+<h3>Pass audio data inline</h3>
+<p>Instead of uploading an audio file, you can pass inline audio data in the request to <code>generateContent</code>:</p>
+<pre><code class="language-python">from google.genai import types
+
+with open('path/to/small-sample.mp3', 'rb') as f:
+    audio_bytes = f.read()
+
+response = client.models.generate_content(
+  model='gemini-2.0-flash',
+  contents=[
+    'Describe this audio clip',
+    types.Part.from_bytes(
+      data=audio_bytes,
+      mime_type='audio/mp3',
+    )
+  ]
+)
+
+print(response.text)
+</code></pre>
+<p>A few things to keep in mind about inline audio data:</p>
+<ul>
+<li>The maximum request size is 20 MB, which includes text prompts, system instructions, and files provided inline. If your file's size will make the total request size exceed 20 MB, then use the Files API to upload an audio file for use in the request.</li>
+<li>If you're using an audio sample multiple times, it's more efficient to upload an audio file.</li>
+</ul>
+<h2>Get a transcript</h2>
+<p>To get a transcript of audio data, just ask for it in the prompt:</p>
+<pre><code class="language-python">myfile = client.files.upload(file='path/to/sample.mp3')
+prompt = 'Generate a transcript of the speech.'
+
+response = client.models.generate_content(
+  model='gemini-2.0-flash',
+  contents=[prompt, myfile]
+)
+
+print(response.text)
+</code></pre>
+<h2>Refer to timestamps</h2>
+<p>You can refer to specific sections of an audio file using timestamps of the form <code>MM:SS</code>. For example, the following prompt requests a transcript that:</p>
+<ul>
+<li>Starts at 2 minutes 30 seconds from the beginning of the file.</li>
+<li>Ends at 3 minutes 29 seconds from the beginning of the file.</li>
+</ul>
+<pre><code class="language-python"># Create a prompt containing timestamps.
+prompt = &quot;Provide a transcript of the speech from 02:30 to 03:29.&quot;
+</code></pre>
+<h2>Count tokens</h2>
+<p>Call the <code>countTokens</code> method to get a count of the number of tokens in an audio file:</p>
+<pre><code class="language-python">response = client.models.count_tokens(
+  model='gemini-2.0-flash',
+  contents=[myfile]
+)
+
+print(response)
+</code></pre>
+<h2>Supported audio formats</h2>
+<p>Gemini supports the following audio format MIME types:</p>
+<ul>
+<li>WAV - <code>audio/wav</code></li>
+<li>MP3 - <code>audio/mp3</code></li>
+<li>AIFF - <code>audio/aiff</code></li>
+<li>AAC - <code>audio/aac</code></li>
+<li>OGG Vorbis - <code>audio/ogg</code></li>
+<li>FLAC - <code>audio/flac</code></li>
+</ul>
+<h2>Technical details about audio</h2>
+<ul>
+<li>Gemini represents each second of audio as 32 tokens; for example, one minute of audio is represented as 1,920 tokens.</li>
+<li>Gemini can only infer responses to English-language speech.</li>
+<li>Gemini can &quot;understand&quot; non-speech components, such as birdsong or sirens.</li>
+<li>The maximum supported length of audio data in a single prompt is 9.5 hours. Gemini doesn't limit the number of audio files in a single prompt; however, the total combined length of all audio files in a single prompt can't exceed 9.5 hours.</li>
+<li>Gemini downsamples audio files to a 16 Kbps data resolution.</li>
+<li>If the audio source contains multiple channels, Gemini combines those channels into a single channel.</li>
+</ul>
+<h2>What's next</h2>
+<ul>
+<li>File prompting strategies: The Gemini API supports prompting with text, image, audio, and video data, also known as multimodal prompting.</li>
+<li>System instructions: System instructions let you steer the behavior of the model based on your specific needs and use cases.</li>
+<li>Safety guidance: Sometimes generative AI models produce unexpected outputs, such as outputs that are inaccurate, biased, or offensive. Post-processing and human evaluation are essential to limit the risk of harm from such outputs.</li>
+</ul>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 3.7 Sonnet</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h2><a href="https://developer.puter.com/encyclopedia/">Encyclopedia</a></h2>
+<h1>Claude 3.7 Sonnet</h1>
+<p>Claude 3.7 Sonnet is a <a href="https://en.wikipedia.org/wiki/Large_language_model">large language model</a> developed by <a href="https://en.wikipedia.org/wiki/Anthropic">Anthropic</a>, released on February 25, 2025. It is part of the Claude 3 family of models, known for introducing hybrid reasoning capabilities through a feature called &quot;extended thinking mode.&quot; This feature allows the model to work through complex problems using step-by-step reasoning, a capability that distinguishes it from earlier models in the Claude lineup. Anthropic has positioned Claude 3.7 Sonnet as their most intelligent model to date, with particular strengths in coding, reasoning through complex problems, and handling agentic tasks.</p>
+<h2>Features and capabilities</h2>
+<p>Claude 3.7 Sonnet builds on the foundation of its predecessor, Claude 3.5 Sonnet, with several key enhancements:</p>
+<h3>Hybrid reasoning</h3>
+<p>Claude 3.7 Sonnet's defining feature is its hybrid reasoning capability, which combines quick responses with what Anthropic calls &quot;extended thinking mode&quot; within a single model architecture. This design differs from other approaches that use separate models for different types of reasoning. When activated, extended thinking mode allows Claude to work through complex problems using detailed, step-by-step reasoning before providing an answer. This process is similar to human deliberative thinking and is visible to users as the model shows its explicit reasoning process.</p>
+<p>The model provides two modes:</p>
+<ul>
+<li><strong>Standard mode</strong>: An improved version of Claude 3.5 Sonnet's capabilities for routine tasks</li>
+<li><strong>Extended thinking mode</strong>: Allows deeper analysis of problems with explicit reasoning steps</li>
+</ul>
+<p>Extended thinking mode is implemented through what Anthropic describes as &quot;serial test-time compute.&quot; This means the model uses multiple sequential reasoning steps before producing a final output, adding computational resources as it processes the request. Performance generally improves logarithmically with the number of &quot;thinking tokens&quot; the model is allowed to use, particularly for tasks requiring complex reasoning like mathematics.</p>
+<p>Anthropic has also experimented with &quot;parallel test-time compute,&quot; where multiple independent thought processes are generated and the best one is selected, further improving performance on challenging tasks.</p>
+<h3>Visible thought process</h3>
+<p>A distinctive aspect of Claude 3.7 Sonnet is its &quot;visible thought process&quot; feature, which displays the model's reasoning in raw form. This was implemented to provide several benefits:</p>
+<ol>
+<li><strong>Trust</strong>: Making the reasoning process observable helps users understand and verify the model's answers</li>
+<li><strong>Alignment</strong>: Revealing internal reasoning can help identify potentially concerning behaviors</li>
+<li><strong>Interest</strong>: The thought process itself can be instructive, as it mimics human problem-solving approaches</li>
+</ol>
+<p>However, this transparency comes with tradeoffs. The revealed thinking is often more detached and less personalized than Claude's standard outputs, and Anthropic acknowledges that the model sometimes works through incorrect or incomplete thoughts along the way. There are also questions about whether the visible thought process truly represents what's happening in the model's &quot;mind,&quot; a problem Anthropic refers to as &quot;faithfulness.&quot;</p>
+<p>For security reasons, in cases where Claude's thought process might include potentially harmful content (related to topics like child safety, cyber attacks, or dangerous weapons), Anthropic encrypts that portion of the thought process. Users will see the message &quot;the rest of the thought process is not available for this response&quot; instead.</p>
+<h3>Context window and output capacity</h3>
+<p>Claude 3.7 Sonnet features a 128K token <a href="https://developer.puter.com/encyclopedia/context-window/">context window</a>, allowing it to process extensive documents, codebases, or conversations in a single session. Compared to its predecessor Claude 3.5 Sonnet, the model offers significantly expanded output length—up to 128K tokens (with up to 64K tokens generally available and up to 128K tokens available in beta). This extended capacity is particularly useful for generating detailed content, multiple examples, or comprehensive analyses.</p>
+<h3>Code generation and understanding</h3>
+<p>Claude 3.7 Sonnet shows significant improvements in coding capabilities, with Anthropic claiming state-of-the-art performance on coding benchmarks. According to Anthropic, the model achieves 70.3% accuracy on the SWE-bench Verified benchmark in standard mode, outperforming competitors like OpenAI's o1 (48.9%) and DeepSeek-R1 (49.2%).</p>
+<p>The model demonstrates enhanced abilities in:</p>
+<ul>
+<li>Understanding and working with large codebases</li>
+<li>Debugging complex programming issues</li>
+<li>Writing code across multiple programming languages</li>
+<li>Explaining technical concepts</li>
+</ul>
+<p>These capabilities make it particularly suited for software development workflows and complex coding tasks that require reasoning through multiple steps.</p>
+<h3>Computer use abilities</h3>
+<p>Claude 3.7 Sonnet includes enhanced computer use capabilities, allowing it to see a user's computer screen and take actions on their behalf through a feature called &quot;action scaling.&quot; This improvement enables the model to issue virtual mouse clicks and keyboard presses to complete tasks on a user's computer. Compared to earlier models, Claude 3.7 Sonnet can allocate more computational resources and time to these tasks, resulting in better performance.</p>
+<p>The model demonstrates improved performance on OSWorld, an evaluation measuring the capabilities of multimodal AI agents interacting with computer systems. Anthropic has implemented safety measures against &quot;prompt injection&quot; attacks, where malicious third parties might try to trick the model into performing unintended actions while using a computer.</p>
+<h2>Performance and benchmarks</h2>
+<p>Claude 3.7 Sonnet has demonstrated improved performance across various benchmarks compared to earlier Claude models and competing AI systems:</p>
+<h3>Mathematical reasoning</h3>
+<p>On mathematics tests like the American Invitational Mathematics Examination (AIME) 2024, Claude 3.7 Sonnet's performance improves logarithmically with additional thinking tokens. However, Anthropic acknowledges that mathematics is not the model's strongest domain. The company reports that Claude 3.7 Sonnet scores 23.3% on the AIME2024 in standard mode, with performance improving to 61-80% when extended thinking mode is activated.</p>
+<h3>Scientific knowledge</h3>
+<p>Using parallel test-time compute scaling with a learned scoring model and a 64K token thinking budget, Claude 3.7 Sonnet achieved an 84.8% score on the GPQA evaluation, a challenging set of questions on biology, chemistry, and physics. The physics subscore reached 96.5%.</p>
+<h3>Coding performance</h3>
+<p>Anthropic reports that Claude 3.7 Sonnet achieves state-of-the-art performance on coding benchmarks. On SWE-bench, which measures software development skills, the model scored 70.3% in standard mode, outperforming competitive models. The addition of a &quot;think&quot; tool, which provides space for structured thinking during complex tasks, further improved performance on SWE-bench by an average of 1.6%.</p>
+<h3>Agentic capabilities</h3>
+<p>Claude 3.7 Sonnet shows enhanced performance in agentic tasks, where the model must interact with its environment over multiple turns. One notable demonstration of these capabilities was the model's ability to play the video game Pokémon Red, progressing significantly further than previous Claude models. While earlier versions struggled with basic navigation, Claude 3.7 Sonnet successfully defeated multiple game bosses and earned three gym badges.</p>
+<h3>Tau-Bench</h3>
+<p>The model's performance was evaluated on <a href="https://arxiv.org/abs/2406.12045">τ-bench (tau-bench)</a>, a benchmark for testing tool use in realistic customer service scenarios. Using a &quot;think&quot; tool, which creates space for structured thinking during complex tasks, Claude 3.7 Sonnet achieved significant improvements:</p>
+<ul>
+<li>In the airline domain: 0.570 on the pass^1 metric (a 54% relative improvement over baseline)</li>
+<li>In the retail domain: 0.812 on the pass^1 metric (compared to 0.783 for baseline)</li>
+</ul>
+<h3>Other evaluations</h3>
+<p>While specific details are limited, Anthropic claims Claude 3.7 Sonnet outperforms previous models across most benchmarks, with particular strengths in coding, complex reasoning, and agentic tasks.</p>
+<p>When compared to other leading models like Google's Gemini 2.5 Pro and OpenAI's o3-mini on the <a href="https://agi.safe.ai/">Humanity's Last Exam (HLE)</a> benchmark, Claude 3.7 Sonnet scored 8.9%, below both Gemini 2.5's 18.8% and o3-mini's 14%. HLE is considered a particularly challenging benchmark designed to test the limits of current AI systems.</p>
+<h2>Safety measures</h2>
+<p>As part of Anthropic's <a href="https://www.anthropic.com/responsible-scaling-policy">Responsible Scaling Policy</a>, Claude 3.7 Sonnet undergoes extensive safety testing and implements various safeguards:</p>
+<h3>AI Safety Level</h3>
+<p>Anthropic applies their AI Safety Level (ASL) framework to assess and mitigate potential risks from their models. Claude 3.7 Sonnet was determined to meet the ASL-2 standard, the same level applied to previous Claude models. This assessment followed extensive testing by Anthropic's Frontier Red Team and Alignment Stress Testing team.</p>
+<p>Testing revealed that while Claude 3.7 Sonnet demonstrated increased sophistication and capabilities across all domains, it did not require stronger measures than the existing ASL-2 standard. Studies examining tasks related to Chemical, Biological, Radiological, and Nuclear (CBRN) weapons showed that model-assisted participants could progress further than non-assisted participants, but all attempts contained critical failures that prevented successful completion.</p>
+<p>In response to these findings, Anthropic implemented targeted classifiers and monitoring systems to enhance their ASL-2 measures.</p>
+<h3>Thought process security</h3>
+<p>To address potential risks from the visible thought process feature, Anthropic implemented encryption for thought content that might be potentially harmful. In these cases, the relevant portion of the thought process is not visible to users, though the model can still use this thinking to produce appropriate responses.</p>
+<h3>Prompt injection resistance</h3>
+<p>Anthropic enhanced safety measures for Claude's computer use capability, particularly focusing on defending against &quot;prompt injection&quot; attacks. Through new training, system prompting, and a specialized classifier, the model can now prevent these attacks 88% of the time, up from 74% without these mitigations.</p>
+<h2>Development and release</h2>
+<p>Claude 3.7 Sonnet was released on February 25, 2025, following the earlier release of Claude 3.5 Sonnet. The naming convention (3.7 rather than 4.0) suggests an incremental but significant update rather than a complete model redesign.</p>
+<p>The model was released with both free and paid access tiers:</p>
+<ul>
+<li>Free access through Claude.ai with standard features</li>
+<li>Paid access through Claude Pro subscription ($20 per month), which includes the extended thinking mode feature</li>
+</ul>
+<p>For developers, Claude 3.7 Sonnet is available through Anthropic's API with pricing set at $3 per million input tokens and $15 per million output tokens. This pricing structure is positioned at a premium compared to some competitive offerings.</p>
+<p>The model is also accessible through cloud platforms including <a href="https://aws.amazon.com/blogs/aws/anthropics-claude-3-7-sonnet-the-first-hybrid-reasoning-model-is-now-available-in-amazon-bedrock/">Amazon Bedrock</a>.</p>
+<h2>Applications and use cases</h2>
+<h3>Software development</h3>
+<p>Claude 3.7 Sonnet's enhanced coding capabilities make it particularly valuable for software development tasks. The model can analyze entire codebases, identify bugs, suggest optimizations, and generate new code. For software teams, this can accelerate development workflows, reduce debugging time, and help navigate complex system architectures.</p>
+<p>A notable application is the Claude Code command-line tool, which allows developers to access Claude 3.7 Sonnet directly from their terminal. This integration enables developers to incorporate AI assistance into their workflow with minimal context switching.</p>
+<h3>Customer service</h3>
+<p>Claude 3.7 Sonnet shows improved capabilities in customer service scenarios, particularly in handling complex policy guidelines and making consistent decisions. The model's ability to use tools effectively and process sequential information makes it suitable for customer support applications where adherence to specific policies is critical.</p>
+<p>The addition of the &quot;think&quot; tool significantly enhances performance in these scenarios by providing space for structured reasoning when following detailed guidelines or processing complex customer requests.</p>
+<h3>Complex problem solving</h3>
+<p>The extended thinking capability enables Claude 3.7 Sonnet to tackle complex problems requiring detailed analysis. This makes it useful for applications in fields such as:</p>
+<ul>
+<li>Financial analysis and modeling</li>
+<li>Scientific research and data interpretation</li>
+<li>Strategic planning and decision making</li>
+<li>Educational instruction and tutoring</li>
+</ul>
+<h3>Agent-based applications</h3>
+<p>Claude 3.7 Sonnet's improved agentic capabilities enable applications where the model must interact with its environment over multiple turns. This includes browsing the web, navigating computer interfaces, and executing complex multi-step tasks on behalf of users.</p>
+<h2>Reception and impact</h2>
+<h3>Industry reception</h3>
+<p>Claude 3.7 Sonnet has received significant attention within the AI industry, particularly for its hybrid reasoning capabilities and performance on coding tasks. Several independent evaluations have confirmed Anthropic's claims about the model's coding performance, with many developers and organizations reporting that Claude 3.7 Sonnet outperforms competing models for software development tasks.</p>
+<p>Companies like <a href="https://cursor.sh/">Cursor</a>, an AI-powered code editor, have integrated Claude 3.7 Sonnet into their products, offering it as &quot;Claude Sonnet 3.7 MAX&quot; to their users. <a href="https://vercel.com/">Vercel</a>, a platform for front-end development, has also incorporated Claude into their tools for generating web user interfaces.</p>
+<p>The model has been particularly well-received for its ability to understand large codebases and reason through complex system architectures, addressing a significant pain point for software teams working with extensive codebases.</p>
+<h3>Economic impact</h3>
+<p>Anthropic has been tracking the economic impact of Claude through its <a href="https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7">Anthropic Economic Index</a>, analyzing anonymized conversations to understand how the model is being used across different occupations and tasks.</p>
+<p>Following the launch of Claude 3.7 Sonnet, Anthropic observed:</p>
+<ol>
+<li>Increased usage for coding, educational, scientific, and healthcare applications</li>
+<li>Extended thinking mode being used predominantly for technical tasks, particularly those associated with computer science research, software development, multimedia animation, and game design</li>
+<li>No significant change in the balance between augmentative and automative uses of the model, with augmentation still comprising approximately 57% of usage</li>
+</ol>
+<p>The data suggests that Claude 3.7 Sonnet's enhanced capabilities are being applied across a range of professional contexts, with particular adoption in technical and creative fields.</p>
+<h3>Limitations and criticisms</h3>
+<p>Despite its improvements, Claude 3.7 Sonnet has several notable limitations:</p>
+<ol>
+<li><p><strong>Mathematical reasoning</strong>: Anthropic acknowledges that mathematics remains a relative weakness for the model, with performance on challenging mathematical problems lagging behind some competitors.</p>
+</li>
+<li><p><strong>Feature limitations</strong>: Unlike some competing models, Claude 3.7 Sonnet lacks built-in web browsing capabilities, image generation, and certain research features available in models from OpenAI, xAI (Grok), and Google.</p>
+</li>
+<li><p><strong>Content restrictions</strong>: Claude 3.7 Sonnet maintains stricter content restrictions than some competitors, particularly in handling sensitive topics. This has been noted as both a strength from a safety perspective and a limitation for users seeking more flexibility.</p>
+</li>
+<li><p><strong>Pricing</strong>: The API pricing for Claude 3.7 Sonnet is higher than some competitive offerings, which may limit adoption for certain use cases.</p>
+</li>
+<li><p><strong>Performance on certain benchmarks</strong>: While excelling in coding and reasoning tasks, Claude 3.7 Sonnet scored lower than some competitors on benchmarks like Humanity's Last Exam (HLE).</p>
+</li>
+</ol>
+<h2>Comparison to other models</h2>
+<h3>vs. OpenAI models</h3>
+<p>Compared to OpenAI's models like o1 and o3-mini, Claude 3.7 Sonnet shows particular strengths in coding tasks and agentic capabilities. However, OpenAI's models typically offer additional features like DALL-E image generation and web browsing capabilities that Claude lacks.</p>
+<p>On coding benchmarks like SWE-bench, Claude 3.7 Sonnet reportedly outperforms OpenAI's models, though direct comparisons can be difficult due to differences in evaluation methodologies.</p>
+<h3>vs. Google Gemini</h3>
+<p>Google's Gemini 2.5 Pro outperforms Claude 3.7 Sonnet on certain benchmarks, particularly the Humanity's Last Exam (HLE), where Gemini 2.5 scored 18.8% compared to Claude's 8.9%. Gemini also offers integrated search and multimodal capabilities not present in Claude.</p>
+<p>However, Claude 3.7 Sonnet is often cited for stronger performance in coding tasks and detailed reasoning in professional contexts.</p>
+<h3>vs. xAI Grok</h3>
+<p>Compared to xAI's Grok 3, Claude 3.7 Sonnet generally offers stronger performance on coding and reasoning tasks but maintains stricter content restrictions. Grok is noted for having fewer restrictions on generating creative content involving sensitive topics, while Claude takes a more conservative approach to content moderation.</p>
+<p>In creative writing tasks, evaluations suggest Claude 3.7 Sonnet may have an edge over Grok 3 in narrative structure and language quality, though both models have strengths in different aspects of creative generation.</p>
+<h3>vs. Previous Claude models</h3>
+<p>Claude 3.7 Sonnet demonstrates significant improvements over its predecessor, Claude 3.5 Sonnet, particularly in:</p>
+<ul>
+<li>Coding capabilities and complex reasoning</li>
+<li>Output capacity (up to 15x longer outputs)</li>
+<li>Agentic performance and tool use</li>
+<li>Handling of multi-step tasks requiring sequential decision making</li>
+</ul>
+<p>The addition of extended thinking mode represents a major architectural advancement over previous Claude models.</p>
+<h2>Technical details</h2>
+<p>Claude 3.7 Sonnet's full technical architecture has not been publicly disclosed by Anthropic, but several key technical aspects have been revealed:</p>
+<h3>Model architecture</h3>
+<p>Claude 3.7 Sonnet uses what Anthropic describes as a &quot;hybrid reasoning&quot; architecture that integrates both quick responses and extended thinking within a single model. This differs from approaches that use separate models for different types of reasoning.</p>
+<h3>Thinking budget</h3>
+<p>When using extended thinking mode through the API, developers can control the &quot;thinking budget&quot; by allocating more tokens for complex problems or limiting tokens for faster responses. This allows for optimization based on the specific use case requirements.</p>
+<h3>&quot;Think&quot; tool</h3>
+<p>Anthropic has implemented a &quot;think&quot; tool that creates dedicated space for structured thinking during complex tasks. This tool has demonstrated significant improvements in performance on benchmarks like tau-bench and SWE-bench.</p>
+<p>The tool is defined using a standard specification format:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;think&quot;,
+  &quot;description&quot;: &quot;Use the tool to think about something. It will not obtain new information or change the database, but just append the thought to the log. Use it when complex reasoning or some cache memory is needed.&quot;,
+  &quot;input_schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;thought&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;A thought to think about.&quot;
+      }
+    },
+    &quot;required&quot;: [&quot;thought&quot;]
+  }
+}
+
+</code></pre>
+<p>This approach improves Claude's ability to follow policies, make consistent decisions, and handle multi-step problems with minimal implementation overhead.</p>
+<h2>The future of Claude</h2>
+<p>Anthropic has indicated several directions for future development of the Claude model family:</p>
+<h3>Safety enhancements</h3>
+<p>While Claude 3.7 Sonnet was assessed at AI Safety Level 2 (ASL-2), Anthropic is preparing for future models that might require ASL-3 safeguards. The company is developing Constitutional Classifiers and other technologies to implement these more stringent requirements.</p>
+<h3>Context window expansion</h3>
+<p>Reports suggest Anthropic may be preparing a significant expansion of Claude's context window from the current 200K tokens to 500K tokens. Evidence for this has appeared in feature flags, suggesting the rollout may be imminent. This expanded context window would allow users to input and process substantially larger datasets or codebases in a single session.</p>
+<h3>Continued reasoning improvements</h3>
+<p>Anthropic's research into both serial and parallel test-time compute scaling suggests the company will continue to enhance Claude's reasoning capabilities in future releases. Their experiments with parallel sampling and learned scoring models have already demonstrated significant performance improvements on challenging evaluations.</p>
+<h2>See also</h2>
+<ul>
+<li><a href="https://developer.puter.com/encyclopedia/vibe-coding">Vibe Coding</a></li>
+</ul>
+<h2>References</h2>
+<ol>
+<li><a href="https://medium.com/@DaveThackeray/claude-3-7-sonnet-the-first-ai-model-that-understands-your-entire-codebase-560915c6a703">Claude 3.7 Sonnet: the first AI model that understands your entire codebase</a></li>
+<li><a href="https://www.testingcatalog.com/anthropic-may-soon-launch-claude-3-7-sonnet-with-500k-token-context-window/">Anthropic may soon launch Claude 3.7 Sonnet with 500k token context window</a></li>
+<li><a href="https://venturebeat.com/ai/anthropics-stealth-enterprise-coup-how-claude-3-7-is-becoming-the-coding-agent-of-choice/">Anthropic's stealth enterprise coup: How Claude 3.7 is becoming the coding agent of choice</a></li>
+<li><a href="https://techcrunch.com/2025/02/25/anthropics-claude-ai-is-playing-pokemon-on-twitch-slowly/">Anthropic's Claude AI is playing Pokémon on Twitch — slowly</a></li>
+<li><a href="https://aws.amazon.com/blogs/aws/anthropics-claude-3-7-sonnet-the-first-hybrid-reasoning-model-is-now-available-in-amazon-bedrock/">Claude 3.7 Sonnet: the first hybrid reasoning model is now available in Amazon Bedrock</a></li>
+<li><a href="https://www.businessinsider.com/anthropic-claude-3-7-sonnet-test-thinking-grok-chatgpt-comparison-2025-2">I tested Anthropic's Claude 3.7 Sonnet. Its 'extended thinking' mode outdoes ChatGPT and Grok, but it can overthink</a></li>
+<li><a href="https://decrypt.co/307951/claude-3-7-sonnet-takes-back-the-ai-crown">Claude 3.7 Sonnet Takes Back the AI Crown—Here's How it Stands Against the Rest</a></li>
+<li><a href="https://www.anthropic.com/engineering/claude-think-tool">The &quot;think&quot; tool: Enabling Claude to stop and think in complex tool use situations</a></li>
+<li><a href="https://www.anthropic.com/news/visible-extended-thinking">Visible extended thinking</a></li>
+<li><a href="https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7">Anthropic Economic Index: Insights from Claude Sonnet 3.7</a></li>
+<li><a href="https://www.zdnet.com/article/everyone-can-now-try-gemini-2-5-pro-for-free/">Everyone can now try Gemini 2.5 Pro - for free</a></li>
+</ol>
+<h2>Ready to Build Your First App?</h2>
+<p>Start creating powerful web applications with Puter.js today!</p>
+<p><a href="https://docs.puter.com/getting-started/">Get Started Now</a></p>
+<p><a href="https://docs.puter.com/">Read the Docs</a>• <a href="https://docs.puter.com/playground/">Try the Playground</a></p>
+
+</article>
+</body>
+</html>

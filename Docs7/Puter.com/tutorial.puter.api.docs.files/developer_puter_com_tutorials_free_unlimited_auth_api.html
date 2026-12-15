@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free, Unlimited Auth API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h2><a href="https://developer.puter.com/tutorials/">Tutorials</a></h2>
+<h1>Free, Unlimited Auth API</h1>
+<p>This tutorial will show you how to implement user authentication in your web applications using Puter.js, completely free and without any API keys or usage restrictions. Using Puter.js, you can add secure user authentication to your applications without managing servers, databases, or authentication providers.</p>
+<h2>Getting Started</h2>
+<p>Puter.js works without any API keys or sign-ups. To start using Puter.js, include the following script tag in your HTML file, either in the <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code> section:</p>
+<pre><code class="language-hljs">&lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+
+</code></pre>
+<p>You're now ready to use Puter.js for free authentication capabilities. No API keys or sign-ups are required.</p>
+<h2>Example 1Basic Authentication Flow</h2>
+<p>Here's a simple example showing how to implement a sign-in button and handle authentication:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;button id=&quot;sign-in&quot;&gt;Sign in&lt;/button&gt;
+    &lt;div id=&quot;user-info&quot;&gt;&lt;/div&gt;
+
+    &lt;script&gt;
+        // Get the sign in button
+        const signInButton = document.getElementById('sign-in');
+        const userInfoDiv = document.getElementById('user-info');
+
+        // Add click event listener to the sign in button
+        signInButton.addEventListener('click', async () =&gt; {
+            try {
+                // Attempt to sign in
+                await puter.auth.signIn();
+
+                // Get user information after successful sign in
+                const user = await puter.auth.getUser();
+                userInfoDiv.innerHTML = `Welcome, ${user.username}!`;
+
+                // Hide the sign in button
+                signInButton.style.display = 'none';
+            } catch (error) {
+                console.error('Sign in failed:', error);
+            }
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Example 2Check Authentication Status</h2>
+<p>You can check if a user is already signed in using the <a href="https://docs.puter.com/Auth/isSignedIn/"><code>isSignedIn()</code></a> method:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;div id=&quot;status&quot;&gt;&lt;/div&gt;
+    &lt;button id=&quot;sign-in&quot; style=&quot;display: none;&quot;&gt;Sign in&lt;/button&gt;
+    &lt;button id=&quot;sign-out&quot; style=&quot;display: none;&quot;&gt;Sign out&lt;/button&gt;
+
+    &lt;script&gt;
+        const statusDiv = document.getElementById('status');
+        const signInButton = document.getElementById('sign-in');
+        const signOutButton = document.getElementById('sign-out');
+
+        // Function to update UI based on auth state
+        async function updateAuthUI() {
+            if (puter.auth.isSignedIn()) {
+                const user = await puter.auth.getUser();
+                statusDiv.textContent = `Signed in as: ${user.username}`;
+                signInButton.style.display = 'none';
+                signOutButton.style.display = 'block';
+            } else {
+                statusDiv.textContent = 'Not signed in';
+                signInButton.style.display = 'block';
+                signOutButton.style.display = 'none';
+            }
+        }
+
+        // Set up event listeners
+        signInButton.addEventListener('click', async () =&gt; {
+            await puter.auth.signIn();
+            updateAuthUI();
+        });
+
+        signOutButton.addEventListener('click', () =&gt; {
+            puter.auth.signOut();
+            updateAuthUI();
+        });
+
+        // Check initial auth state
+        updateAuthUI();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Example 3Protected Content</h2>
+<p>Here's how to create a simple application with protected content that's only visible to authenticated users:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;div id=&quot;public-content&quot;&gt;
+        &lt;h1&gt;Welcome to Our App&lt;/h1&gt;
+        &lt;p&gt;Please sign in to view protected content.&lt;/p&gt;
+        &lt;button id=&quot;sign-in&quot;&gt;Sign in&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;protected-content&quot; style=&quot;display: none;&quot;&gt;
+        &lt;h1&gt;Protected Content&lt;/h1&gt;
+        &lt;p&gt;Welcome to the protected area of our application!&lt;/p&gt;
+        &lt;button id=&quot;sign-out&quot;&gt;Sign out&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        const publicContent = document.getElementById('public-content');
+        const protectedContent = document.getElementById('protected-content');
+        const signInButton = document.getElementById('sign-in');
+        const signOutButton = document.getElementById('sign-out');
+
+        async function updateUI() {
+            if (puter.auth.isSignedIn()) {
+                publicContent.style.display = 'none';
+                protectedContent.style.display = 'block';
+            } else {
+                publicContent.style.display = 'block';
+                protectedContent.style.display = 'none';
+            }
+        }
+
+        signInButton.addEventListener('click', async () =&gt; {
+            await puter.auth.signIn();
+            updateUI();
+        });
+
+        signOutButton.addEventListener('click', () =&gt; {
+            puter.auth.signOut();
+            updateUI();
+        });
+
+        // Check initial auth state
+        updateUI();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Example 4Combining Auth with Cloud Storage</h2>
+<p>Here's an example that combines authentication with cloud storage to create a simple personal notes application:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;div id=&quot;auth-container&quot;&gt;
+        &lt;button id=&quot;sign-in&quot;&gt;Sign in to access your notes&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;notes-container&quot; style=&quot;display: none;&quot;&gt;
+        &lt;h2&gt;My Notes&lt;/h2&gt;
+        &lt;textarea id=&quot;note-content&quot; rows=&quot;10&quot; cols=&quot;50&quot;&gt;&lt;/textarea&gt;
+        &lt;br&gt;
+        &lt;button id=&quot;save-note&quot;&gt;Save Note&lt;/button&gt;
+        &lt;button id=&quot;sign-out&quot;&gt;Sign out&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        const authContainer = document.getElementById('auth-container');
+        const notesContainer = document.getElementById('notes-container');
+        const noteContent = document.getElementById('note-content');
+        const saveNoteButton = document.getElementById('save-note');
+        const signInButton = document.getElementById('sign-in');
+        const signOutButton = document.getElementById('sign-out');
+
+        async function loadNote() {
+            try {
+                const blob = await puter.fs.read('my-note.txt');
+                const text = await blob.text();
+                noteContent.value = text;
+            } catch (error) {
+                // File doesn't exist yet, that's okay
+                noteContent.value = '';
+            }
+        }
+
+        async function saveNote() {
+            await puter.fs.write('my-note.txt', noteContent.value);
+            alert('Note saved!');
+        }
+
+        async function updateUI() {
+            if (puter.auth.isSignedIn()) {
+                authContainer.style.display = 'none';
+                notesContainer.style.display = 'block';
+                await loadNote();
+            } else {
+                authContainer.style.display = 'block';
+                notesContainer.style.display = 'none';
+            }
+        }
+
+        signInButton.addEventListener('click', async () =&gt; {
+            await puter.auth.signIn();
+            updateUI();
+        });
+
+        signOutButton.addEventListener('click', () =&gt; {
+            puter.auth.signOut();
+            updateUI();
+        });
+
+        saveNoteButton.addEventListener('click', saveNote);
+
+        // Check initial auth state
+        updateUI();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>That's it! You now have a free and unlimited authentication system using Puter.js. This allows you to add secure user authentication to your web applications without managing servers or worrying about usage limits.</p>
+<h2>Best Practices</h2>
+<p>When implementing authentication in your web applications with Puter.js, always verify the authentication status before displaying protected content. This can be done using the <a href="https://docs.puter.com/Auth/isSignedIn/"><code>isSignedIn()</code></a> method at key points in your application flow.</p>
+<p>Your application should handle authentication errors gracefully and provide clear feedback to users when authentication fails. It's crucial to update your UI immediately after any authentication state changes to maintain a consistent user experience.</p>
+<p>Consider building on top of the authentication system by combining it with other Puter.js features. For example, you might use cloud storage to save user preferences or leverage the AI capabilities to provide personalized experiences for authenticated users.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openai-api">Free, Unlimited OpenAI API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-claude-35-sonnet-api">Free, Unlimited Claude API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openrouter-api">Free, Unlimited OpenRouter API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-text-to-speech-api">Free, Unlimited Text-to-Speech API</a></li>
+</ul>
+<h2>Ready to Build Your First App?</h2>
+<p>Start creating powerful web applications with Puter.js today!</p>
+<p><a href="https://docs.puter.com/getting-started/">Get Started Now</a></p>
+<p><a href="https://docs.puter.com/">Read the Docs</a>• <a href="https://docs.puter.com/playground/">Try the Playground</a></p>
+
+</article>
+</body>
+</html>

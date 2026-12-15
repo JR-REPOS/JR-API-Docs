@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini Thinking</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Gemini Thinking</h1>
+<p>The Gemini 2.5 series models use an internal &quot;thinking process&quot; during response generation. This process contributes to their improved reasoning capabilities and helps them use multi-step planning to solve complex tasks. This makes these models especially good at coding, advanced mathematics, data analysis, and other tasks that require planning or thinking.</p>
+<p>This guide shows you how to work with Gemini's thinking capabilities using the Gemini API.</p>
+<h2>Use thinking models</h2>
+<p>Models with thinking capabilities are available in Google AI Studio and through the Gemini API. Thinking is on by default in both the API and AI Studio because the 2.5 series models have the ability to automatically decide when and how much to think based on the prompt. For most use cases, it's beneficial to leave thinking on. But if you want to turn thinking off, you can do so by setting the <code>thinkingBudget</code> parameter to 0.</p>
+<h3>Send a basic request</h3>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client(api_key=&quot;GOOGLE_API_KEY&quot;)
+prompt = &quot;Explain the concept of Occam's Razor and provide a simple, everyday example.&quot;
+response = client.models.generate_content(
+    model=&quot;gemini-2.5-flash-preview-04-17&quot;,
+    contents=prompt
+)
+
+print(response.text)
+</code></pre>
+<h3>Set budget on thinking models</h3>
+<p>The <code>thinkingBudget</code> parameter gives the model guidance on the number of thinking tokens it can use when generating a response. A greater number of tokens is typically associated with more detailed thinking, which is needed for solving more complex tasks. <code>thinkingBudget</code> must be an integer in the range 0 to 24576. Setting the thinking budget to 0 disables thinking.</p>
+<p>Depending on the prompt, the model might overflow or underflow the token budget.</p>
+<p>Example:</p>
+<pre><code class="language-python">from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+response = client.models.generate_content(
+    model=&quot;gemini-2.5-flash-preview-04-17&quot;,
+    contents=&quot;Explain the Occam's Razor concept and provide everyday examples of it&quot;,
+    config=types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(thinking_budget=1024)
+    ),
+)
+
+print(response.text)
+</code></pre>
+<h2>Use tools with thinking models</h2>
+<p>You can combine your use of the thinking models with any of Gemini's tools and capabilities to perform actions beyond generating text. This allows them to interact with external systems, execute code, or access real-time information, incorporating the results into their reasoning and final response.</p>
+<ul>
+<li><p>The search tool allows the model to query external search engines to find up-to-date information or information beyond its training data. This is useful for questions about recent events or highly specific topics.</p>
+</li>
+<li><p>The code execution tool enables the model to generate and run Python code to perform calculations, manipulate data, or solve problems that are best handled algorithmically. The model receives the code's output and can use it in its response.</p>
+</li>
+<li><p>With structured output, you can constrain Gemini to respond with JSON, a structured output format suitable for automated processing. This is particularly useful for integrating the model's output into applications.</p>
+</li>
+<li><p>Function calling connects the thinking model to external tools and APIs, so it can reason around when to call the right function and what parameters to provide.</p>
+</li>
+</ul>
+<h2>Best practices</h2>
+<p>This section includes some guidance for using thinking models efficiently.</p>
+<h3>Debugging and steering</h3>
+<ul>
+<li><p><strong>Review reasoning</strong>: When you're not getting your expected response from the thinking models, it can help to carefully analyze Gemini's reasoning process. You can see how it broke down the task and arrived at its conclusion, and use that information to correct towards the right results.</p>
+</li>
+<li><p><strong>Provide Guidance in Reasoning</strong>: If you're hoping for a particularly lengthy output, you may want to provide guidance in your prompt to constrain the amount of thinking the model uses. This lets you reserve more of the token output for your response.</p>
+</li>
+</ul>
+<h3>Task complexity</h3>
+<ul>
+<li><p><strong>Easy Tasks (Thinking could be OFF):</strong> For straightforward requests, complex reasoning isn't required such as straightforward fact retrieval or classification, thinking is not required. Examples include:</p>
+<ul>
+<li>&quot;Where was DeepMind founded?&quot;</li>
+<li>&quot;Is this email asking for a meeting or just providing information?&quot;</li>
+</ul>
+</li>
+<li><p><strong>Medium Tasks (Default/Some Thinking):</strong> Many common requests benefit from a degree of step-by-step processing or deeper understanding. Gemini can flexibly use thinking capability for tasks like:</p>
+<ul>
+<li>Analogize photosynthesis and growing up.</li>
+<li>Compare and contrast electric cars and hybrid cars.</li>
+</ul>
+</li>
+<li><p><strong>Hard Tasks (Maximum Thinking Capability):</strong> For truly complex challenges, the AI needs to engage its full reasoning and planning capabilities, often involving many internal steps before providing an answer. Examples include:</p>
+<ul>
+<li>Solve problem 1 in AIME 2025: Find the sum of all integer bases b &gt; 9 for which 17b is a divisor of 97b.</li>
+<li>Write Python code for a web application that visualizes real-time stock market data, including user authentication. Make it as efficient as possible.</li>
+</ul>
+</li>
+</ul>
+
+</article>
+</body>
+</html>

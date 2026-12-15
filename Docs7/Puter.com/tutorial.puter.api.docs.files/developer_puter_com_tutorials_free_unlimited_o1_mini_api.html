@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free, Unlimited o1-mini API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h2><a href="https://developer.puter.com/tutorials/">Tutorials</a></h2>
+<h1>Free, Unlimited o1-mini API</h1>
+<p>This tutorial will show you how to use Puter.js to access OpenAI's o1-mini capabilities for free, without any API keys or usage restrictions. Using Puter.js, you can leverage o1-mini's impressive reasoning abilities for various tasks from problem-solving to content generation, all without worrying about usage limits or costs.</p>
+<p>Puter is the pioneer of the <a href="https://docs.puter.com/user-pays-model/">&quot;User Pays&quot; model</a>, which allows developers to incorporate AI capabilities into their applications while users cover their own usage costs. This model enables developers to access advanced AI capabilities for free, without any API keys or server-side setup.</p>
+<h2>Getting Started</h2>
+<p>Puter.js works without any API keys or sign-ups. To start using Puter.js, include the following script tag in your HTML file, either in the <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code> section:</p>
+<pre><code class="language-hljs">&lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+
+</code></pre>
+<p>You're now ready to use Puter.js for free access to o1-mini capabilities. No API keys or sign-ups are required.</p>
+<h2>Example 1Basic Reasoning with o1-mini</h2>
+<p>Let's start with a simple example showing how to use o1-mini's reasoning capabilities:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        puter.ai.chat(&quot;Solve this logic puzzle: A man has to cross a river with a wolf, a goat, and a cabbage. The boat can only hold the man and one other item. If left unattended, the wolf will eat the goat, and the goat will eat the cabbage. How can he get all three across safely?&quot;, {model: 'openrouter:openai/o1-mini'})
+            .then(response =&gt; {
+                document.body.innerHTML = response.message.content;
+            });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example demonstrates o1-mini's ability to solve complex logic problems through careful reasoning. The model will break down the steps needed to safely transport all items across the river.</p>
+<h2>Example 2Stream Responses for Math Problems</h2>
+<p>For mathematical reasoning, it's often helpful to see the model's step-by-step thinking. Here's how to use streaming to display the reasoning process in real-time:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;div id=&quot;output&quot;&gt;&lt;/div&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function solveWithStreaming() {
+            const outputDiv = document.getElementById('output');
+            outputDiv.innerHTML = &quot;Solving problem...&lt;br&gt;&quot;;
+
+            const response = await puter.ai.chat(
+                &quot;Calculate the indefinite integral of x²sin(x). Show your work step by step.&quot;,
+                {model: 'openrouter:openai/o1-mini', stream: true}
+            );
+
+            outputDiv.innerHTML = &quot;&quot;;
+            for await (const part of response) {
+                if (part?.text) {
+                    outputDiv.innerHTML += part.text;
+                }
+            }
+        }
+
+        solveWithStreaming();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example showcases o1-mini's mathematical reasoning abilities by tackling a calculus problem. Using streaming provides a better user experience for complex problems where seeing the step-by-step reasoning is valuable.</p>
+<h2>Example 3Interactive Learning Assistant</h2>
+<p>Here's how to create a simple interactive learning assistant that provides explanations on various topics:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;div style=&quot;max-width: 800px; margin: 20px auto; font-family: Arial, sans-serif;&quot;&gt;
+        &lt;h1&gt;o1-mini Learning Assistant&lt;/h1&gt;
+        &lt;div&gt;
+            &lt;select id=&quot;topic-select&quot;&gt;
+                &lt;option value=&quot;physics&quot;&gt;Physics&lt;/option&gt;
+                &lt;option value=&quot;chemistry&quot;&gt;Chemistry&lt;/option&gt;
+                &lt;option value=&quot;biology&quot;&gt;Biology&lt;/option&gt;
+                &lt;option value=&quot;math&quot;&gt;Mathematics&lt;/option&gt;
+                &lt;option value=&quot;computer-science&quot;&gt;Computer Science&lt;/option&gt;
+            &lt;/select&gt;
+            &lt;input type=&quot;text&quot; id=&quot;question-input&quot; placeholder=&quot;Enter your question here...&quot; style=&quot;width: 60%; padding: 8px; margin: 10px 0;&quot;&gt;
+            &lt;button onclick=&quot;askQuestion()&quot; style=&quot;padding: 8px 16px;&quot;&gt;Ask&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;loading&quot; style=&quot;display: none;&quot;&gt;Thinking...&lt;/div&gt;
+        &lt;div id=&quot;response-container&quot; style=&quot;margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; display: none;&quot;&gt;
+            &lt;h3 id=&quot;question-display&quot;&gt;&lt;/h3&gt;
+            &lt;div id=&quot;answer-display&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function askQuestion() {
+            const topic = document.getElementById('topic-select').value;
+            const question = document.getElementById('question-input').value;
+
+            if (!question) return;
+
+            // Show loading indicator
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('response-container').style.display = 'none';
+
+            // Construct the prompt
+            const prompt = `I'm studying ${topic} and have the following question: ${question}.
+            Please provide a clear, educational explanation appropriate for a student.`;
+
+            try {
+                const response = await puter.ai.chat(prompt, {model: 'openrouter:openai/o1-mini'});
+
+                // Display the response
+                document.getElementById('question-display').textContent = question;
+                document.getElementById('answer-display').innerHTML = response.message.content.replace(/\n/g, '&lt;br&gt;');
+                document.getElementById('response-container').style.display = 'block';
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('answer-display').innerHTML = 'Sorry, there was an error processing your request.';
+                document.getElementById('response-container').style.display = 'block';
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // Allow sending question with Enter key
+        document.getElementById('question-input').addEventListener('keypress', (e) =&gt; {
+            if (e.key === 'Enter') askQuestion();
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example creates an interactive learning assistant that leverages o1-mini's knowledge across various academic subjects. Students can select a topic and ask specific questions to receive explanations tailored to their educational needs.</p>
+<h2>Example 4Decision Tree Generator</h2>
+<p>Here's an example of using o1-mini to create a decision tree for complex decision-making scenarios:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;div style=&quot;max-width: 800px; margin: 20px auto; font-family: Arial, sans-serif;&quot;&gt;
+        &lt;h1&gt;Decision Tree Generator&lt;/h1&gt;
+        &lt;div&gt;
+            &lt;textarea id=&quot;scenario-input&quot; rows=&quot;4&quot; style=&quot;width: 100%; margin: 10px 0;&quot; placeholder=&quot;Describe a decision-making scenario (e.g., 'Should I buy a house or continue renting?')&quot;&gt;&lt;/textarea&gt;
+            &lt;button onclick=&quot;generateTree()&quot; style=&quot;padding: 8px 16px;&quot;&gt;Generate Decision Tree&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;loading&quot; style=&quot;display: none; margin-top: 20px;&quot;&gt;Generating decision tree...&lt;/div&gt;
+        &lt;div id=&quot;result&quot; style=&quot;margin-top: 20px; white-space: pre-wrap;&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        async function generateTree() {
+            const scenario = document.getElementById('scenario-input').value;
+            if (!scenario) return;
+
+            const resultDiv = document.getElementById('result');
+            const loadingDiv = document.getElementById('loading');
+
+            loadingDiv.style.display = 'block';
+            resultDiv.innerHTML = '';
+
+            const prompt = `
+Generate a decision tree for the following scenario: &quot;${scenario}&quot;
+
+Format the decision tree with the following:
+1. State the core decision as the main node
+2. Identify 2-3 primary branches (options)
+3. For each option, list:
+   - Key considerations
+   - Potential outcomes
+   - Secondary decisions that might arise
+4. Include a brief analysis of the trade-offs for each major branch
+
+Present the decision tree in a structured, easy-to-follow format.`;
+
+            try {
+                const response = await puter.ai.chat(prompt, {
+                    model: 'openrouter:openai/o1-mini',
+                    stream: true
+                });
+
+                for await (const part of response) {
+                    if (part?.text) {
+                        resultDiv.innerHTML += part.text;
+                    }
+                }
+            } catch (error) {
+                resultDiv.innerHTML = 'Error generating decision tree: ' + error.message;
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>This example showcases o1-mini's ability to analyze complex scenarios and create structured decision frameworks. The generator helps users break down difficult decisions by identifying key options, considerations, and potential outcomes.</p>
+<h2>Best Practices</h2>
+<p>When using o1-mini through Puter.js, keep these best practices in mind:</p>
+<ol>
+<li><strong>Be specific with prompts</strong>: o1-mini performs best when given clear, specific instructions</li>
+<li><strong>Use streaming for complex reasoning</strong>: When the model needs to work through multi-step problems, streaming provides a better user experience</li>
+<li><strong>Structure your prompts</strong>: For complex tasks, structure your prompts with clear sections or numbered points</li>
+<li><strong>Request step-by-step reasoning</strong>: When solving problems, explicitly ask for step-by-step explanations to leverage o1-mini's reasoning capabilities</li>
+<li><strong>Handle errors gracefully</strong>: Always implement error handling to provide feedback if the API request fails</li>
+</ol>
+<p>That's it! You now have free, unlimited access to OpenAI's o1-mini model using Puter.js. This allows you to leverage powerful reasoning capabilities for your applications without worrying about API keys or usage limits.</p>
+<h2>Related</h2>
+<ul>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openai-api">Free, Unlimited OpenAI API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-o3-mini-api">Free, Unlimited o3-mini API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-claude-35-sonnet-api">Free, Unlimited Claude API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-gemini-api">Free, Unlimited Gemini API</a></li>
+<li><a href="https://developer.puter.com/tutorials/serverless-ai-forever-free-for-developers">Serverless AI: Forever Free for Developers</a></li>
+</ul>
+<h2>Ready to Build Your First App?</h2>
+<p>Start creating powerful web applications with Puter.js today!</p>
+<p><a href="https://docs.puter.com/getting-started/">Get Started Now</a></p>
+<p><a href="https://docs.puter.com/">Read the Docs</a>• <a href="https://docs.puter.com/playground/">Try the Playground</a></p>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troubleshoot Google AI Studio</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio#main-content">Skip to main content</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio?hl=ko">한국어</a></li>
+</ul>
+<p><a href="https://ai.google.dev/_d/signin?continue=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fdocs%2Ftroubleshoot-ai-studio&amp;prompt=select_account">Sign in</a></p>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio#understand-403-errors">Understand 403 Access Restricted errors</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio#resolve-no-content">Resolve No Content responses on Google AI Studio</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio#check-token-usage">Check token usage and limits</a></li>
+</ul>
+<p>Introducing Gemini 2.5 Flash, Veo 2, and updates to the Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">Learn more</a></p>
+<ul>
+<li><a href="https://ai.google.dev/">Home</a></li>
+<li><a href="https://ai.google.dev/gemini-api">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Models</a></li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<h1>Troubleshoot Google AI Studio</h1>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio#understand-403-errors">Understand 403 Access Restricted errors</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio#resolve-no-content">Resolve No Content responses on Google AI Studio</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/troubleshoot-ai-studio#check-token-usage">Check token usage and limits</a></li>
+</ul>
+<p>This page provides suggestions for troubleshooting Google AI Studio if you
+encounter issues.</p>
+<h2>Understand 403 Access Restricted errors</h2>
+<p>If you see a 403 Access Restricted error, you are using Google AI Studio in a
+way that does not follow the <a href="https://ai.google.dev/terms">Terms of Service</a>. One common reason is
+you are not located in a <a href="https://ai.google.dev/available_regions">supported region</a>.</p>
+<h2>Resolve No Content responses on Google AI Studio</h2>
+<p>A warning <strong>No Content</strong> message appears on
+Google AI Studio if the content is blocked for any reason. To see more details,
+hold the pointer over <strong>No Content</strong> and click
+warning <strong>Safety</strong>.</p>
+<p>If the response was blocked due to <a href="https://ai.google.dev/docs/safety_setting">safety settings</a> and
+you considered the <a href="https://ai.google.dev/docs/safety_guidance">safety risks</a> for your use case, you
+can modify the
+<a href="https://ai.google.dev/docs/safety_setting#safety_settings_in_makersuite">safety settings</a>
+to influence the returned response.</p>
+<p>If the response was blocked but not due to the safety settings, the query or
+response may violate the <a href="https://ai.google.dev/terms">Terms of Service</a> or be otherwise unsupported.</p>
+<h2>Check token usage and limits</h2>
+<p>When you have a prompt open, the <strong>Text Preview</strong> button at the bottom of the
+screen shows the current tokens used for the content of your prompt and the
+maximum token count for the model being used.</p>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+<p>Last updated 2025-02-25 UTC.</p>
+
+</article>
+</body>
+</html>

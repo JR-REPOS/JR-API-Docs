@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image understanding</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/image-understanding#main-content">Skip to main content</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding?hl=ko">한국어</a></li>
+</ul>
+<p><a href="https://ai.google.dev/_d/signin?continue=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fdocs%2Fimage-understanding&amp;prompt=select_account">Sign in</a></p>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#image-input">Image input</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#upload-image">Upload an image file</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#inline-image">Pass image data inline</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#multiple-images">Prompting with multiple images</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#bbox">Get a bounding box for an object</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#segmentation">Image segmentation</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#supported-formats">Supported image formats</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#technical-details-image">Technical details about images</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#whats-next">What's next</a></li>
+</ul>
+<p>Introducing Gemini 2.5 Flash, Veo 2, and updates to the Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">Learn more</a></p>
+<ul>
+<li><a href="https://ai.google.dev/">Home</a></li>
+<li><a href="https://ai.google.dev/gemini-api">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Models</a></li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<h1>Image understanding</h1>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#image-input">Image input</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#upload-image">Upload an image file</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#inline-image">Pass image data inline</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#multiple-images">Prompting with multiple images</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#bbox">Get a bounding box for an object</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#segmentation">Image segmentation</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#supported-formats">Supported image formats</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#technical-details-image">Technical details about images</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#whats-next">What's next</a></li>
+</ul>
+<p>Gemini models can process images, enabling many frontier developer use cases
+that would have historically required domain specific models.
+Some of Gemini's vision capabilities include the ability to:</p>
+<ul>
+<li>Caption and answer questions about images</li>
+<li>Transcribe and reason over PDFs, including up to 2 million tokens</li>
+<li>Detect objects in an image and return bounding box coordinates for them</li>
+<li>Segment objects within an image</li>
+</ul>
+<p>Gemini was built to be multimodal from the ground up and we continue to push the
+frontier of what is possible. This guide shows how to use the Gemini API to
+generate text responses based on image inputs and perform common image
+understanding tasks.</p>
+<h3>Before you begin</h3>
+<p>Before calling the Gemini API, ensure you have <a href="https://ai.google.dev/gemini-api/docs/downloads">your SDK of choice</a>
+installed, and a <a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API key</a> configured and ready to use.</p>
+<h2>Image input</h2>
+<p>You can provide images as input to Gemini in the following ways:</p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#upload-image">Upload an image file</a> using the File API before making a
+request to <code>generateContent</code>. Use this method for files larger than 20MB or
+when you want to reuse the file across multiple requests.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/image-understanding#inline-image">Pass inline image data</a> with the request to <code>generateContent</code>. Use this method for smaller files (&lt;20MB total request size) or images fetched directly from URLs.</li>
+</ul>
+<h3>Upload an image file</h3>
+<p>You can use the <a href="https://ai.google.dev/gemini-api/docs/files">Files API</a> to upload an image
+file. Always use the Files API when the total request size (including the file,
+text prompt, system instructions, etc.) is larger than 20 MB, or if you intend
+to use the same image in multiple prompts.</p>
+<p>The following code uploads an image file and then uses the file in a call to
+<code>generateContent</code>.</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/image-understanding#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#javascript">JavaScript</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#go">Go</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#rest">REST</a>More</p>
+<pre><code>from google import genai
+
+client = genai.Client(api_key=&quot;GOOGLE_API_KEY&quot;)
+
+my_file = client.files.upload(file=&quot;path/to/sample.jpg&quot;)
+
+response = client.models.generate_content(
+    model=&quot;gemini-2.0-flash&quot;,
+    contents=[my_file, &quot;Caption this image.&quot;],
+)
+
+print(response.text)
+
+</code></pre>
+<pre><code>import {
+  GoogleGenAI,
+  createUserContent,
+  createPartFromUri,
+} from &quot;@google/genai&quot;;
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+
+async function main() {
+  const myfile = await ai.files.upload({
+    file: &quot;path/to/sample.jpg&quot;,
+    config: { mimeType: &quot;image/jpeg&quot; },
+  });
+
+  const response = await ai.models.generateContent({
+    model: &quot;gemini-2.0-flash&quot;,
+    contents: createUserContent([\
+      createPartFromUri(myfile.uri, myfile.mimeType),\
+      &quot;Caption this image.&quot;,\
+    ]),
+  });
+  console.log(response.text);
+}
+
+await main();
+
+</code></pre>
+<pre><code>file, err := client.UploadFileFromPath(ctx, &quot;path/to/sample.jpg&quot;, nil)
+if err != nil {
+    log.Fatal(err)
+}
+defer client.DeleteFile(ctx, file.Name)
+
+model := client.GenerativeModel(&quot;gemini-2.0-flash&quot;)
+resp, err := model.GenerateContent(ctx,
+    genai.FileData{URI: file.URI},
+    genai.Text(&quot;Caption this image.&quot;))
+if err != nil {
+    log.Fatal(err)
+}
+
+printResponse(resp)
+
+</code></pre>
+<pre><code>IMAGE_PATH=&quot;path/to/sample.jpg&quot;
+MIME_TYPE=$(file -b --mime-type &quot;${IMAGE_PATH}&quot;)
+NUM_BYTES=$(wc -c &lt; &quot;${IMAGE_PATH}&quot;)
+DISPLAY_NAME=IMAGE
+
+tmp_header_file=upload-header.tmp
+
+# Initial resumable request defining metadata.
+# The upload url is in the response headers dump them to a file.
+curl &quot;https://generativelanguage.googleapis.com/upload/v1beta/files?key=${GOOGLE_API_KEY}&quot; \
+  -D upload-header.tmp \
+  -H &quot;X-Goog-Upload-Protocol: resumable&quot; \
+  -H &quot;X-Goog-Upload-Command: start&quot; \
+  -H &quot;X-Goog-Upload-Header-Content-Length: ${NUM_BYTES}&quot; \
+  -H &quot;X-Goog-Upload-Header-Content-Type: ${MIME_TYPE}&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &quot;{'file': {'display_name': '${DISPLAY_NAME}'}}&quot; 2&gt; /dev/null
+
+upload_url=$(grep -i &quot;x-goog-upload-url: &quot; &quot;${tmp_header_file}&quot; | cut -d&quot; &quot; -f2 | tr -d &quot;\r&quot;)
+rm &quot;${tmp_header_file}&quot;
+
+# Upload the actual bytes.
+curl &quot;${upload_url}&quot; \
+  -H &quot;Content-Length: ${NUM_BYTES}&quot; \
+  -H &quot;X-Goog-Upload-Offset: 0&quot; \
+  -H &quot;X-Goog-Upload-Command: upload, finalize&quot; \
+  --data-binary &quot;@${IMAGE_PATH}&quot; 2&gt; /dev/null &gt; file_info.json
+
+file_uri=$(jq &quot;.file.uri&quot; file_info.json)
+echo file_uri=$file_uri
+
+# Now generate content using that file
+curl &quot;https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=$GOOGLE_API_KEY&quot; \
+    -H 'Content-Type: application/json' \
+    -X POST \
+    -d '{
+      &quot;contents&quot;: [{\
+        &quot;parts&quot;:[\
+          {&quot;file_data&quot;:{&quot;mime_type&quot;: &quot;${MIME_TYPE}&quot;, &quot;file_uri&quot;: '$file_uri'}},\
+          {&quot;text&quot;: &quot;Caption this image.&quot;}]\
+        }]
+      }' 2&gt; /dev/null &gt; response.json
+
+cat response.json
+echo
+
+jq &quot;.candidates[].content.parts[].text&quot; response.json
+
+</code></pre>
+<p>To learn more about working with media files,
+see <a href="https://ai.google.dev/gemini-api/docs/files">Files API</a>.</p>
+<h3>Pass image data inline</h3>
+<p>Instead of uploading an image file, you can pass inline image data in the
+request to <code>generateContent</code>. This is suitable for smaller images
+(less than 20MB total request size) or images fetched directly from URLs.</p>
+<p>You can provide image data as Base64 encoded strings or by reading local files
+directly (depending on the SDK).</p>
+<p><strong>Local image file:</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/image-understanding#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#javascript">JavaScript</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#go">Go</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#rest">REST</a>More</p>
+<pre><code>  from google.genai import types
+
+  with open('path/to/small-sample.jpg', 'rb') as f:
+      image_bytes = f.read()
+
+  response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    contents=[\
+      types.Part.from_bytes(\
+        data=image_bytes,\
+        mime_type='image/jpeg',\
+      ),\
+      'Caption this image.'\
+    ]
+  )
+
+  print(response.text)
+
+</code></pre>
+<pre><code>import { GoogleGenAI } from &quot;@google/genai&quot;;
+import * as fs from &quot;node:fs&quot;;
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+const base64ImageFile = fs.readFileSync(&quot;path/to/small-sample.jpg&quot;, {
+  encoding: &quot;base64&quot;,
+});
+
+const contents = [\
+  {\
+    inlineData: {\
+      mimeType: &quot;image/jpeg&quot;,\
+      data: base64ImageFile,\
+    },\
+  },\
+  { text: &quot;Caption this image.&quot; },\
+];
+
+const response = await ai.models.generateContent({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: contents,
+});
+console.log(response.text);
+
+</code></pre>
+<pre><code>model := client.GenerativeModel(&quot;gemini-2.0-flash&quot;)
+
+bytes, err := os.ReadFile(&quot;path/to/small-sample.jpg&quot;)
+if err != nil {
+  log.Fatal(err)
+}
+
+prompt := []genai.Part{
+  genai.Blob{MIMEType: &quot;image/jpeg&quot;, Data: bytes},
+  genai.Text(&quot;Caption this image.&quot;),
+}
+
+resp, err := model.GenerateContent(ctx, prompt...)
+if err != nil {
+  log.Fatal(err)
+}
+
+for _, c := range resp.Candidates {
+  if c.Content != nil {
+    fmt.Println(*c.Content)
+  }
+}
+
+</code></pre>
+<pre><code>IMG_PATH=/path/to/your/image1.jpg
+
+if [[ &quot;$(base64 --version 2&gt;&amp;1)&quot; = *&quot;FreeBSD&quot;* ]]; then
+  B64FLAGS=&quot;--input&quot;
+else
+  B64FLAGS=&quot;-w0&quot;
+fi
+
+curl &quot;https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=$GOOGLE_API_KEY&quot; \
+    -H 'Content-Type: application/json' \
+    -X POST \
+    -d '{
+      &quot;contents&quot;: [{\
+        &quot;parts&quot;:[\
+            {\
+              &quot;inline_data&quot;: {\
+                &quot;mime_type&quot;:&quot;image/jpeg&quot;,\
+                &quot;data&quot;: &quot;'\$(base64 \$B64FLAGS \$IMG_PATH)'&quot;\
+              }\
+            },\
+            {&quot;text&quot;: &quot;Caption this image.&quot;},\
+        ]\
+      }]
+    }' 2&gt; /dev/null
+
+</code></pre>
+<p><strong>Image from URL:</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/image-understanding#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#javascript">JavaScript</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#go">Go</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#rest">REST</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+import requests
+
+image_path = &quot;https://goo.gle/instrument-img&quot;
+image_bytes = requests.get(image_path).content
+image = types.Part.from_bytes(
+  data=image_bytes, mime_type=&quot;image/jpeg&quot;
+)
+
+client = genai.Client(api_key=&quot;GOOGLE_API_KEY&quot;)
+response = client.models.generate_content(
+    model=&quot;gemini-2.0-flash-exp&quot;,
+    contents=[&quot;What is this image?&quot;, image],
+)
+
+print(response.text)
+
+</code></pre>
+<pre><code>import { GoogleGenAI } from &quot;@google/genai&quot;;
+
+async function main() {
+  const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });
+
+  const imageUrl = &quot;https://goo.gle/instrument-img&quot;;
+
+  const response = await fetch(imageUrl);
+  const imageArrayBuffer = await response.arrayBuffer();
+  const base64ImageData = Buffer.from(imageArrayBuffer).toString('base64');
+
+  const result = await ai.models.generateContent({
+    model: &quot;gemini-2.0-flash&quot;,
+    contents: [\
+    {\
+      inlineData: {\
+        mimeType: 'image/jpeg',\
+        data: base64ImageData,\
+      },\
+    },\
+    { text: &quot;Caption this image.&quot; }\
+  ],
+  });
+  console.log(result.text);
+}
+
+main();
+
+</code></pre>
+<pre><code>func main() {
+ctx := context.Background()
+client, err := genai.NewClient(ctx, option.WithAPIKey(os.Getenv(&quot;GOOGLE_API_KEY&quot;)))
+if err != nil {
+  log.Fatal(err)
+}
+defer client.Close()
+
+model := client.GenerativeModel(&quot;gemini-2.0-flash&quot;)
+
+// Download the image.
+imageResp, err := http.Get(&quot;https://goo.gle/instrument-img&quot;)
+if err != nil {
+  panic(err)
+}
+defer imageResp.Body.Close()
+
+imageBytes, err := io.ReadAll(imageResp.Body)
+if err != nil {
+  panic(err)
+}
+
+// Create the request.
+req := []genai.Part{
+  genai.ImageData(&quot;jpeg&quot;, imageBytes),
+
+  genai.Text(&quot;Caption this image.&quot;),
+}
+
+// Generate content.
+resp, err := model.GenerateContent(ctx, req...)
+if err != nil {
+  panic(err)
+}
+
+// Handle the response of generated text.
+for _, c := range resp.Candidates {
+  if c.Content != nil {
+    fmt.Println(*c.Content)
+  }
+}
+
+}
+
+</code></pre>
+<pre><code>IMG_URL=&quot;https://goo.gle/instrument-img&quot;
+
+MIME_TYPE=$(curl -sIL &quot;$IMG_URL&quot; | grep -i '^content-type:' | awk -F ': ' '{print $2}' | sed 's/\r$//' | head -n 1)
+if [[ -z &quot;$MIME_TYPE&quot; || ! &quot;$MIME_TYPE&quot; == image/* ]]; then
+  MIME_TYPE=&quot;image/jpeg&quot;
+fi
+
+if [[ &quot;$(base64 --version 2&gt;&amp;1)&quot; = *&quot;FreeBSD&quot;* ]]; then
+  B64FLAGS=&quot;--input&quot;
+else
+  B64FLAGS=&quot;-w0&quot;
+fi
+
+curl &quot;https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=$GOOGLE_API_KEY&quot; \
+    -H 'Content-Type: application/json' \
+    -X POST \
+    -d '{
+      &quot;contents&quot;: [{\
+        &quot;parts&quot;:[\
+            {\
+              &quot;inline_data&quot;: {\
+                &quot;mime_type&quot;:&quot;'&quot;$MIME_TYPE&quot;'&quot;,\
+                &quot;data&quot;: &quot;'$(curl -sL &quot;$IMG_URL&quot; | base64 $B64FLAGS)'&quot;\
+              }\
+            },\
+            {&quot;text&quot;: &quot;Caption this image.&quot;}\
+        ]\
+      }]
+    }' 2&gt; /dev/null
+
+</code></pre>
+<p>A few things to keep in mind about inline image data:</p>
+<ul>
+<li>The maximum total request size is 20 MB, which includes text prompts,
+system instructions, and all files provided inline. If your file's size will
+make the <em>total request size</em> exceed 20 MB, then use the Files API to
+<a href="https://ai.google.dev/gemini-api/docs/image-understanding#upload-image">upload an image file</a> for use in the request.</li>
+<li>If you're using an image sample multiple times, it's more efficient
+to <a href="https://ai.google.dev/gemini-api/docs/image-understanding#upload-image">upload an image file</a> using the File API.</li>
+</ul>
+<h2>Prompting with multiple images</h2>
+<p>You can provide multiple images in a single prompt by including multiple image
+<code>Part</code> objects in the <code>contents</code> array. These can be a mix of inline data
+(local files or URLs) and File API references.</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/image-understanding#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#javascript">JavaScript</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#go">Go</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#rest">REST</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client = genai.Client(api_key=&quot;GOOGLE_API_KEY&quot;)
+
+# Upload the first image
+image1_path = &quot;path/to/image1.jpg&quot;
+uploaded_file = client.files.upload(file=image1_path)
+
+# Prepare the second image as inline data
+image2_path = &quot;path/to/image2.png&quot;
+with open(image2_path, 'rb') as f:
+    img2_bytes = f.read()
+
+# Create the prompt with text and multiple images
+response = client.models.generate_content(
+    model=&quot;gemini-2.0-flash&quot;,
+    contents=[\
+        &quot;What is different between these two images?&quot;,\
+        uploaded_file,  # Use the uploaded file reference\
+        types.Part.from_bytes(\
+            data=img2_bytes,\
+            mime_type='image/png'\
+        )\
+    ]
+)
+
+print(response.text)
+
+</code></pre>
+<pre><code>import {
+  GoogleGenAI,
+  createUserContent,
+  createPartFromUri,
+} from &quot;@google/genai&quot;;
+import * as fs from &quot;node:fs&quot;;
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+
+async function main() {
+  // Upload the first image
+  const image1_path = &quot;path/to/image1.jpg&quot;;
+  const uploadedFile = await ai.files.upload({
+    file: image1_path,
+    config: { mimeType: &quot;image/jpeg&quot; },
+  });
+
+  // Prepare the second image as inline data
+  const image2_path = &quot;path/to/image2.png&quot;;
+  const base64Image2File = fs.readFileSync(image2_path, {
+    encoding: &quot;base64&quot;,
+  });
+
+  // Create the prompt with text and multiple images
+  const response = await ai.models.generateContent({
+    model: &quot;gemini-2.0-flash&quot;,
+    contents: createUserContent([\
+      &quot;What is different between these two images?&quot;,\
+      createPartFromUri(uploadedFile.uri, uploadedFile.mimeType),\
+      {\
+        inlineData: {\
+          mimeType: &quot;image/png&quot;,\
+          data: base64Image2File,\
+        },\
+      },\
+    ]),
+  });
+  console.log(response.text);
+}
+
+await main();
+
+</code></pre>
+<pre><code>+    // Upload the first image
+image1Path := &quot;path/to/image1.jpg&quot;
+uploadedFile, err := client.UploadFileFromPath(ctx, image1Path, nil)
+if err != nil {
+    log.Fatal(err)
+}
+defer client.DeleteFile(ctx, uploadedFile.Name)
+
+// Prepare the second image as inline data
+image2Path := &quot;path/to/image2.png&quot;
+img2Bytes, err := os.ReadFile(image2Path)
+if err != nil {
+  log.Fatal(err)
+}
+
+// Create the prompt with text and multiple images
+model := client.GenerativeModel(&quot;gemini-2.0-flash&quot;)
+prompt := []genai.Part{
+  genai.Text(&quot;What is different between these two images?&quot;),
+  genai.FileData{URI: uploadedFile.URI},
+  genai.Blob{MIMEType: &quot;image/png&quot;, Data: img2Bytes},
+}
+
+resp, err := model.GenerateContent(ctx, prompt...)
+if err != nil {
+  log.Fatal(err)
+}
+
+printResponse(resp)
+
+</code></pre>
+<pre><code># Upload the first image
+IMAGE1_PATH=&quot;path/to/image1.jpg&quot;
+MIME1_TYPE=$(file -b --mime-type &quot;${IMAGE1_PATH}&quot;)
+NUM1_BYTES=$(wc -c &lt; &quot;${IMAGE1_PATH}&quot;)
+DISPLAY_NAME1=IMAGE1
+
+tmp_header_file1=upload-header1.tmp
+
+curl &quot;https://generativelanguage.googleapis.com/upload/v1beta/files?key=${GOOGLE_API_KEY}&quot; \
+  -D upload-header1.tmp \
+  -H &quot;X-Goog-Upload-Protocol: resumable&quot; \
+  -H &quot;X-Goog-Upload-Command: start&quot; \
+  -H &quot;X-Goog-Upload-Header-Content-Length: ${NUM1_BYTES}&quot; \
+  -H &quot;X-Goog-Upload-Header-Content-Type: ${MIME1_TYPE}&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &quot;{'file': {'display_name': '${DISPLAY_NAME1}'}}&quot; 2&gt; /dev/null
+
+upload_url1=$(grep -i &quot;x-goog-upload-url: &quot; &quot;${tmp_header_file1}&quot; | cut -d&quot; &quot; -f2 | tr -d &quot;\r&quot;)
+rm &quot;${tmp_header_file1}&quot;
+
+curl &quot;${upload_url1}&quot; \
+  -H &quot;Content-Length: ${NUM1_BYTES}&quot; \
+  -H &quot;X-Goog-Upload-Offset: 0&quot; \
+  -H &quot;X-Goog-Upload-Command: upload, finalize&quot; \
+  --data-binary &quot;@${IMAGE1_PATH}&quot; 2&gt; /dev/null &gt; file_info1.json
+
+file1_uri=$(jq &quot;.file.uri&quot; file_info1.json)
+echo file1_uri=$file1_uri
+
+# Prepare the second image (inline)
+IMAGE2_PATH=&quot;path/to/image2.png&quot;
+MIME2_TYPE=$(file -b --mime-type &quot;${IMAGE2_PATH}&quot;)
+
+if [[ &quot;$(base64 --version 2&gt;&amp;1)&quot; = *&quot;FreeBSD&quot;* ]]; then
+  B64FLAGS=&quot;--input&quot;
+else
+  B64FLAGS=&quot;-w0&quot;
+fi
+IMAGE2_BASE64=$(base64 $B64FLAGS $IMAGE2_PATH)
+
+# Now generate content using both images
+curl &quot;https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=$GOOGLE_API_KEY&quot; \
+    -H 'Content-Type: application/json' \
+    -X POST \
+    -d '{
+      &quot;contents&quot;: [{\
+        &quot;parts&quot;:[\
+          {&quot;text&quot;: &quot;What is different between these two images?&quot;},\
+          {&quot;file_data&quot;:{&quot;mime_type&quot;: &quot;'&quot;${MIME1_TYPE}&quot;'&quot;, &quot;file_uri&quot;: '$file1_uri'}},\
+          {\
+            &quot;inline_data&quot;: {\
+              &quot;mime_type&quot;:&quot;'&quot;${MIME2_TYPE}&quot;'&quot;,\
+              &quot;data&quot;: &quot;'&quot;$IMAGE2_BASE64&quot;'&quot;\
+            }\
+          }\
+        ]\
+      }]
+    }' 2&gt; /dev/null &gt; response.json
+
+cat response.json
+echo
+
+jq &quot;.candidates[].content.parts[].text&quot; response.json
+
+</code></pre>
+<h2>Get a bounding box for an object</h2>
+<p>Gemini models are trained to identify objects in an image and provide their
+bounding box coordinates. The coordinates are returned relative to the image
+dimensions, scaled to [0, 1000]. You need to descale these coordinates based
+on your original image size.</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/image-understanding#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#javascript">JavaScript</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#go">Go</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#rest">REST</a>More</p>
+<pre><code>prompt = &quot;Detect the all of the prominent items in the image. The box_2d should be [ymin, xmin, ymax, xmax] normalized to 0-1000.&quot;
+
+</code></pre>
+<pre><code>const prompt = &quot;Detect the all of the prominent items in the image. The box_2d should be [ymin, xmin, ymax, xmax] normalized to 0-1000.&quot;;
+
+</code></pre>
+<pre><code>prompt := []genai.Part{
+    genai.FileData{URI: sampleImage.URI},
+    genai.Text(&quot;Detect the all of the prominent items in the image. The box_2d should be [ymin, xmin, ymax, xmax] normalized to 0-1000.&quot;),
+}
+
+</code></pre>
+<pre><code>PROMPT=&quot;Detect the all of the prominent items in the image. The box_2d should be [ymin, xmin, ymax, xmax] normalized to 0-1000.&quot;
+
+</code></pre>
+<p>You can use bounding boxes for object detection and localization within images
+and video. By accurately identifying and delineating objects with bounding
+boxes, you can unlock a wide range of applications and enhance the intelligence
+of your projects.</p>
+<h4>Key benefits</h4>
+<ul>
+<li><strong>Simple:</strong> Integrate object detection capabilities into your applications
+with ease, regardless of your computer vision expertise.</li>
+<li><strong>Customizable:</strong> Produce bounding boxes based on custom instructions (e.g. &quot;I
+want to see bounding boxes of all the green objects in this image&quot;), without
+having to train a custom model.</li>
+</ul>
+<h4>Technical details</h4>
+<ul>
+<li><strong>Input:</strong> Your prompt and associated images or video frames.</li>
+<li><strong>Output:</strong> Bounding boxes in the <code>[y_min, x_min, y_max, x_max]</code> format. The
+top left corner is the origin. The <code>x</code> and <code>y</code> axis go horizontally and
+vertically, respectively. Coordinate values are normalized to 0-1000 for every
+image.</li>
+<li><strong>Visualization:</strong> AI Studio users will see bounding boxes plotted within the
+UI.</li>
+</ul>
+<p>For Python developers, try the
+<a href="https://github.com/google-gemini/cookbook/blob/main/quickstarts/Spatial_understanding.ipynb">2D spatial understanding notebook</a>
+or the
+<a href="https://github.com/google-gemini/cookbook/blob/main/examples/Spatial_understanding_3d.ipynb">experimental 3D pointing notebook</a>.</p>
+<h4>Normalize coordinates</h4>
+<p>The model returns bounding box coordinates in the format
+<code>[y_min, x_min, y_max, x_max]</code>. To convert these normalized coordinates
+to the pixel coordinates of your original image, follow these steps:</p>
+<ol>
+<li>Divide each output coordinate by 1000.</li>
+<li>Multiply the x-coordinates by the original image width.</li>
+<li>Multiply the y-coordinates by the original image height.</li>
+</ol>
+<p>To explore more detailed examples of generating bounding box coordinates and
+visualizing them on images, review the
+<a href="https://github.com/google-gemini/cookbook/blob/main/examples/Object_detection.ipynb">Object Detection cookbook example</a>.</p>
+<h2>Image segmentation</h2>
+<p>Starting with the Gemini 2.5 models, Gemini models are trained to not only
+detect items but also segment them and provide a mask of their contours.</p>
+<p>The model predicts a JSON list, where each item represents a segmentation mask.
+Each item has a bounding box (&quot; <code>box_2d</code>&quot;) in the format <code>[y0, x0, y1, x1]</code> with
+normalized coordinates between 0 and 1000, a label (&quot; <code>label</code>&quot;) that identifies
+the object, and finally the segmentation mask inside the bounding box, as base64
+encoded png that is a probability map with values between 0 and 255.
+The mask needs to be resized to match the bounding box dimensions, then
+binarized at your confidence threshold (127 for the midpoint).</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/image-understanding#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#javascript">JavaScript</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#go">Go</a><a href="https://ai.google.dev/gemini-api/docs/image-understanding#rest">REST</a>More</p>
+<pre><code>prompt = &quot;&quot;&quot;
+  Give the segmentation masks for the wooden and glass items.
+  Output a JSON list of segmentation masks where each entry contains the 2D
+  bounding box in the key &quot;box_2d&quot;, the segmentation mask in key &quot;mask&quot;, and
+  the text label in the key &quot;label&quot;. Use descriptive labels.
+&quot;&quot;&quot;
+
+</code></pre>
+<pre><code>const prompt = `
+  Give the segmentation masks for the wooden and glass items.
+  Output a JSON list of segmentation masks where each entry contains the 2D
+  bounding box in the key &quot;box_2d&quot;, the segmentation mask in key &quot;mask&quot;, and
+  the text label in the key &quot;label&quot;. Use descriptive labels.
+`;
+
+</code></pre>
+<pre><code>prompt := []genai.Part{
+    genai.FileData{URI: sampleImage.URI},
+    genai.Text(`
+      Give the segmentation masks for the wooden and glass items.
+      Output a JSON list of segmentation masks where each entry contains the 2D
+      bounding box in the key &quot;box_2d&quot;, the segmentation mask in key &quot;mask&quot;, and
+      the text label in the key &quot;label&quot;. Use descriptive labels.
+    `),
+}
+
+</code></pre>
+<pre><code>PROMPT='''
+  Give the segmentation masks for the wooden and glass items.
+  Output a JSON list of segmentation masks where each entry contains the 2D
+  bounding box in the key &quot;box_2d&quot;, the segmentation mask in key &quot;mask&quot;, and
+  the text label in the key &quot;label&quot;. Use descriptive labels.
+'''
+
+</code></pre>
+<p><img src="https://ai.google.dev/static/gemini-api/docs/images/segmentation.jpg" alt="A table with cupcakes, with the wooden and glass objects highlighted" />Mask of the wooden and glass objects found on the picture</p>
+<p>Check the
+<a href="https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Spatial_understanding.ipynb#scrollTo=WQJTJ8wdGOKx">segmentation example</a>
+in the cookbook guide for a more detailed example.</p>
+<h2>Supported image formats</h2>
+<p>Gemini supports the following image format MIME types:</p>
+<ul>
+<li>PNG - <code>image/png</code></li>
+<li>JPEG - <code>image/jpeg</code></li>
+<li>WEBP - <code>image/webp</code></li>
+<li>HEIC - <code>image/heic</code></li>
+<li>HEIF - <code>image/heif</code></li>
+</ul>
+<h2>Technical details about images</h2>
+<ul>
+<li><p><strong>File limit</strong>: Gemini 2.5 Pro, 2.0 Flash, 1.5 Pro, and 1.5 Flash support a
+maximum of 3,600 image files per request.</p>
+</li>
+<li><p><strong>Token calculation</strong>:</p>
+<ul>
+<li><strong>Gemini 1.5 Flash and Gemini 1.5 Pro</strong>: 258 tokens if both dimensions
+&lt;= 384 pixels. Larger images are tiled (min tile 256px, max 768px, resized
+to 768x768), with each tile costing 258 tokens.</li>
+<li><strong>Gemini 2.0 Flash</strong>: 258 tokens if both dimensions &lt;= 384 pixels. Larger images are tiled into 768x768 pixel tiles, each costing 258 tokens.</li>
+</ul>
+</li>
+<li><p><strong>Best practices</strong>:</p>
+<ul>
+<li>Ensure images are correctly rotated.</li>
+<li>Use clear, non-blurry images.</li>
+<li>When using a single image with text, place the text prompt <em>after</em> the image part in the <code>contents</code> array.</li>
+</ul>
+</li>
+</ul>
+<h2>What's next</h2>
+<p>This guide shows how to upload image files and generate text outputs from image
+inputs. To learn more, see the following resources:</p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/system-instructions">System instructions</a>: System instructions let you steer the behavior of the model based on your specific needs and use cases.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/video-understanding">Video understanding</a>: Learn how to work with video inputs.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/files">Files API</a>: Learn more about uploading and managing files for use with Gemini.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/file-prompting-strategies">File prompting strategies</a>: The
+Gemini API supports prompting with text, image, audio, and video data, also
+known as multimodal prompting.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/safety-guidance">Safety guidance</a>: Sometimes generative
+AI models produce unexpected outputs, such as outputs that are inaccurate,
+biased, or offensive. Post-processing and human evaluation are essential to
+limit the risk of harm from such outputs.</li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+<p>Last updated 2025-04-28 UTC.</p>
+
+</article>
+</body>
+</html>

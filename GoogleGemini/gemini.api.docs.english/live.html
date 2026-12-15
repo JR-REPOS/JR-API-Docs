@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/live#main-content">Skip to main content</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/live">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live?hl=ko">한국어</a></li>
+</ul>
+<p><a href="https://ai.google.dev/_d/signin?continue=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fdocs%2Flive&amp;prompt=select_account">Sign in</a></p>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#whats-new">What's new</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#use-live-api">Use the Live API</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#send-receive-text">Send and receive text</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#receive-audio">Receive audio</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#stream-audio-video">Stream audio and video</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#system-instructions">System instructions</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#incremental-updates">Incremental content updates</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#change-voices">Change voices</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#change-language">Change language</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#tools">Use tools</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#interruptions">Handle interruptions</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#voice-activity-detection">Configure voice activity detection (VAD)</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#token-count">Get the token count</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#extend-session-duration">Extend the session duration</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#goaway-message">Receive a message before the session disconnects</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#generation-complete-message">Receive a message when the generation is complete</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#media-resolution">Change the media resolution</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#audio-transcription">Receive audio transcriptions</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#limitations">Limitations</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#response-modalities">Response modalities</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#client-authentication">Client authentication</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#maximum-session-duration">Session duration</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#context-window">Context window</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#supported-languages">Supported languages</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#third-party-integrations">Third-party integrations</a></li>
+</ul>
+<p>Introducing Gemini 2.5 Flash, Veo 2, and updates to the Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">Learn more</a></p>
+<ul>
+<li><a href="https://ai.google.dev/">Home</a></li>
+<li><a href="https://ai.google.dev/gemini-api">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Models</a></li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<h1>Live API</h1>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#whats-new">What's new</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#use-live-api">Use the Live API</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#send-receive-text">Send and receive text</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#receive-audio">Receive audio</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#stream-audio-video">Stream audio and video</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#system-instructions">System instructions</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#incremental-updates">Incremental content updates</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#change-voices">Change voices</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#change-language">Change language</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#tools">Use tools</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#interruptions">Handle interruptions</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#voice-activity-detection">Configure voice activity detection (VAD)</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#token-count">Get the token count</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#extend-session-duration">Extend the session duration</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#goaway-message">Receive a message before the session disconnects</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#generation-complete-message">Receive a message when the generation is complete</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#media-resolution">Change the media resolution</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#audio-transcription">Receive audio transcriptions</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#limitations">Limitations</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#response-modalities">Response modalities</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#client-authentication">Client authentication</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#maximum-session-duration">Session duration</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#context-window">Context window</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#supported-languages">Supported languages</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#third-party-integrations">Third-party integrations</a></li>
+</ul>
+<p>Building with Gemini 2.0: Multimodal live streaming - YouTube</p>
+<p>Google for Developers</p>
+<p>2.45M subscribers</p>
+<p><a href="https://www.youtube.com/watch?v=9hE5-98ZeCg">Building with Gemini 2.0: Multimodal live streaming</a></p>
+<p>Google for Developers</p>
+<p>Search</p>
+<p>Info</p>
+<p>Shopping</p>
+<p>Tap to unmute</p>
+<p>If playback doesn't begin shortly, try restarting your device.</p>
+<p>You're signed out</p>
+<p>Videos you watch may be added to the TV's watch history and influence TV recommendations. To avoid this, cancel and sign in to YouTube on your computer.</p>
+<p>CancelConfirm</p>
+<p>Share</p>
+<p>Include playlist</p>
+<p>An error occurred while retrieving sharing information. Please try again later.</p>
+<p>Watch later</p>
+<p>Share</p>
+<p>Copy link</p>
+<p>Watch on</p>
+<p>0:00</p>
+<p>0:00 / 2:30•Live</p>
+<p>•</p>
+<p><a href="https://www.youtube.com/watch?v=9hE5-98ZeCg" title="Watch on YouTube">Watch on YouTube</a></p>
+<p>The Live API enables low-latency bidirectional voice and
+video interactions with Gemini. Using the Live API, you can
+provide end users with the experience of natural, human-like voice
+conversations, and with the ability to interrupt the model's responses using
+voice commands. The model can process text, audio, and video input, and it can
+provide text and audio output.</p>
+<p>You can try the Live API in
+<a href="https://aistudio.google.com/app/live">Google AI Studio</a>.</p>
+<h2>What's new</h2>
+<p>Check out the <a href="https://ai.google.dev/gemini-api/docs/changelog#04-09-2025">Changelog</a> for the latest
+new features and capabilities in the Live API!</p>
+<h2>Use the Live API</h2>
+<p>This section describes how to use the Live API with one of
+our SDKs. For more information about the underlying WebSockets API, see the
+<a href="https://ai.google.dev/api/live">WebSockets API reference</a>.</p>
+<p>To use all features, make sure to install the latest SDK version, e.g.,
+<code>pip install -U google-genai</code>.</p>
+<h3>Send and receive text</h3>
+<pre><code>import asyncio
+from google import genai
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+config = {&quot;response_modalities&quot;: [&quot;TEXT&quot;]}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        while True:
+            message = input(&quot;User&gt; &quot;)
+            if message.lower() == &quot;exit&quot;:
+                break
+            await session.send_client_content(
+                turns={&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: message}]}, turn_complete=True
+            )
+
+            async for response in session.receive():
+                if response.text is not None:
+                    print(response.text, end=&quot;&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<h3>Receive audio</h3>
+<p>The following example shows how to receive audio data and write it to a <code>.wav</code> file.</p>
+<pre><code>import asyncio
+import wave
+from google import genai
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+config = {&quot;response_modalities&quot;: [&quot;AUDIO&quot;]}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        wf = wave.open(&quot;audio.wav&quot;, &quot;wb&quot;)
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(24000)
+
+        message = &quot;Hello? Gemini are you there?&quot;
+        await session.send_client_content(
+            turns={&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: message}]}, turn_complete=True
+        )
+
+        async for idx,response in async_enumerate(session.receive()):
+            if response.data is not None:
+                wf.writeframes(response.data)
+
+            # Un-comment this code to print audio data info
+            # if response.server_content.model_turn is not None:
+            #      print(response.server_content.model_turn.parts[0].inline_data.mime_type)
+
+        wf.close()
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<h4>Audio formats</h4>
+<p>The Live API supports the following audio formats:</p>
+<ul>
+<li>Input audio format: Raw 16 bit PCM audio at 16kHz little-endian</li>
+<li>Output audio format: Raw 16 bit PCM audio at 24kHz little-endian</li>
+</ul>
+<h3>Stream audio and video</h3>
+<h3>System instructions</h3>
+<p>System instructions let you steer the behavior of a model based on your specific
+needs and use cases. System instructions can be set in the setup configuration
+and will remain in effect for the entire session.</p>
+<pre><code>from google.genai import types
+
+config = {
+    &quot;system_instruction&quot;: types.Content(
+        parts=[\
+            types.Part(\
+                text=&quot;You are a helpful assistant and answer in a friendly tone.&quot;\
+            )\
+        ]
+    ),
+    &quot;response_modalities&quot;: [&quot;TEXT&quot;],
+}
+
+</code></pre>
+<h3>Incremental content updates</h3>
+<p>Use incremental updates to send text input, establish session context, or
+restore session context. For short contexts you can send turn-by-turn
+interactions to represent the exact sequence of events:</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/live#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/live#json">JSON</a></p>
+<pre><code>turns = [\
+    {&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: &quot;What is the capital of France?&quot;}]},\
+    {&quot;role&quot;: &quot;model&quot;, &quot;parts&quot;: [{&quot;text&quot;: &quot;Paris&quot;}]},\
+]
+
+await session.send_client_content(turns=turns, turn_complete=False)
+
+turns = [{&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: &quot;What is the capital of Germany?&quot;}]}]
+
+await session.send_client_content(turns=turns, turn_complete=True)
+
+</code></pre>
+<pre><code>{
+  &quot;clientContent&quot;: {
+    &quot;turns&quot;: [\
+      {\
+        &quot;parts&quot;:[\
+          {\
+            &quot;text&quot;: &quot;&quot;\
+          }\
+        ],\
+        &quot;role&quot;:&quot;user&quot;\
+      },\
+      {\
+        &quot;parts&quot;:[\
+          {\
+            &quot;text&quot;: &quot;&quot;\
+          }\
+        ],\
+        &quot;role&quot;:&quot;model&quot;\
+      }\
+    ],
+    &quot;turnComplete&quot;: true
+  }
+}
+
+</code></pre>
+<p>For longer contexts it's recommended to provide a single message summary to free
+up the context window for subsequent interactions.</p>
+<h3>Change voices</h3>
+<p>The Live API supports the following voices: Puck, Charon,
+Kore, Fenrir, Aoede, Leda, Orus, and Zephyr.</p>
+<p>To specify a voice, set the voice name within the <code>speechConfig</code> object as part
+of the session configuration:</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/live#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/live#json">JSON</a></p>
+<pre><code>from google.genai import types
+
+config = types.LiveConnectConfig(
+    response_modalities=[&quot;AUDIO&quot;],
+    speech_config=types.SpeechConfig(
+        voice_config=types.VoiceConfig(
+            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=&quot;Kore&quot;)
+        )
+    )
+)
+
+</code></pre>
+<pre><code>{
+  &quot;voiceConfig&quot;: {
+    &quot;prebuiltVoiceConfig&quot;: {
+      &quot;voiceName&quot;: &quot;Kore&quot;
+    }
+  }
+}
+
+</code></pre>
+<h3>Change language</h3>
+<p>The Live API supports <a href="https://ai.google.dev/gemini-api/docs/live#supported-languages">multiple languages</a>.</p>
+<p>To change the language, set the language code within the <code>speechConfig</code> object
+as part of the session configuration:</p>
+<pre><code>from google.genai import types
+
+config = types.LiveConnectConfig(
+    response_modalities=[&quot;AUDIO&quot;],
+    speech_config=types.SpeechConfig(
+        language_code=&quot;de-DE&quot;,
+    )
+)
+
+</code></pre>
+<h3>Use tools</h3>
+<p>You can define tools such as <a href="https://ai.google.dev/gemini-api/docs/function-calling">Function calling</a>,
+<a href="https://ai.google.dev/gemini-api/docs/code-execution">Code execution</a>, and <a href="https://ai.google.dev/gemini-api/docs/grounding">Google Search</a> with the
+Live API.</p>
+<h4>Use function calling</h4>
+<p>You can define function declarations as part of the session configuration.
+See the <a href="https://ai.google.dev/gemini-api/docs/function-calling">Function calling tutorial</a> to learn more.</p>
+<p>After receiving tool calls, the client should respond with a list of
+<code>FunctionResponse</code> objects using the <code>session.send_tool_response</code> method.</p>
+<pre><code>import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+# Simple function definitions
+turn_on_the_lights = {&quot;name&quot;: &quot;turn_on_the_lights&quot;}
+turn_off_the_lights = {&quot;name&quot;: &quot;turn_off_the_lights&quot;}
+
+tools = [{&quot;function_declarations&quot;: [turn_on_the_lights, turn_off_the_lights]}]
+config = {&quot;response_modalities&quot;: [&quot;TEXT&quot;], &quot;tools&quot;: tools}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        prompt = &quot;Turn on the lights please&quot;
+        await session.send_client_content(turns={&quot;parts&quot;: [{&quot;text&quot;: prompt}]})
+
+        async for chunk in session.receive():
+            if chunk.server_content:
+                if chunk.text is not None:
+                    print(chunk.text)
+            elif chunk.tool_call:
+                function_responses = []
+                for fc in tool_call.function_calls:
+                    function_response = types.FunctionResponse(
+                        id=fc.id,
+                        name=fc.name,
+                        response={ &quot;result&quot;: &quot;ok&quot; } # simple, hard-coded function response
+                    )
+                    function_responses.append(function_response)
+
+                await session.send_tool_response(function_responses=function_responses)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<p>From a single prompt, the model can generate multiple function calls and the
+code necessary to chain their outputs. This code executes in a sandbox
+environment, generating subsequent <a href="https://ai.google.dev/api/live#bidigeneratecontenttoolcall">BidiGenerateContentToolCall</a>
+messages. The execution pauses until the results of each function call are
+available, which ensures sequential processing.</p>
+<p>Audio inputs and audio outputs negatively impact the model's ability to use
+function calling.</p>
+<h4>Use Code execution</h4>
+<p>You can define code execution as part of the session configuration.
+See the <a href="https://ai.google.dev/gemini-api/docs/code-execution">Code execution tutorial</a> to learn more.</p>
+<pre><code>import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+tools = [{'code_execution': {}}]
+config = {&quot;response_modalities&quot;: [&quot;TEXT&quot;], &quot;tools&quot;: tools}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        prompt = &quot;Compute the largest prime palindrome under 100000.&quot;
+        await session.send_client_content(turns={&quot;parts&quot;: [{&quot;text&quot;: prompt}]})
+
+        async for chunk in session.receive():
+            if chunk.server_content:
+                if chunk.text is not None:
+                    print(chunk.text)
+
+                model_turn = chunk.server_content.model_turn
+                if model_turn:
+                    for part in model_turn.parts:
+                      if part.executable_code is not None:
+                        print(part.executable_code.code)
+
+                      if part.code_execution_result is not None:
+                        print(part.code_execution_result.output)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<h4>Use Grounding with Google Search</h4>
+<p>You can enable Grounding with Google Search as part of the session
+configuration. See the <a href="https://ai.google.dev/gemini-api/docs/grounding">Grounding tutorial</a> to learn more.</p>
+<pre><code>import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+tools = [{'google_search': {}}]
+config = {&quot;response_modalities&quot;: [&quot;TEXT&quot;], &quot;tools&quot;: tools}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        prompt = &quot;When did the last Brazil vs. Argentina soccer match happen?&quot;
+        await session.send_client_content(turns={&quot;parts&quot;: [{&quot;text&quot;: prompt}]})
+
+        async for chunk in session.receive():
+            if chunk.server_content:
+                if chunk.text is not None:
+                    print(chunk.text)
+
+                # The model might generate and execute Python code to use Search
+                model_turn = chunk.server_content.model_turn
+                if model_turn:
+                    for part in model_turn.parts:
+                      if part.executable_code is not None:
+                        print(part.executable_code.code)
+
+                      if part.code_execution_result is not None:
+                        print(part.code_execution_result.output)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<h4>Combine multiple tools</h4>
+<p>You can combine multiple tools within the Live API:</p>
+<pre><code>prompt = &quot;&quot;&quot;
+Hey, I need you to do three things for me.
+
+1. Compute the largest prime palindrome under 100000.
+2. Then use Google Search to look up information about the largest earthquake in California the week of Dec 5 2024?
+3. Turn on the lights
+
+Thanks!
+&quot;&quot;&quot;
+
+tools = [\
+    {&quot;google_search&quot;: {}},\
+    {&quot;code_execution&quot;: {}},\
+    {&quot;function_declarations&quot;: [turn_on_the_lights, turn_off_the_lights]},\
+]
+
+config = {&quot;response_modalities&quot;: [&quot;TEXT&quot;], &quot;tools&quot;: tools}
+
+</code></pre>
+<h3>Handle interruptions</h3>
+<p>Users can interrupt the model's output at any time. When <a href="https://ai.google.dev/gemini-api/docs/live#voice-activity-detection">Voice activity\
+detection</a> (VAD) detects an interruption, the ongoing
+generation is canceled and discarded. Only the information already sent to the
+client is retained in the session history. The server then sends a
+<a href="https://ai.google.dev/api/live#bidigeneratecontentservercontent">BidiGenerateContentServerContent</a>
+message to report the interruption.</p>
+<p>In addition, the Gemini server discards any pending function calls and sends
+a <code>BidiGenerateContentServerContent</code> message with the IDs of the canceled calls.</p>
+<pre><code>async for response in session.receive():
+    if response.server_content.interrupted is True:
+        # The generation was interrupted
+
+</code></pre>
+<h3>Configure voice activity detection (VAD)</h3>
+<p>You can configure or disable voice activity detection (VAD).</p>
+<h4>Use automatic VAD</h4>
+<p>By default, the model automatically performs VAD on
+a continuous audio input stream. VAD can be configured with the
+<a href="https://ai.google.dev/api/live#RealtimeInputConfig.AutomaticActivityDetection"><code>realtimeInputConfig.automaticActivityDetection</code></a>
+field of the <a href="https://ai.google.dev/api/live#BidiGenerateContentSetup">setup configuration</a>.</p>
+<p>When the audio stream is paused for more than a second (for example,
+because the user switched off the microphone), an
+<a href="https://ai.google.dev/api/live#BidiGenerateContentRealtimeInput.FIELDS.bool.BidiGenerateContentRealtimeInput.audio_stream_end"><code>audioStreamEnd</code></a>
+event should be sent to flush any cached audio. The client can resume sending
+audio data at any time.</p>
+<pre><code># example audio file to try:
+# URL = &quot;https://storage.googleapis.com/generativeai-downloads/data/hello_are_you_there.pcm&quot;
+# !wget -q $URL -O sample.pcm
+import asyncio
+from pathlib import Path
+from google import genai
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+config = {&quot;response_modalities&quot;: [&quot;TEXT&quot;]}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        audio_bytes = Path(&quot;sample.pcm&quot;).read_bytes()
+
+        await session.send_realtime_input(
+            audio=types.Blob(data=audio_bytes, mime_type=&quot;audio/pcm;rate=16000&quot;)
+        )
+
+        # if stream gets paused, send:
+        # await session.send_realtime_input(audio_stream_end=True)
+
+        async for response in session.receive():
+            if response.text is not None:
+                print(response.text)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<p>With <code>send_realtime_input</code>, the API will respond to audio automatically based
+on VAD. While <code>send_client_content</code> adds messages to the model context in
+order, <code>send_realtime_input</code> is optimized for responsiveness at the expense of
+deterministic ordering.</p>
+<h4>Configure automatic VAD</h4>
+<p>For more control over the VAD activity, you can configure the following
+parameters. See <a href="https://ai.google.dev/api/live#automaticactivitydetection">API reference</a> for more
+info.</p>
+<pre><code>from google.genai import types
+
+config = {
+    &quot;response_modalities&quot;: [&quot;TEXT&quot;],
+    &quot;realtime_input_config&quot;: {
+        &quot;automatic_activity_detection&quot;: {
+            &quot;disabled&quot;: False, # default
+            &quot;start_of_speech_sensitivity&quot;: types.StartSensitivity.START_SENSITIVITY_LOW,
+            &quot;end_of_speech_sensitivity&quot;: types.EndSensitivity.END_SENSITIVITY_LOW,
+            &quot;prefix_padding_ms&quot;: 20,
+            &quot;silence_duration_ms&quot;: 100,
+        }
+    }
+}
+
+</code></pre>
+<h4>Disable automatic VAD</h4>
+<p>Alternatively, the automatic VAD can be disabled by setting
+<code>realtimeInputConfig.automaticActivityDetection.disabled</code> to <code>true</code> in the setup
+message. In this configuration the client is responsible for detecting user
+speech and sending
+<a href="https://ai.google.dev/api/live#BidiGenerateContentRealtimeInput.FIELDS.BidiGenerateContentRealtimeInput.ActivityStart.BidiGenerateContentRealtimeInput.activity_start"><code>activityStart</code></a>
+and <a href="https://ai.google.dev/api/live#BidiGenerateContentRealtimeInput.FIELDS.BidiGenerateContentRealtimeInput.ActivityEnd.BidiGenerateContentRealtimeInput.activity_end"><code>activityEnd</code></a>
+messages at the appropriate times. An <code>audioStreamEnd</code> isn't sent in
+this configuration. Instead, any interruption of the stream is marked by
+an <code>activityEnd</code> message.</p>
+<pre><code>config = {
+    &quot;response_modalities&quot;: [&quot;TEXT&quot;],
+    &quot;realtime_input_config&quot;: {&quot;automatic_activity_detection&quot;: {&quot;disabled&quot;: True}},
+}
+
+async with client.aio.live.connect(model=model, config=config) as session:
+    # ...
+    await session.send_realtime_input(activity_start=types.ActivityStart())
+    await session.send_realtime_input(
+        audio=types.Blob(data=audio_bytes, mime_type=&quot;audio/pcm;rate=16000&quot;)
+    )
+    await session.send_realtime_input(activity_end=types.ActivityEnd())
+    # ...
+
+</code></pre>
+<h3>Get the token count</h3>
+<p>You can find the total number of consumed tokens in the
+<a href="https://ai.google.dev/api/live#usagemetadata">usageMetadata</a> field of the returned server message.</p>
+<pre><code>async for message in session.receive():
+    # The server will periodically send messages that include UsageMetadata.
+    if message.usage_metadata:
+        usage = message.usage_metadata
+        print(
+            f&quot;Used {usage.total_token_count} tokens in total. Response token breakdown:&quot;
+        )
+        for detail in usage.response_tokens_details:
+            match detail:
+                case types.ModalityTokenCount(modality=modality, token_count=count):
+                    print(f&quot;{modality}: {count}&quot;)
+
+</code></pre>
+<h3>Extend the session duration</h3>
+<p>The <a href="https://ai.google.dev/gemini-api/docs/live#maximum-session-duration">maximum session duration</a> can be extended to
+unlimited with two mechanisms:</p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#context-window-compression">Enable context window compression</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/live#session-resumption">Configure session resumption</a></li>
+</ul>
+<p>Furthermore, you'll receive a <a href="https://ai.google.dev/gemini-api/docs/live#goaway-message">GoAway message</a> before the
+session ends, allowing you to take further actions.</p>
+<h4>Enable context window compression</h4>
+<p>To enable longer sessions, and avoid abrupt connection termination, you can
+enable context window compression by setting the <a href="https://ai.google.dev/api/live#BidiGenerateContentSetup.FIELDS.ContextWindowCompressionConfig.BidiGenerateContentSetup.context_window_compression">contextWindowCompression</a>
+field as part of the session configuration.</p>
+<p>In the <a href="https://ai.google.dev/api/live#contextwindowcompressionconfig">ContextWindowCompressionConfig</a>, you
+can configure a <a href="https://ai.google.dev/api/live#ContextWindowCompressionConfig.FIELDS.ContextWindowCompressionConfig.SlidingWindow.ContextWindowCompressionConfig.sliding_window">sliding-window mechanism</a>
+and the <a href="https://ai.google.dev/api/live#ContextWindowCompressionConfig.FIELDS.int64.ContextWindowCompressionConfig.trigger_tokens">number of tokens</a>
+that triggers compression.</p>
+<pre><code>from google.genai import types
+
+config = types.LiveConnectConfig(
+    response_modalities=[&quot;AUDIO&quot;],
+    context_window_compression=(
+        # Configures compression with default parameters.
+        types.ContextWindowCompressionConfig(
+            sliding_window=types.SlidingWindow(),
+        )
+    ),
+)
+
+</code></pre>
+<h4>Configure session resumption</h4>
+<p>To prevent session termination when the server periodically resets the WebSocket
+connection, configure the <a href="https://ai.google.dev/api/live#BidiGenerateContentSetup.FIELDS.SessionResumptionConfig.BidiGenerateContentSetup.session_resumption">sessionResumption</a>
+field within the <a href="https://ai.google.dev/api/live#BidiGenerateContentSetup">setup configuration</a>.</p>
+<p>Passing this configuration causes the
+server to send <a href="https://ai.google.dev/api/live#SessionResumptionUpdate">SessionResumptionUpdate</a>
+messages, which can be used to resume the session by passing the last resumption
+token as the <a href="https://ai.google.dev/api/liveSessionResumptionConfig.FIELDS.string.SessionResumptionConfig.handle"><code>SessionResumptionConfig.handle</code></a>
+of the subsequent connection.</p>
+<pre><code>import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+async def main():
+    print(f&quot;Connecting to the service with handle {previous_session_handle}...&quot;)
+    async with client.aio.live.connect(
+        model=model,
+        config=types.LiveConnectConfig(
+            response_modalities=[&quot;AUDIO&quot;],
+            session_resumption=types.SessionResumptionConfig(
+                # The handle of the session to resume is passed here,
+                # or else None to start a new session.
+                handle=previous_session_handle
+            ),
+        ),
+    ) as session:
+        while True:
+            await session.send_client_content(
+                turns=types.Content(
+                    role=&quot;user&quot;, parts=[types.Part(text=&quot;Hello world!&quot;)]
+                )
+            )
+            async for message in session.receive():
+                # Periodically, the server will send update messages that may
+                # contain a handle for the current state of the session.
+                if message.session_resumption_update:
+                    update = message.session_resumption_update
+                    if update.resumable and update.new_handle:
+                        # The handle should be retained and linked to the session.
+                        return update.new_handle
+
+                # For the purposes of this example, placeholder input is continually fed
+                # to the model. In non-sample code, the model inputs would come from
+                # the user.
+                if message.server_content and message.server_content.turn_complete:
+                    break
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<h3>Receive a message before the session disconnects</h3>
+<p>The server sends a <a href="https://ai.google.dev/api/live#GoAway">GoAway</a> message that signals that the current
+connection will soon be terminated. This message includes the <a href="https://ai.google.dev/api/live#GoAway.FIELDS.google.protobuf.Duration.GoAway.time_left">timeLeft</a>,
+indicating the remaining time and lets you take further action before the
+connection will be terminated as ABORTED.</p>
+<pre><code>async for response in session.receive():
+    if response.go_away is not None:
+        # The connection will soon be terminated
+        print(response.go_away.time_left)
+
+</code></pre>
+<h3>Receive a message when the generation is complete</h3>
+<p>The server sends a <a href="https://ai.google.dev/api/live#BidiGenerateContentServerContent.FIELDS.bool.BidiGenerateContentServerContent.generation_complete">generationComplete</a>
+message that signals that the model finished generating the response.</p>
+<pre><code>async for response in session.receive():
+    if response.server_content.generation_complete is True:
+        # The generation is complete
+
+</code></pre>
+<h3>Change the media resolution</h3>
+<p>You can specify the media resolution for the input media by setting the
+<code>mediaResolution</code> field as part of the session configuration:</p>
+<pre><code>from google.genai import types
+
+config = types.LiveConnectConfig(
+    response_modalities=[&quot;AUDIO&quot;],
+    media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW,
+)
+
+</code></pre>
+<h3>Receive audio transcriptions</h3>
+<p>You can enable transcription of the model's audio output. The transcription
+language is inferred from the model's response.</p>
+<pre><code>import asyncio
+from google import genai
+from google.genai import types
+
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+model = &quot;gemini-2.0-flash-live-001&quot;
+
+config = {&quot;response_modalities&quot;: [&quot;AUDIO&quot;],
+          &quot;output_audio_transcription&quot;: {}
+}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        message = &quot;Hello? Gemini are you there?&quot;
+
+        await session.send_client_content(
+            turns={&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: message}]}, turn_complete=True
+        )
+
+        async for response in session.receive():
+            if response.server_content.model_turn:
+                print(&quot;Model turn:&quot;, response.server_content.model_turn)
+            if response.server_content.output_transcription:
+                print(&quot;Transcript:&quot;, response.server_content.output_transcription.text)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+
+</code></pre>
+<h2>Limitations</h2>
+<p>Consider the following limitations of the Live API and
+Gemini 2.0 when you plan your project.</p>
+<h3>Response modalities</h3>
+<p>You can only set one response modality ( <code>TEXT</code> or <code>AUDIO</code>) per session in the
+session configuration. Trying to set both will result in a config error
+message. This means that you can configure the model to respond with either text
+or audio, but not both in the same session.</p>
+<h3>Client authentication</h3>
+<p>The Live API only provides server to server authentication
+and isn't recommended for direct client use. Client input should be routed
+through an intermediate application server for secure authentication with
+the Live API.</p>
+<h3>Session duration</h3>
+<p>Session duration can be extended to unlimited by enabling session <a href="https://ai.google.dev/gemini-api/docs/live#context-window-compression">compression</a>.
+Without compression, audio-only sessions are limited to 15 minutes,
+and audio plus video sessions are limited to 2 minutes. Exceeding these limits
+without compression will terminate the connection.</p>
+<p>Additionally, you can configure <a href="https://ai.google.dev/gemini-api/docs/live#session-resumption">session resumption</a> to
+allow the client to resume a session that was terminated.</p>
+<h3>Context window</h3>
+<p>A session has a context window limit of 32k tokens.</p>
+<h3>Supported languages</h3>
+<p>Live API supports the following languages:</p>
+<table>
+<thead>
+<tr>
+  <th>Language</th>
+  <th>BCP-47 Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>German (Germany)</td>
+  <td>de-DE</td>
+</tr>
+<tr>
+  <td>English (Australia)</td>
+  <td>en-AU</td>
+</tr>
+<tr>
+  <td>English (United Kingdom)</td>
+  <td>en-GB</td>
+</tr>
+<tr>
+  <td>English (India)</td>
+  <td>en-IN</td>
+</tr>
+<tr>
+  <td>English (US)</td>
+  <td>en-US</td>
+</tr>
+<tr>
+  <td>Spanish (United States)</td>
+  <td>es-US</td>
+</tr>
+<tr>
+  <td>French (France)</td>
+  <td>fr-FR</td>
+</tr>
+<tr>
+  <td>Hindi (India)</td>
+  <td>hi-IN</td>
+</tr>
+<tr>
+  <td>Portuguese (Brazil)</td>
+  <td>pt-BR</td>
+</tr>
+<tr>
+  <td>Arabic (Generic)</td>
+  <td>ar-XA</td>
+</tr>
+<tr>
+  <td>Spanish (Spain)</td>
+  <td>es-ES</td>
+</tr>
+<tr>
+  <td>French (Canada)</td>
+  <td>fr-CA</td>
+</tr>
+<tr>
+  <td>Indonesian (Indonesia)</td>
+  <td>id-ID</td>
+</tr>
+<tr>
+  <td>Italian (Italy)</td>
+  <td>it-IT</td>
+</tr>
+<tr>
+  <td>Japanese (Japan)</td>
+  <td>ja-JP</td>
+</tr>
+<tr>
+  <td>Turkish (Turkey)</td>
+  <td>tr-TR</td>
+</tr>
+<tr>
+  <td>Vietnamese (Vietnam)</td>
+  <td>vi-VN</td>
+</tr>
+<tr>
+  <td>Bengali (India)</td>
+  <td>bn-IN</td>
+</tr>
+<tr>
+  <td>Gujarati (India)</td>
+  <td>gu-IN</td>
+</tr>
+<tr>
+  <td>Kannada (India)</td>
+  <td>kn-IN</td>
+</tr>
+<tr>
+  <td>Malayalam (India)</td>
+  <td>ml-IN</td>
+</tr>
+<tr>
+  <td>Marathi (India)</td>
+  <td>mr-IN</td>
+</tr>
+<tr>
+  <td>Tamil (India)</td>
+  <td>ta-IN</td>
+</tr>
+<tr>
+  <td>Telugu (India)</td>
+  <td>te-IN</td>
+</tr>
+<tr>
+  <td>Dutch (Netherlands)</td>
+  <td>nl-NL</td>
+</tr>
+<tr>
+  <td>Korean (South Korea)</td>
+  <td>ko-KR</td>
+</tr>
+<tr>
+  <td>Mandarin Chinese (China)</td>
+  <td>cmn-CN</td>
+</tr>
+<tr>
+  <td>Polish (Poland)</td>
+  <td>pl-PL</td>
+</tr>
+<tr>
+  <td>Russian (Russia)</td>
+  <td>ru-RU</td>
+</tr>
+<tr>
+  <td>Thai (Thailand)</td>
+  <td>th-TH</td>
+</tr>
+</tbody>
+</table>
+<h2>Third-party integrations</h2>
+<p>For web and mobile app deployments, you can explore options from:</p>
+<ul>
+<li><a href="https://www.daily.co/products/gemini/multimodal-live-api/">Daily</a></li>
+<li><a href="https://docs.livekit.io/agents/integrations/google/#multimodal-live-api">Livekit</a></li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+<p>Last updated 2025-05-01 UTC.</p>
+
+</article>
+</body>
+</html>

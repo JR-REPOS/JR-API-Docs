@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free, Unlimited Mistral Large API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h2><a href="https://developer.puter.com/tutorials/">Tutorials</a></h2>
+<h1>Free, Unlimited Mistral Large API</h1>
+<p>Mistral Large is a powerful large language model known for its strong performance across a wide range of tasks. In this tutorial, we'll show you how to use Mistral Large through Puter.js, completely free and without any API keys.</p>
+<p>Puter is the pioneer of the <a href="https://docs.puter.com/user-pays-model/">&quot;User Pays&quot; model</a>, which allows developers to incorporate AI capabilities into their applications while each user will cover their own usage costs. This model enables developers to access advanced AI capabilities for free, without any API keys or server-side setup.</p>
+<h2>Prerequisites</h2>
+<p>None! You just need to include the Puter.js library in your HTML file:</p>
+<pre><code class="language-html">&lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+
+</code></pre>
+<h2>Using Mistral Large</h2>
+<p>To use Mistral Large, you'll use the <a href="https://docs.puter.com/AI/chat/"><code>puter.ai.chat()</code></a> function with the <code>model</code> parameter set to <code>'mistral-large-latest'</code>. Here's a basic example:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        // Chat with Mistral Large
+        puter.ai.chat(
+            &quot;What are the key differences between classical and quantum computing?&quot;,
+            {model: 'mistral-large-latest'}
+        ).then(response =&gt; {
+            document.body.innerHTML = response.text;
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Streaming Responses</h2>
+<p>For a more interactive experience, you can stream the responses from Mistral Large as they're generated:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;div id=&quot;response&quot;&gt;&lt;/div&gt;
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        (async () =&gt; {
+            const response = await puter.ai.chat(
+                &quot;Explain the concept of quantum entanglement.&quot;,
+                {
+                    model: 'mistral-large-latest',
+                    stream: true
+                }
+            );
+
+            const responseDiv = document.getElementById('response');
+            for await (const part of response) {
+                responseDiv.innerHTML += part.text;
+            }
+        })();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<h2>Building a Simple Chat Interface</h2>
+<p>Here's how to create a simple chat interface using Mistral Large:</p>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;div id=&quot;chat-container&quot; style=&quot;max-width: 600px; margin: 20px auto;&quot;&gt;
+        &lt;div id=&quot;messages&quot; style=&quot;height: 400px; border: 1px solid #ccc; overflow-y: auto; padding: 10px; margin-bottom: 10px;&quot;&gt;&lt;/div&gt;
+        &lt;div style=&quot;display: flex; gap: 10px;&quot;&gt;
+            &lt;input type=&quot;text&quot; id=&quot;user-input&quot; style=&quot;flex-grow: 1; padding: 5px;&quot; placeholder=&quot;Type your message...&quot;&gt;
+            &lt;button onclick=&quot;sendMessage()&quot;&gt;Send&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://js.puter.com/v2/&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        const messagesDiv = document.getElementById('messages');
+        const userInput = document.getElementById('user-input');
+
+        async function sendMessage() {
+            const message = userInput.value;
+            if (!message) return;
+
+            // Add user message
+            messagesDiv.innerHTML += `&lt;p&gt;&lt;strong&gt;You:&lt;/strong&gt; ${message}&lt;/p&gt;`;
+            userInput.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Add AI response
+            messagesDiv.innerHTML += `&lt;p&gt;&lt;strong&gt;AI:&lt;/strong&gt; &lt;span id=&quot;ai-response&quot;&gt;&lt;/span&gt;&lt;/p&gt;`;
+            const responseSpan = document.getElementById('ai-response');
+
+            const response = await puter.ai.chat(message, {
+                model: 'mistral-large-latest',
+                stream: true
+            });
+
+            for await (const part of response) {
+                responseSpan.innerHTML += part.text;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        }
+
+        // Allow sending message with Enter key
+        userInput.addEventListener('keypress', (e) =&gt; {
+            if (e.key === 'Enter') sendMessage();
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+<p>Mistral Large through Puter.js provides a powerful, free, and easy-to-use AI solution for your web applications. With features like streaming responses and function calling, you can create sophisticated AI-powered applications without worrying about API keys or usage limits.</p>
+<p>Remember that each user of your application will use their own Puter account, so you don't have to worry about costs or rate limits - it's all handled automatically!</p>
+<h2>Related Resources</h2>
+<ul>
+<li><a href="https://developer.puter.com/tutorials/getting-started-with-puterjs">Getting Started with Puter.js</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-openai-api">Free, Unlimited OpenAI API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-claude-35-sonnet-api">Free, Unlimited Claude API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-codestral-api">Free, Unlimited Codestral API</a></li>
+<li><a href="https://developer.puter.com/tutorials/free-unlimited-grok-api">Free, Unlimited Grok API</a></li>
+<li><a href="https://developer.puter.com/tutorials/serverless-ai-forever-free-for-developers">Serverless AI: Forever Free for Developers</a></li>
+</ul>
+<h2>External Links</h2>
+<ul>
+<li><a href="https://docs.puter.com/">Puter.js Documentation</a></li>
+<li><a href="https://github.com/HeyPuter/puter">Puter.js GitHub Repository</a></li>
+<li><a href="https://discord.com/invite/PQcx7Teh8u">Join our Discord Community</a></li>
+</ul>
+<h2>Ready to Build Your First App?</h2>
+<p>Start creating powerful web applications with Puter.js today!</p>
+<p><a href="https://docs.puter.com/getting-started/">Get Started Now</a></p>
+<p><a href="https://docs.puter.com/">Read the Docs</a>• <a href="https://docs.puter.com/playground/">Try the Playground</a></p>
+
+</article>
+</body>
+</html>

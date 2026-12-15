@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate limits</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Rate limits</h1>
+<p>Rate limits regulate the number of requests you can make to the Gemini API within a given timeframe. These limits help ensure fair usage, protect against abuse, and help maintain system performance for all users.</p>
+<h2>How rate limits work</h2>
+<p>Rate limits are measured across four dimensions:</p>
+<ul>
+<li>Requests per minute (<strong>RPM</strong>)</li>
+<li>Requests per day (<strong>RPD</strong>)</li>
+<li>Tokens per minute (<strong>TPM</strong>)</li>
+<li>Tokens per day (<strong>TPD</strong>)</li>
+</ul>
+<p>Your usage is evaluated against each limit, and exceeding any of them will trigger a rate limit error. For example, if your RPM limit is 20, making 21 requests within a minute will result in an error, even if you haven't exceeded your TPM or other limits.</p>
+<p>Rate limits are applied per project, not per API key.</p>
+<p>Limits vary depending on the specific model being used, and some limits only apply to specific models. For example, Images per minute, or IPM, is only calculated for models capable of generating images (Imagen 3), but is conceptually similar to TPM.</p>
+<p>Rate limits are more restricted for experimental and preview models.</p>
+<h2>Usage tiers</h2>
+<p>Rate limits are tied to the project's usage tier. As your API usage and spending increase, you'll have an option to upgrade to a higher tier with increased rate limits.</p>
+<table>
+<thead>
+<tr>
+  <th>Tier</th>
+  <th>Qualifications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Free</td>
+  <td>Users in eligible countries</td>
+</tr>
+<tr>
+  <td>Tier 1</td>
+  <td>Billing account linked to the project</td>
+</tr>
+<tr>
+  <td>Tier 2</td>
+  <td>Total spend: $250 + at least 30 days since successful payment</td>
+</tr>
+<tr>
+  <td>Tier 3</td>
+  <td>Total spend: $1,000 + at least 30 days since successful payment</td>
+</tr>
+</tbody>
+</table>
+<p>When you request an upgrade, our automated abuse protection system performs additional checks. While meeting the stated qualification criteria is generally sufficient for approval, in rare cases an upgrade request may be denied based on other factors identified during the review process.</p>
+<p>This system helps ensure the security and integrity of the Gemini API platform for all users.</p>
+<h2>Current rate limits</h2>
+<h3>Free Tier</h3>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th>RPM</th>
+  <th>TPM</th>
+  <th>RPD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Gemini 2.5 Flash Preview 04-17</td>
+  <td>10</td>
+  <td>250,000</td>
+  <td>500</td>
+</tr>
+<tr>
+  <td>Gemini 2.5 Pro Experimental 03-25</td>
+  <td>5</td>
+  <td>250,000 TPM &lt;br&gt; 1,000,000 TPD</td>
+  <td>25</td>
+</tr>
+<tr>
+  <td>Gemini 2.0 Flash</td>
+  <td>15</td>
+  <td>1,000,000</td>
+  <td>1,500</td>
+</tr>
+<tr>
+  <td>Gemini 2.0 Flash Experimental</td>
+  <td>10</td>
+  <td>1,000,000</td>
+  <td>1,500</td>
+</tr>
+<tr>
+  <td>Gemini 2.0 Flash-Lite</td>
+  <td>30</td>
+  <td>1,000,000</td>
+  <td>1,500</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Flash</td>
+  <td>15</td>
+  <td>1,000,000</td>
+  <td>1,500</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Flash-8B</td>
+  <td>15</td>
+  <td>1,000,000</td>
+  <td>1,500</td>
+</tr>
+<tr>
+  <td>Gemini 1.5 Pro</td>
+  <td>2</td>
+  <td>32,000</td>
+  <td>50</td>
+</tr>
+<tr>
+  <td>Gemma 3</td>
+  <td>30</td>
+  <td>15,000</td>
+  <td>14,400</td>
+</tr>
+<tr>
+  <td>Gemini Embedding Experimental 03-07</td>
+  <td>5</td>
+  <td>--</td>
+  <td>100</td>
+</tr>
+</tbody>
+</table>
+<h3>Live API rate limits</h3>
+<table>
+<thead>
+<tr>
+  <th>Tier</th>
+  <th>Number of concurrent sessions</th>
+  <th>TPM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Free</td>
+  <td>3</td>
+  <td>1,000,000</td>
+</tr>
+<tr>
+  <td>Tier 1</td>
+  <td>50</td>
+  <td>4,000,000</td>
+</tr>
+<tr>
+  <td>Tier 2</td>
+  <td>1000</td>
+  <td>10,000,000</td>
+</tr>
+<tr>
+  <td>Tier 3</td>
+  <td>Not yet available</td>
+  <td>Not yet available</td>
+</tr>
+</tbody>
+</table>
+<p>Specified rate limits are not guaranteed and actual capacity may vary.</p>
+<h2>How to upgrade to the next tier</h2>
+<p>The Gemini API uses Cloud Billing for all billing services. To transition from the Free tier to a paid tier, you must first enable Cloud Billing for your Google Cloud project.</p>
+<p>Once your project meets the specified criteria, it becomes eligible for an upgrade to the next tier. To request an upgrade:</p>
+<ol>
+<li>Navigate to the API keys page in AI Studio</li>
+<li>Locate the project you want to upgrade and click &quot;Upgrade&quot;</li>
+</ol>
+<p>After a quick validation, the project will be upgraded to the next tier.</p>
+<h2>Request a rate limit increase</h2>
+<p>Each model variation has an associated rate limit (requests per minute, RPM). We offer no guarantees about increasing your rate limit, but we'll do our best to review your request and reach out to you if we're able to accommodate your capacity needs.</p>
+
+</article>
+</body>
+</html>

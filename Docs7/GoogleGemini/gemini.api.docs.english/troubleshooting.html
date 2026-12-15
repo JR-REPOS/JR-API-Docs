@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troubleshooting guide</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Troubleshooting guide</h1>
+<p>Use this guide to help you diagnose and resolve common issues that arise when you call the Gemini API. You may encounter issues from either the Gemini API backend service or the client SDKs. Our client SDKs are open sourced in the following repositories:</p>
+<ul>
+<li><a href="https://github.com/googleapis/python-genai">python-genai</a></li>
+<li><a href="https://github.com/googleapis/js-genai">js-genai</a></li>
+<li><a href="https://github.com/googleapis/go-genai">go-genai</a></li>
+</ul>
+<p>If you encounter API key issues, ensure you have set up your API key correctly per the <a href="https://ai.google.dev/gemini-api/docs/api-key">API key setup guide</a>.</p>
+<h2>Gemini API backend service error codes</h2>
+<p>The following table lists common backend error codes you may encounter, along with explanations for their causes and troubleshooting steps:</p>
+<table>
+<thead>
+<tr>
+  <th>HTTP Code</th>
+  <th>Status</th>
+  <th>Description</th>
+  <th>Example</th>
+  <th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>400</td>
+  <td>INVALID_ARGUMENT</td>
+  <td>The request body is malformed.</td>
+  <td>There is a typo, or a missing required field in your request.</td>
+  <td>Check the API reference for request format, examples, and supported versions. Using features from a newer API version with an older endpoint can cause errors.</td>
+</tr>
+<tr>
+  <td>400</td>
+  <td>FAILED_PRECONDITION</td>
+  <td>Gemini API free tier is not available in your country. Please enable billing on your project in Google AI Studio.</td>
+  <td>You are making a request in a region where the free tier is not supported, and you have not enabled billing on your project in Google AI Studio.</td>
+  <td>To use the Gemini API, you will need to setup a paid plan using Google AI Studio.</td>
+</tr>
+<tr>
+  <td>403</td>
+  <td>PERMISSION_DENIED</td>
+  <td>Your API key doesn't have the required permissions.</td>
+  <td>You are using the wrong API key; you are trying to use a tuned model without going through proper authentication.</td>
+  <td>Check that your API key is set and has the right access. And make sure to go through proper authentication to use tuned models.</td>
+</tr>
+<tr>
+  <td>404</td>
+  <td>NOT_FOUND</td>
+  <td>The requested resource wasn't found.</td>
+  <td>An image, audio, or video file referenced in your request was not found.</td>
+  <td>Check if all parameters in your request are valid for your API version.</td>
+</tr>
+<tr>
+  <td>429</td>
+  <td>RESOURCE_EXHAUSTED</td>
+  <td>You've exceeded the rate limit.</td>
+  <td>You are sending too many requests per minute with the free tier Gemini API.</td>
+  <td>Ensure you're within the model's rate limit. Request a quota increase if needed.</td>
+</tr>
+<tr>
+  <td>500</td>
+  <td>INTERNAL</td>
+  <td>An unexpected error occurred on Google's side.</td>
+  <td>Your input context is too long.</td>
+  <td>Reduce your input context or temporarily switch to another model (e.g. from Gemini 1.5 Pro to Gemini 1.5 Flash) and see if it works. Or wait a bit and retry your request.</td>
+</tr>
+<tr>
+  <td>503</td>
+  <td>UNAVAILABLE</td>
+  <td>The service may be temporarily overloaded or down.</td>
+  <td>The service is temporarily running out of capacity.</td>
+  <td>Temporarily switch to another model (e.g. from Gemini 1.5 Pro to Gemini 1.5 Flash) and see if it works. Or wait a bit and retry your request.</td>
+</tr>
+<tr>
+  <td>504</td>
+  <td>DEADLINE_EXCEEDED</td>
+  <td>The service is unable to finish processing within the deadline.</td>
+  <td>Your prompt (or context) is too large to be processed in time.</td>
+  <td>Set a larger 'timeout' in your client request to avoid this error.</td>
+</tr>
+</tbody>
+</table>
+<h2>Check your API calls for model parameter errors</h2>
+<p>Ensure your model parameters are within the following values:</p>
+<table>
+<thead>
+<tr>
+  <th>Model parameter</th>
+  <th>Values (range)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Candidate count</td>
+  <td>1-8 (integer)</td>
+</tr>
+<tr>
+  <td>Temperature</td>
+  <td>0.0-1.0</td>
+</tr>
+<tr>
+  <td>Max output tokens</td>
+  <td>Use <code>get_model</code> to determine the maximum number of tokens for the model you are using.</td>
+</tr>
+<tr>
+  <td>TopP</td>
+  <td>0.0-1.0</td>
+</tr>
+</tbody>
+</table>
+<p>In addition to checking parameter values, make sure you're using the correct API version (e.g., <code>/v1</code> or <code>/v1beta</code>) and model that supports the features you need. For example, if a feature is in Beta release, it will only be available in the <code>/v1beta</code> API version.</p>
+<h2>Check if you have the right model</h2>
+<p>Ensure you are using a supported model listed on our models page.</p>
+<h2>Safety issues</h2>
+<p>If you see a prompt was blocked because of a safety setting in your API call, review the prompt with respect to the filters you set in the API call.</p>
+<p>If you see <code>BlockedReason.OTHER</code>, the query or response may violate the terms of service or be otherwise unsupported.</p>
+<h2>Recitation issue</h2>
+<p>If you see the model stops generating output due to the RECITATION reason, this means the model output may resemble certain data. To fix this, try to make prompt / context as unique as possible and use a higher temperature.</p>
+<h2>Improve model output</h2>
+<p>For higher quality model outputs, explore writing more structured prompts. The prompt engineering guide introduces some basic concepts, strategies, and best practices to get you started.</p>
+<p>If you have hundreds of examples of good input/output pairs, you can also consider model tuning.</p>
+<h2>Understand token limits</h2>
+<p>Read through our Token guide to better understand how to count tokens and their limits.</p>
+<h2>Known issues</h2>
+<ul>
+<li>The API supports only a number of select languages. Submitting prompts in unsupported languages can produce unexpected or even blocked responses. See available languages for updates.</li>
+</ul>
+<h2>File a bug</h2>
+<p>Join the discussion on the <a href="https://discuss.ai.google.dev/">Google AI developer forum</a> if you have questions.</p>
+
+</article>
+</body>
+</html>

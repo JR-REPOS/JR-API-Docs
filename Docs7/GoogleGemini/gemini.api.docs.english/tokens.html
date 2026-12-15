@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understand and count tokens</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>Understand and count tokens</h1>
+<p>Gemini and other generative AI models process input and output at a granularity called a <em>token</em>.</p>
+<h2>About tokens</h2>
+<p>Tokens can be single characters like <code>z</code> or whole words like <code>cat</code>. Long words are broken up into several tokens. The set of all tokens used by the model is called the vocabulary, and the process of splitting text into tokens is called <em>tokenization</em>.</p>
+<p>For Gemini models, a token is equivalent to about 4 characters. 100 tokens is equal to about 60-80 English words.</p>
+<p>When billing is enabled, the cost of a call to the Gemini API is determined in part by the number of input and output tokens, so knowing how to count tokens can be helpful.</p>
+<h2>Context windows</h2>
+<p>The models available through the Gemini API have context windows that are measured in tokens. The context window defines how much input you can provide and how much output the model can generate. You can determine the size of the context window by calling the getModels endpoint or by looking in the models documentation.</p>
+<p>In the following example, you can see that the <code>gemini-1.5-flash</code> model has an input limit of about 1,000,000 tokens and an output limit of about 8,000 tokens, which means a context window is 1,000,000 tokens.</p>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client()
+model_info = client.models.get(model=&quot;gemini-2.0-flash&quot;)
+print(f&quot;{model_info.input_token_limit=}&quot;)
+print(f&quot;{model_info.output_token_limit=}&quot;)
+# ( e.g., input_token_limit=30720, output_token_limit=2048 )
+</code></pre>
+<h2>Count tokens</h2>
+<p>All input to and output from the Gemini API is tokenized, including text, image files, and other non-text modalities.</p>
+<p>You can count tokens in the following ways:</p>
+<ul>
+<li><p><strong>Call <code>count_tokens</code> with the input of the request.</strong> This returns the total number of tokens in <em>the input only</em>. You can make this call before sending the input to the model to check the size of your requests.</p>
+</li>
+<li><p><strong>Use the <code>usage_metadata</code> attribute on the <code>response</code> object after calling <code>generate_content</code>.</strong> This returns the total number of tokens in <em>both the input and the output</em>: <code>total_token_count</code>. It also returns the token counts of the input and output separately: <code>prompt_token_count</code> (input tokens) and <code>candidates_token_count</code> (output tokens).</p>
+</li>
+</ul>
+<h3>Count text tokens</h3>
+<p>If you call <code>count_tokens</code> with a text-only input, it returns the token count of the text in <em>the input only</em> (<code>total_tokens</code>). You can make this call before calling <code>generate_content</code> to check the size of your requests.</p>
+<p>Another option is calling <code>generate_content</code> and then using the <code>usage_metadata</code> attribute on the <code>response</code> object to get the following:</p>
+<ul>
+<li>The separate token counts of the input (<code>prompt_token_count</code>) and the output (<code>candidates_token_count</code>)</li>
+<li>The total number of tokens in <em>both the input and the output</em> (<code>total_token_count</code>)</li>
+</ul>
+<pre><code class="language-python">from google import genai
+
+client = genai.Client()
+prompt = &quot;The quick brown fox jumps over the lazy dog.&quot;
+
+# Count tokens using the new client method.
+total_tokens = client.models.count_tokens(
+    model=&quot;gemini-2.0-flash&quot;, contents=prompt
+)
+print(&quot;total_tokens: &quot;, total_tokens)
+# ( e.g., total_tokens: 10 )
+
+response = client.models.generate_content(
+    model=&quot;gemini-2.0-flash&quot;, contents=prompt
+)
+
+# The usage_metadata provides detailed token counts.
+print(response.usage_metadata)
+# ( e.g., prompt_token_count: 11, candidates_token_count: 73, total_token_count: 84 )
+</code></pre>
+<h3>Count multi-turn (chat) tokens</h3>
+<p>If you call <code>count_tokens</code> with the chat history, it returns the total token count of the text from each role in the chat (<code>total_tokens</code>).</p>
+<p>Another option is calling <code>send_message</code> and then using the <code>usage_metadata</code> attribute on the <code>response</code> object to get the following:</p>
+<ul>
+<li>The separate token counts of the input (<code>prompt_token_count</code>) and the output (<code>candidates_token_count</code>)</li>
+<li>The total number of tokens in <em>both the input and the output</em> (<code>total_token_count</code>)</li>
+</ul>
+<p>To understand how big your next conversational turn will be, you need to append it to the history when you call <code>count_tokens</code>.</p>
+<h3>Count multimodal tokens</h3>
+<p>All input to the Gemini API is tokenized, including text, image files, and other non-text modalities. Note the following high-level key points about tokenization of multimodal input during processing by the Gemini API:</p>
+<ul>
+<li><p>With Gemini 2.0, image inputs with both dimensions &lt;=384 pixels are counted as 258 tokens. Images larger in one or both dimensions are cropped and scaled as needed into tiles of 768x768 pixels, each counted as 258 tokens. Prior to Gemini 2.0, images used a fixed 258 tokens.</p>
+</li>
+<li><p>Video and audio files are converted to tokens at the following fixed rates: video at 263 tokens per second and audio at 32 tokens per second.</p>
+</li>
+</ul>
+<h3>System instructions and tools</h3>
+<p>System instructions and tools also count towards the total token count for the input.</p>
+<p>If you use system instructions, the <code>total_tokens</code> count increases to reflect the addition of <code>system_instruction</code>.</p>
+<p>If you use function calling, the <code>total_tokens</code> count increases to reflect the addition of <code>tools</code>.</p>
+
+</article>
+</body>
+</html>

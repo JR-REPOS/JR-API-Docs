@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Keys</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<h1>API Keys</h1>
+<h2>Get started with API keys</h2>
+<p>To use Gemini, you need an API key. You can get this from Google AI Studio.</p>
+<h3>Get an API key</h3>
+<ol>
+<li>Go to the <a href="https://makersuite.google.com/app/home">Google AI Studio</a>.</li>
+<li>Click Get API key in the upper-right navigation.</li>
+<li>Select Create API key in your project.</li>
+</ol>
+<h3>Store your API key securely</h3>
+<p>Make sure to:</p>
+<ul>
+<li>Keep your API key secure and never share it</li>
+<li>Use environment variables or secure secret management</li>
+<li>Don't commit API keys to version control</li>
+<li>Rotate keys periodically</li>
+<li>Have a process to revoke compromised keys</li>
+</ul>
+<h3>Using API keys</h3>
+<p>The API key needs to be included in API requests as a header:</p>
+<pre><code class="language-python">import google.generativeai as genai
+
+genai.configure(api_key='YOUR_API_KEY')
+</code></pre>
+<h3>API key best practices</h3>
+<ul>
+<li>Use different API keys for development and production</li>
+<li>Monitor API key usage and set appropriate quotas</li>
+<li>Implement rate limiting as needed</li>
+<li>Have an incident response plan for compromised keys</li>
+<li>Review access logs regularly</li>
+</ul>
+<h3>Rate limits and quotas</h3>
+<p>API keys have associated rate limits and quotas. Monitor your usage to stay within limits:</p>
+<ul>
+<li>Request rate limits per minute/hour</li>
+<li>Daily/monthly quota limits</li>
+<li>Concurrent request limits</li>
+<li>Token limits per request</li>
+</ul>
+<p>Contact Google Cloud support if you need increased quotas.</p>
+<h3>Revoking API keys</h3>
+<p>If an API key is compromised:</p>
+<ol>
+<li>Go to Google AI Studio</li>
+<li>Navigate to API key management</li>
+<li>Select the key and click Revoke</li>
+<li>Create a new key and update your applications</li>
+</ol>
+<p>Always have a plan to quickly revoke and rotate keys if needed.</p>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine-tuning with the Gemini API</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/model-tuning#main-content">Skip to main content</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning?hl=ko">한국어</a></li>
+</ul>
+<p>Sign in</p>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#how-model">How fine-tuning works</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#prepare-dataset">Prepare your dataset</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#format">Format</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#dataset-limitations">Limitations</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#size-recommendation">Training data size</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#upload-tuning">Upload your tuning dataset</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#advanced-settings">Advanced tuning settings</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#recommended-configurations">Recommended configurations</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#check-tuning-status">Check the tuning job status</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#troubleshoot-errors">Troubleshoot errors</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#authentication">Authentication</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#canceled-models">Canceled models</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#tuned-model-limitations">Limitations of tuned models</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#what%27s-next">What's next</a></li>
+</ul>
+<p>Introducing Gemini 2.5 Flash, Veo 2, and updates to the Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">Learn more</a></p>
+<ul>
+<li><a href="https://ai.google.dev/">Home</a></li>
+<li><a href="https://ai.google.dev/gemini-api">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Models</a></li>
+</ul>
+<p>Send feedback</p>
+<h1>Fine-tuning with the Gemini API</h1>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#how-model">How fine-tuning works</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#prepare-dataset">Prepare your dataset</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#format">Format</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#dataset-limitations">Limitations</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#size-recommendation">Training data size</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#upload-tuning">Upload your tuning dataset</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#advanced-settings">Advanced tuning settings</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#recommended-configurations">Recommended configurations</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#check-tuning-status">Check the tuning job status</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#troubleshoot-errors">Troubleshoot errors</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#authentication">Authentication</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#canceled-models">Canceled models</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#tuned-model-limitations">Limitations of tuned models</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning#what%27s-next">What's next</a></li>
+</ul>
+<p>Prompt design strategies such as few-shot prompting may not always produce the
+results you need. <em>Fine-tuning</em> is a process that can improve your model's
+performance on specific tasks or help the model adhere to specific output
+requirements when instructions aren't sufficient and you have a set of examples
+that demonstrate the outputs you want.</p>
+<p>This page provides a conceptual overview of fine-tuning the text model behind
+the Gemini API text service. When you're ready to start tuning, try the
+<a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial">fine-tuning tutorial</a>. If you'd like
+a more general introduction to customizing LLMs for specific use cases, check
+out
+<a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">LLMs: Fine-tuning, distillation, and prompt engineering</a>
+in the
+<a href="https://developers.google.com/machine-learning/crash-course/">Machine Learning Crash Course</a>.</p>
+<h2>How fine-tuning works</h2>
+<p>The goal of fine-tuning is to further improve the performance of the model for
+your specific task. Fine-tuning works by providing the model with a training
+dataset containing many examples of the task. For niche tasks, you can get
+significant improvements in model performance by tuning the model on a modest
+number of examples. This kind of model tuning is sometimes referred to as
+<em>supervised fine-tuning</em>, to distinguish it from other kinds of fine-tuning.</p>
+<p>Your training data should be structured as examples with prompt inputs and
+expected response outputs. You can also tune models using example data directly
+in Google AI Studio. The goal is to teach the model to mimic the wanted behavior
+or task, by giving it many examples illustrating that behavior or task.</p>
+<p>When you run a tuning job, the model learns additional parameters that help it
+encode the necessary information to perform the wanted task or learn the wanted
+behavior. These parameters can then be used at inference time. The output of the
+tuning job is a new model, which is effectively a combination of the newly
+learned parameters and the original model.</p>
+<h2>Prepare your dataset</h2>
+<p>Before you can start fine-tuning, you need a dataset to tune the model with. For
+the best performance, the examples in the dataset should be of high quality,
+diverse, and representative of real inputs and outputs.</p>
+<h3>Format</h3>
+<p>The examples included in your dataset should match your expected production
+traffic. If your dataset contains specific formatting, keywords, instructions,
+or information, the production data should be formatted in the same way and
+contain the same instructions.</p>
+<p>For example, if the examples in your dataset include a <code>&quot;question:&quot;</code> and a
+<code>&quot;context:&quot;</code>, production traffic should also be formatted to include a
+<code>&quot;question:&quot;</code> and a <code>&quot;context:&quot;</code> in the same order as it appears in the dataset
+examples. If you exclude the context, the model can't recognize the pattern,
+even if the exact question was in an example in the dataset.</p>
+<p>As another example, here's Python training data for an application that
+generates the next number in a sequence:</p>
+<pre><code>training_data = [\
+  {&quot;text_input&quot;: &quot;1&quot;, &quot;output&quot;: &quot;2&quot;},\
+  {&quot;text_input&quot;: &quot;3&quot;, &quot;output&quot;: &quot;4&quot;},\
+  {&quot;text_input&quot;: &quot;-3&quot;, &quot;output&quot;: &quot;-2&quot;},\
+  {&quot;text_input&quot;: &quot;twenty two&quot;, &quot;output&quot;: &quot;twenty three&quot;},\
+  {&quot;text_input&quot;: &quot;two hundred&quot;, &quot;output&quot;: &quot;two hundred one&quot;},\
+  {&quot;text_input&quot;: &quot;ninety nine&quot;, &quot;output&quot;: &quot;one hundred&quot;},\
+  {&quot;text_input&quot;: &quot;8&quot;, &quot;output&quot;: &quot;9&quot;},\
+  {&quot;text_input&quot;: &quot;-98&quot;, &quot;output&quot;: &quot;-97&quot;},\
+  {&quot;text_input&quot;: &quot;1,000&quot;, &quot;output&quot;: &quot;1,001&quot;},\
+  {&quot;text_input&quot;: &quot;10,100,000&quot;, &quot;output&quot;: &quot;10,100,001&quot;},\
+  {&quot;text_input&quot;: &quot;thirteen&quot;, &quot;output&quot;: &quot;fourteen&quot;},\
+  {&quot;text_input&quot;: &quot;eighty&quot;, &quot;output&quot;: &quot;eighty one&quot;},\
+  {&quot;text_input&quot;: &quot;one&quot;, &quot;output&quot;: &quot;two&quot;},\
+  {&quot;text_input&quot;: &quot;three&quot;, &quot;output&quot;: &quot;four&quot;},\
+  {&quot;text_input&quot;: &quot;seven&quot;, &quot;output&quot;: &quot;eight&quot;},\
+]
+
+</code></pre>
+<p>Adding a prompt or preamble to each example in your dataset can also help
+improve the performance of the tuned model. Note, if a prompt or preamble is
+included in your dataset, it should also be included in the prompt to the tuned
+model at inference time.</p>
+<h3>Limitations</h3>
+<p><strong>Note:</strong> Fine-tuning datasets for Gemini 1.5 Flash have the following
+limitations:</p>
+<ul>
+<li>The maximum input size per example is 40,000 characters.</li>
+<li>The maximum output size per example is 5,000 characters.</li>
+</ul>
+<h3>Training data size</h3>
+<p>You can fine-tune a model with as little as 20 examples. Additional data
+generally improves the quality of the responses. You should target between 100
+and 500 examples, depending on your application. The following table shows
+recommended dataset sizes for fine-tuning a text model for various common tasks:</p>
+<table>
+<thead>
+<tr>
+  <th>Task</th>
+  <th>No. of examples in dataset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Classification</td>
+  <td>100+</td>
+</tr>
+<tr>
+  <td>Summarization</td>
+  <td>100-500+</td>
+</tr>
+<tr>
+  <td>Document search</td>
+  <td>100+</td>
+</tr>
+</tbody>
+</table>
+<h2>Upload your tuning dataset</h2>
+<p>Data is either passed inline using the API or through files uploaded in Google
+AI Studio.</p>
+<p>To use the client library, provide the data file in the <code>createTunedModel</code> call.
+File size limit is 4 MB. See the
+<a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python">fine-tuning quickstart with Python</a>
+to get started.</p>
+<p>To call the REST API using cURL, provide training examples in JSON format to the
+<code>training_data</code> argument. See the
+<a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=rest">tuning quickstart with cURL</a>
+to get started.</p>
+<h2>Advanced tuning settings</h2>
+<p>When creating a tuning job, you can specify the following advanced settings:</p>
+<ul>
+<li><strong>Epochs:</strong> A full training pass over the entire training set such that each
+example has been processed once.</li>
+<li><strong>Batch size:</strong> The set of examples used in one training <a href="https://developers.google.com/machine-learning/glossary#iteration">iteration</a>. The
+batch size determines the number of examples in a batch.</li>
+<li><strong>Learning rate:</strong> A floating-point number that tells the algorithm how
+strongly to adjust the model parameters on each iteration. For example, a
+learning rate of 0.3 would adjust weights and biases three times more
+powerfully than a learning rate of 0.1. High and low learning rates have
+their own unique trade-offs and should be adjusted based on your use case.</li>
+<li><strong>Learning rate multiplier:</strong> The rate multiplier modifies the model's
+original learning rate. A value of 1 uses the original learning rate of the
+model. Values greater than 1 increase the learning rate and values between 1
+and 0 lower the learning rate.</li>
+</ul>
+<h3>Recommended configurations</h3>
+<p>The following table shows the recommended configurations for fine-tuning a
+foundation model:</p>
+<table>
+<thead>
+<tr>
+  <th>Hyperparameter</th>
+  <th>Default value</th>
+  <th>Recommended adjustments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Epoch</td>
+  <td>5</td>
+  <td>If the loss starts to plateau before 5 epochs, use a smaller value.&lt;br&gt;If the loss is converging and doesn't seem to plateau, use a higher value.</td>
+</tr>
+<tr>
+  <td>Batch size</td>
+  <td>4</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Learning rate</td>
+  <td>0.001</td>
+  <td>Use a smaller value for smaller datasets.</td>
+</tr>
+</tbody>
+</table>
+<p>The loss curve shows how much the model's prediction deviates from the ideal
+predictions in the training examples after each epoch. Ideally you want to stop
+training at the lowest point in the curve right before it plateaus. For example,
+the graph below shows the loss curve plateauing at about epoch 4-6 which means
+you can set the <code>Epoch</code> parameter to 4 and still get the same performance.</p>
+<p><img src="https://ai.google.dev/static/docs/images/loss_curve.png" alt="Line chart showing the loss curve for the model. The line spikes between the first and the second epochs, then sharply declines to almost 0 and levels out after three epochs." /></p>
+<h2>Check the tuning job status</h2>
+<p>You can check the status of your tuning job in Google AI Studio under the
+<strong>My Library</strong> tab or using the <code>metadata</code> property of the tuned model in the
+Gemini API.</p>
+<h2>Troubleshoot errors</h2>
+<p>This section includes tips on how to resolve errors you may encounter while
+creating your tuned model.</p>
+<h3>Authentication</h3>
+<p>Tuning using the API and client library requires authentication. You can
+set up authentication using either an API key (recommended) or using OAuth
+credentials. For documentation on setting up an API key, see
+<a href="https://ai.google.dev/gemini-api/docs/quickstart#set-up-api-key">Set up API key</a>.</p>
+<p>If you see a <code>'PermissionDenied: 403 Request had insufficient authentication scopes'</code> error, you may need to set up user authentication using OAuth
+credentials. To configure OAuth credentials for Python, visit our
+<a href="https://ai.google.dev/gemini-api/docs/oauth">the OAuth setup tutorial</a>.</p>
+<h3>Canceled models</h3>
+<p>You can cancel a fine-tuning job any time before the job is finished. However,
+the inference performance of a canceled model is unpredictable, particularly if
+the tuning job is canceled early in the training. If you canceled because you
+want to stop the training at an earlier epoch, you should create a new tuning
+job and set the epoch to a lower value.</p>
+<h2>Limitations of tuned models</h2>
+<p><strong>Note:</strong> Tuned models have the following limitations:</p>
+<ul>
+<li>The input limit of a tuned Gemini 1.5 Flash model is 40,000 characters.</li>
+<li>JSON mode is not supported with tuned models.</li>
+<li>System instruction is not supported with tuned models.</li>
+<li>Only text input is supported.</li>
+</ul>
+<h2>What's next</h2>
+<p>Get started with the fine-tuning tutorials:</p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=python">Fine-tuning tutorial (Python)</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/model-tuning/tutorial?lang=rest">Fine-tuning tutorial (REST)</a></li>
+</ul>
+<p>Send feedback</p>
+<p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+<p>Last updated 2025-04-16 UTC.</p>
+
+</article>
+</body>
+</html>

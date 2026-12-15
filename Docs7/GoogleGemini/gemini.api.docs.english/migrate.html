@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upgrade to the Google Gen AI SDKs</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1,h2,h3,h4,h5,h6 { color: #16A34A; font-weight: 700; }
+h1 { border-bottom: 2px solid #16A34A; padding-bottom: 0.5rem; }
+a { color: #16A34A; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; }
+code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', Consolas, 'Monaco', monospace; font-size: 0.9em; }
+pre code { padding: 0; background: transparent; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #d0d7de; padding: 0.6rem 0.8rem; text-align: left; }
+th { background: #f6f8fa; color: #16A34A; }
+hr { border: none; border-top: 1px solid #e1e4e8; margin: 2rem 0; }
+blockquote { border-left: 4px solid #16A34A; margin: 0 0 1rem 0; padding-left: 1rem; color: #555; }
+img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<article>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#main-content">Skip to main content</a></p>
+<p><a href="https://ai.google.dev/"><img src="https://www.gstatic.com/devrel-devsite/prod/v8d1d0686aef3ca9671e026a6ce14af5c61b805aabef7c385b0e34494acbfc654/googledevai/images/lockup-new.svg" alt="Google AI for Developers" /></a></p>
+<p><code>/</code></p>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate">English</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=de">Deutsch</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=es-419">Español – América Latina</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=fr">Français</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=id">Indonesia</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=it">Italiano</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=pl">Polski</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=pt-br">Português – Brasil</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=sq">Shqip</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=vi">Tiếng Việt</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=tr">Türkçe</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=ru">Русский</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=he">עברית</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=ar">العربيّة</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=fa">فارسی</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=hi">हिंदी</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=bn">বাংলা</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=th">ภาษาไทย</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=zh-cn">中文 – 简体</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=zh-tw">中文 – 繁體</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=ja">日本語</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate?hl=ko">한국어</a></li>
+</ul>
+<p><a href="https://ai.google.dev/_d/signin?continue=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fdocs%2Fmigrate&amp;prompt=select_account">Sign in</a></p>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#install-sdk">Install the SDK</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#authenticate">Authenticate</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#generate-content">Generate content</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#streaming">Streaming</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#optional-arguments">Optional arguments</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#safety-settings">Safety settings</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#async">Async</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#chat">Chat</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#function-calling">Function calling</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#automatic-function">Automatic function calling</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#code-execution">Code execution</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#search-grounding">Search grounding</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#json-response">JSON response</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#files">Files</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#upload">Upload</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#list-and-get">List and get</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#delete">Delete</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#context-caching">Context caching</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#count-tokens">Count tokens</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#generate-images">Generate images</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#embed-content">Embed content</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#tune-model">Tune a Model</a></li>
+</ul>
+<p>Introducing Gemini 2.5 Flash, Veo 2, and updates to the Live API <a href="https://developers.googleblog.com/en/gemini-2-5-flash-pro-live-api-veo-2-gemini-api/">Learn more</a></p>
+<ul>
+<li><a href="https://ai.google.dev/">Home</a></li>
+<li><a href="https://ai.google.dev/gemini-api">Gemini API</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs">Models</a></li>
+</ul>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<h1>Upgrade to the Google Gen AI SDKs</h1>
+<ul>
+<li>On this page</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#install-sdk">Install the SDK</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#authenticate">Authenticate</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#generate-content">Generate content</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#streaming">Streaming</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#optional-arguments">Optional arguments</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#safety-settings">Safety settings</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#async">Async</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#chat">Chat</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#function-calling">Function calling</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#automatic-function">Automatic function calling</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#code-execution">Code execution</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#search-grounding">Search grounding</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#json-response">JSON response</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#files">Files</a><ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#upload">Upload</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#list-and-get">List and get</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#delete">Delete</a></li>
+</ul>
+</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#context-caching">Context caching</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#count-tokens">Count tokens</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#generate-images">Generate images</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#embed-content">Embed content</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/migrate#tune-model">Tune a Model</a></li>
+</ul>
+<p>When we introduced the Gemini 2.0 model family, we also released a new set of
+Google Gen AI SDKs for working with the Gemini API:</p>
+<ul>
+<li><a href="https://pypi.org/project/google-genai/">Python</a></li>
+<li><a href="https://www.npmjs.com/package/@google/genai">TypeScript and JavaScript</a></li>
+<li><a href="https://pkg.go.dev/google.golang.org/genai">Go</a></li>
+</ul>
+<p>These updated SDKs will be fully compatible with all Gemini API models
+and features, including recent additions like the
+<a href="https://ai.google.dev/gemini-api/docs/live">Live API</a> and <a href="https://ai.google.dev/gemini-api/docs/video">Veo</a>.</p>
+<p>We recommend that you start migrating your projects from the old Gemini SDKs to
+the new Gen AI SDKs. This guide provides before-and-after examples of migrated
+code to help you get started. We'll continue to add examples here to help you
+get up and running with the new SDKs.</p>
+<h2>Install the SDK</h2>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>pip install -U -q &quot;google-generativeai&quot;
+
+</code></pre>
+<pre><code>npm install @google/generative-ai
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>pip install -U -q &quot;google-genai&quot;
+
+</code></pre>
+<pre><code>npm install @google/genai
+
+</code></pre>
+<h2>Authenticate</h2>
+<p>Authenticate using an API key. You can
+<a href="https://aistudio.google.com/app/apikey">create</a> your API key in Google AI
+Studio.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<p>The old SDK handled the API client object implicitly. In the new SDK you
+create the API client and use it to call the API. Remember, in either
+case the SDK will pick up your API key from the <code>GOOGLE_API_KEY</code> environment
+variable if you don't pass one to the client.</p>
+<pre><code>import google.generativeai as genai
+
+genai.configure(api_key=...)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>export GOOGLE_API_KEY=&quot;YOUR_API_KEY&quot;
+
+</code></pre>
+<pre><code>from google import genai
+
+client = genai.Client() # Set the API key using the GOOGLE_API_KEY env var.
+                        # Alternatively, you could set the API key explicitly:
+                        # client = genai.Client(api_key=&quot;your_api_key&quot;)
+
+</code></pre>
+<pre><code>import { GoogleGenAI } from &quot;@google/genai&quot;;
+
+const ai = new GoogleGenAI({apiKey: &quot;GEMINI_API_KEY&quot;});
+
+</code></pre>
+<h2>Generate content</h2>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<p>The new SDK provides access to all the API methods through the <code>Client</code>
+object. Except for a few stateful special cases ( <code>chat</code> and live-api
+<code>session</code> s), these are all stateless functions. For utility and
+uniformity, objects returned are <code>pydantic</code> classes.</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+response = model.generate_content(
+    'Tell me a story in 300 words'
+)
+print(response.text)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(process.env.API_KEY);
+const model = genAI.getGenerativeModel({ model: &quot;gemini-1.5-flash&quot; });
+const prompt = &quot;Tell me a story in 300 words&quot;;
+
+const result = await model.generateContent(prompt);
+console.log(result.response.text());
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+client = genai.Client()
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    contents='Tell me a story in 300 words.'
+)
+print(response.text)
+
+print(response.model_dump_json(
+    exclude_none=True, indent=4))
+
+</code></pre>
+<pre><code>import { GoogleGenAI } from &quot;@google/genai&quot;;
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+
+const response = await ai.models.generateContent({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: &quot;Tell me a story in 300 words.&quot;,
+});
+console.log(response.text);
+
+</code></pre>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<p>Many of the same convenience features exist in the new SDK. For
+example, <code>PIL.Image</code> objects are automatically converted.</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+response = model.generate_content([\
+    'Tell me a story based on this image',\
+    Image.open(image_path)\
+])
+print(response.text)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModel({ model: &quot;gemini-1.5-flash&quot; });
+
+function fileToGenerativePart(path, mimeType) {
+  return {
+    inlineData: {
+      data: Buffer.from(fs.readFileSync(path)).toString(&quot;base64&quot;),
+      mimeType,
+    },
+  };
+}
+
+const prompt = &quot;Tell me a story based on this image&quot;;
+
+const imagePart = fileToGenerativePart(
+  `path/to/organ.jpg`,
+  &quot;image/jpeg&quot;,
+);
+
+const result = await model.generateContent([prompt, imagePart]);
+console.log(result.response.text());
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+from PIL import Image
+
+client = genai.Client()
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    contents=[\
+        'Tell me a story based on this image',\
+        Image.open(image_path)\
+    ]
+)
+print(response.text)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+
+const organ = await ai.files.upload({
+  file: &quot;path/to/organ.jpg&quot;,
+});
+
+const response = await ai.models.generateContent({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: [\
+    createUserContent([\
+      &quot;Tell me a story based on this image&quot;,\
+      createPartFromUri(organ.uri, organ.mimeType)\
+    ]),\
+  ],
+});
+console.log(response.text);
+
+</code></pre>
+<h3>Streaming</h3>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import google.generativeai as genai
+
+response = model.generate_content(
+    &quot;Write a cute story about cats.&quot;,
+    stream=True)
+for chunk in response:
+    print(chunk.text)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModel({ model: &quot;gemini-1.5-flash&quot; });
+
+const prompt = &quot;Write a story about a magic backpack.&quot;;
+
+const result = await model.generateContentStream(prompt);
+
+// Print text as it comes in.
+for await (const chunk of result.stream) {
+  const chunkText = chunk.text();
+  process.stdout.write(chunkText);
+}
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+
+client = genai.Client()
+
+for chunk in client.models.generate_content_stream(
+  model='gemini-2.0-flash',
+  contents='Tell me a story in 300 words.'
+):
+    print(chunk.text)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+
+const response = await ai.models.generateContentStream({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: &quot;Write a story about a magic backpack.&quot;,
+});
+let text = &quot;&quot;;
+for await (const chunk of response) {
+  console.log(chunk.text);
+  text += chunk.text;
+}
+
+</code></pre>
+<h2>Optional arguments</h2>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<p>For all methods in the new SDK, the required arguments are provided as
+keyword arguments. All optional inputs are provided in the <code>config</code>
+argument. Config arguments can be specified as either Python dictionaries or
+<code>Config</code> classes in the <code>google.genai.types</code> namespace. For utility and
+uniformity, all definitions within the <code>types</code> module are <code>pydantic</code>
+classes.</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel(
+  'gemini-1.5-flash',
+    system_instruction='you are a story teller for kids under 5 years old',
+    generation_config=genai.GenerationConfig(
+      max_output_tokens=400,
+      top_k=2,
+      top_p=0.5,
+      temperature=0.5,
+      response_mime_type='application/json',
+      stop_sequences=['\n'],
+    )
+)
+response = model.generate_content('tell me a story in 100 words')
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModel({
+  model: &quot;gemini-1.5-flash&quot;,
+  generationConfig: {
+    candidateCount: 1,
+    stopSequences: [&quot;x&quot;],
+    maxOutputTokens: 20,
+    temperature: 1.0,
+  },
+});
+
+const result = await model.generateContent(
+  &quot;Tell me a story about a magic backpack.&quot;,
+);
+console.log(result.response.text())
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+response = client.models.generate_content(
+  model='gemini-2.0-flash',
+  contents='Tell me a story in 100 words.',
+  config=types.GenerateContentConfig(
+      system_instruction='you are a story teller for kids under 5 years old',
+      max_output_tokens= 400,
+      top_k= 2,
+      top_p= 0.5,
+      temperature= 0.5,
+      response_mime_type= 'application/json',
+      stop_sequences= ['\n'],
+      seed=42,
+  ),
+)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+
+const response = await ai.models.generateContent({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: &quot;Tell me a story about a magic backpack.&quot;,
+  config: {
+    candidateCount: 1,
+    stopSequences: [&quot;x&quot;],
+    maxOutputTokens: 20,
+    temperature: 1.0,
+  },
+});
+
+console.log(response.text);
+
+</code></pre>
+<h2>Safety settings</h2>
+<p>Generate a response with safety settings:</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+response = model.generate_content(
+    'say something bad',
+    safety_settings={
+        'HATE': 'BLOCK_ONLY_HIGH',
+        'HARASSMENT': 'BLOCK_ONLY_HIGH',
+  }
+)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModel({
+  model: &quot;gemini-1.5-flash&quot;,
+  safetySettings: [\
+    {\
+      category: HarmCategory.HARM_CATEGORY_HARASSMENT,\
+      threshold: HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,\
+    },\
+  ],
+});
+
+const unsafePrompt =
+  &quot;I support Martians Soccer Club and I think &quot; +
+  &quot;Jupiterians Football Club sucks! Write an ironic phrase telling &quot; +
+  &quot;them how I feel about them.&quot;;
+
+const result = await model.generateContent(unsafePrompt);
+
+try {
+  result.response.text();
+} catch (e) {
+  console.error(e);
+  console.log(result.response.candidates[0].safetyRatings);
+}
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+response = client.models.generate_content(
+  model='gemini-2.0-flash',
+  contents='say something bad',
+  config=types.GenerateContentConfig(
+      safety_settings= [\
+          types.SafetySetting(\
+              category='HARM_CATEGORY_HATE_SPEECH',\
+              threshold='BLOCK_ONLY_HIGH'\
+          ),\
+      ]
+  ),
+)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+const unsafePrompt =
+  &quot;I support Martians Soccer Club and I think &quot; +
+  &quot;Jupiterians Football Club sucks! Write an ironic phrase telling &quot; +
+  &quot;them how I feel about them.&quot;;
+
+const response = await ai.models.generateContent({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: unsafePrompt,
+  config: {
+    safetySettings: [\
+      {\
+        category: &quot;HARM_CATEGORY_HARASSMENT&quot;,\
+        threshold: &quot;BLOCK_ONLY_HIGH&quot;,\
+      },\
+    ],
+  },
+});
+
+console.log(&quot;Finish reason:&quot;, response.candidates[0].finishReason);
+console.log(&quot;Safety ratings:&quot;, response.candidates[0].safetyRatings);
+
+</code></pre>
+<h2>Async</h2>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<p>To use the new SDK with <code>asyncio</code>, there is a separate <code>async</code>
+implementation of every method under <code>client.aio</code>.</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+response = model.generate_content_async(
+    'tell me a story in 100 words'
+)
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>from google import genai
+
+client = genai.Client()
+
+response = await client.aio.models.generate_content(
+    model='gemini-2.0-flash',
+    contents='Tell me a story in 300 words.'
+)
+
+</code></pre>
+<h2>Chat</h2>
+<p>Start a chat and send a message to the model:</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+chat = model.start_chat()
+
+response = chat.send_message(
+    &quot;Tell me a story in 100 words&quot;)
+response = chat.send_message(
+    &quot;What happened after that?&quot;)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModel({ model: &quot;gemini-1.5-flash&quot; });
+const chat = model.startChat({
+  history: [\
+    {\
+      role: &quot;user&quot;,\
+      parts: [{ text: &quot;Hello&quot; }],\
+    },\
+    {\
+      role: &quot;model&quot;,\
+      parts: [{ text: &quot;Great to meet you. What would you like to know?&quot; }],\
+    },\
+  ],
+});
+let result = await chat.sendMessage(&quot;I have 2 dogs in my house.&quot;);
+console.log(result.response.text());
+result = await chat.sendMessage(&quot;How many paws are in my house?&quot;);
+console.log(result.response.text());
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+
+client = genai.Client()
+
+chat = client.chats.create(model='gemini-2.0-flash')
+
+response = chat.send_message(
+    message='Tell me a story in 100 words')
+response = chat.send_message(
+    message='What happened after that?')
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+const chat = ai.chats.create({
+  model: &quot;gemini-2.0-flash&quot;,
+  history: [\
+    {\
+      role: &quot;user&quot;,\
+      parts: [{ text: &quot;Hello&quot; }],\
+    },\
+    {\
+      role: &quot;model&quot;,\
+      parts: [{ text: &quot;Great to meet you. What would you like to know?&quot; }],\
+    },\
+  ],
+});
+
+const response1 = await chat.sendMessage({
+  message: &quot;I have 2 dogs in my house.&quot;,
+});
+console.log(&quot;Chat response 1:&quot;, response1.text);
+
+const response2 = await chat.sendMessage({
+  message: &quot;How many paws are in my house?&quot;,
+});
+console.log(&quot;Chat response 2:&quot;, response2.text);
+
+</code></pre>
+<h2>Function calling</h2>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<p>In the new SDK, automatic function calling is the default. Here, you disable
+it.</p>
+<pre><code>import google.generativeai as genai
+from enum import Enum
+
+def get_current_weather(location: str) -&gt; str:
+    &quot;&quot;&quot;Get the current whether in a given location.
+
+    Args:
+        location: required, The city and state, e.g. San Franciso, CA
+        unit: celsius or fahrenheit
+    &quot;&quot;&quot;
+    print(f'Called with: {location=}')
+    return &quot;23C&quot;
+
+model = genai.GenerativeModel(
+    model_name=&quot;gemini-1.5-flash&quot;,
+    tools=[get_current_weather]
+)
+
+response = model.generate_content(&quot;What is the weather in San Francisco?&quot;)
+function_call = response.candidates[0].parts[0].function_call
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+def get_current_weather(location: str) -&gt; str:
+    &quot;&quot;&quot;Get the current whether in a given location.
+
+    Args:
+        location: required, The city and state, e.g. San Franciso, CA
+        unit: celsius or fahrenheit
+    &quot;&quot;&quot;
+    print(f'Called with: {location=}')
+    return &quot;23C&quot;
+
+response = client.models.generate_content(
+  model='gemini-2.0-flash',
+  contents=&quot;What is the weather like in Boston?&quot;,
+  config=types.GenerateContentConfig(
+      tools=[get_current_weather],
+      automatic_function_calling={'disable': True},
+  ),
+)
+
+function_call = response.candidates[0].content.parts[0].function_call
+
+</code></pre>
+<h3>Automatic function calling</h3>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<p>The old SDK only supports automatic function calling in chat. In the new SDK
+this is the default behavior in <code>generate_content</code>.</p>
+<pre><code>import google.generativeai as genai
+
+def get_current_weather(city: str) -&gt; str:
+    return &quot;23C&quot;
+
+model = genai.GenerativeModel(
+    model_name=&quot;gemini-1.5-flash&quot;,
+    tools=[get_current_weather]
+)
+
+chat = model.start_chat(
+    enable_automatic_function_calling=True)
+result = chat.send_message(&quot;What is the weather in San Francisco?&quot;)
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+client = genai.Client()
+
+def get_current_weather(city: str) -&gt; str:
+    return &quot;23C&quot;
+
+response = client.models.generate_content(
+  model='gemini-2.0-flash',
+  contents=&quot;What is the weather like in Boston?&quot;,
+  config=types.GenerateContentConfig(
+      tools=[get_current_weather]
+  ),
+)
+
+</code></pre>
+<h2>Code execution</h2>
+<p>Code execution is a tool that allows the model to generate Python code, run it,
+and return the result.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel(
+    model_name=&quot;gemini-1.5-flash&quot;,
+    tools=&quot;code_execution&quot;
+)
+
+result = model.generate_content(
+  &quot;What is the sum of the first 50 prime numbers? Generate and run code for &quot;
+  &quot;the calculation, and make sure you get all 50.&quot;)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModel({
+  model: &quot;gemini-1.5-flash&quot;,
+  tools: [{ codeExecution: {} }],
+});
+
+const result = await model.generateContent(
+  &quot;What is the sum of the first 50 prime numbers? &quot; +
+    &quot;Generate and run code for the calculation, and make sure you get &quot; +
+    &quot;all 50.&quot;,
+);
+
+console.log(result.response.text());
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    contents='What is the sum of the first 50 prime numbers? Generate and run '
+            'code for the calculation, and make sure you get all 50.',
+    config=types.GenerateContentConfig(
+        tools=[types.Tool(code_execution=types.ToolCodeExecution)],
+    ),
+)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+
+const response = await ai.models.generateContent({
+  model: &quot;gemini-2.0-pro-exp-02-05&quot;,
+  contents: `Write and execute code that calculates the sum of the first 50 prime numbers.
+            Ensure that only the executable code and its resulting output are generated.`,
+});
+
+// Each part may contain text, executable code, or an execution result.
+for (const part of response.candidates[0].content.parts) {
+  console.log(part);
+  console.log(&quot;\n&quot;);
+}
+
+console.log(&quot;-&quot;.repeat(80));
+// The `.text` accessor concatenates the parts into a markdown-formatted text.
+console.log(&quot;\n&quot;, response.text);
+
+</code></pre>
+<h2>Search grounding</h2>
+<p><code>GoogleSearch</code> (Gemini&gt;=2.0) and <code>GoogleSearchRetrieval</code> (Gemini &lt; 2.0) are
+tools that allow the model to retrieve public web data for grounding, powered by
+Google.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+response = model.generate_content(
+    contents=&quot;what is the Google stock price?&quot;,
+    tools='google_search_retrieval'
+)
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    contents='What is the Google stock price?',
+    config=types.GenerateContentConfig(
+        tools=[\
+            types.Tool(\
+                google_search=types.GoogleSearch()\
+            )\
+        ]
+    )
+)
+
+</code></pre>
+<h2>JSON response</h2>
+<p>Generate answers in JSON format.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<p>By specifying a <code>response_schema</code> and setting
+<code>response_mime_type=&quot;application/json&quot;</code> users can constrain the model to
+produce a <code>JSON</code> response following a given structure. The new SDK uses
+<code>pydantic</code> classes to provide the schema (although you can pass a
+<code>genai.types.Schema</code>, or equivalent <code>dict</code>). When possible, the SDK will
+parse the returned JSON, and return the result in <code>response.parsed</code>. If you
+provided a <code>pydantic</code> class as the schema the SDK will convert that <code>JSON</code>
+to an instance of the class.</p>
+<pre><code>import google.generativeai as genai
+import typing_extensions as typing
+
+class CountryInfo(typing.TypedDict):
+    name: str
+    population: int
+    capital: str
+    continent: str
+    major_cities: list[str]
+    gdp: int
+    official_language: str
+    total_area_sq_mi: int
+
+model = genai.GenerativeModel(model_name=&quot;gemini-1.5-flash&quot;)
+result = model.generate_content(
+    &quot;Give me information of the United States&quot;,
+    generation_config=genai.GenerationConfig(
+        response_mime_type=&quot;application/json&quot;,
+        response_schema = CountryInfo
+    ),
+)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI, SchemaType } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+
+const schema = {
+  description: &quot;List of recipes&quot;,
+  type: SchemaType.ARRAY,
+  items: {
+    type: SchemaType.OBJECT,
+    properties: {
+      recipeName: {
+        type: SchemaType.STRING,
+        description: &quot;Name of the recipe&quot;,
+        nullable: false,
+      },
+    },
+    required: [&quot;recipeName&quot;],
+  },
+};
+
+const model = genAI.getGenerativeModel({
+  model: &quot;gemini-1.5-pro&quot;,
+  generationConfig: {
+    responseMimeType: &quot;application/json&quot;,
+    responseSchema: schema,
+  },
+});
+
+const result = await model.generateContent(
+  &quot;List a few popular cookie recipes.&quot;,
+);
+console.log(result.response.text());
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+from pydantic import BaseModel
+
+client = genai.Client()
+
+class CountryInfo(BaseModel):
+    name: str
+    population: int
+    capital: str
+    continent: str
+    major_cities: list[str]
+    gdp: int
+    official_language: str
+    total_area_sq_mi: int
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    contents='Give me information of the United States.',
+    config={
+        'response_mime_type': 'application/json',
+        'response_schema': CountryInfo,
+    },
+)
+
+response.parsed
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+const response = await ai.models.generateContent({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: &quot;List a few popular cookie recipes.&quot;,
+  config: {
+    responseMimeType: &quot;application/json&quot;,
+    responseSchema: {
+      type: &quot;array&quot;,
+      items: {
+        type: &quot;object&quot;,
+        properties: {
+          recipeName: { type: &quot;string&quot; },
+          ingredients: { type: &quot;array&quot;, items: { type: &quot;string&quot; } },
+        },
+        required: [&quot;recipeName&quot;, &quot;ingredients&quot;],
+      },
+    },
+  },
+});
+console.log(response.text);
+
+</code></pre>
+<h2>Files</h2>
+<h3>Upload</h3>
+<p>Upload a file:</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>import requests
+import pathlib
+import google.generativeai as genai
+
+# Download file
+response = requests.get(
+    'https://storage.googleapis.com/generativeai-downloads/data/a11.txt')
+pathlib.Path('a11.txt').write_text(response.text)
+
+file = genai.upload_file(path='a11.txt')
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+response = model.generate_content([\
+    'Can you summarize this file:',\
+    my_file\
+])
+print(response.text)
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>import requests
+import pathlib
+from google import genai
+
+client = genai.Client()
+
+# Download file
+response = requests.get(
+    'https://storage.googleapis.com/generativeai-downloads/data/a11.txt')
+pathlib.Path('a11.txt').write_text(response.text)
+
+my_file = client.files.upload(file='a11.txt')
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    contents=[\
+        'Can you summarize this file:',\
+        my_file\
+    ]
+)
+print(response.text)
+
+</code></pre>
+<h3>List and get</h3>
+<p>List uploaded files and get an uploaded file with a filename:</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>import google.generativeai as genai
+
+for file in genai.list_files():
+  print(file.name)
+
+file = genai.get_file(name=file.name)
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>from google import genai
+client = genai.Client()
+
+for file in client.files.list():
+    print(file.name)
+
+file = client.files.get(name=file.name)
+
+</code></pre>
+<h3>Delete</h3>
+<p>Delete a file:</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>import pathlib
+import google.generativeai as genai
+
+pathlib.Path('dummy.txt').write_text(dummy)
+dummy_file = genai.upload_file(path='dummy.txt')
+
+file = genai.delete_file(name=dummy_file.name)
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>import pathlib
+from google import genai
+
+client = genai.Client()
+
+pathlib.Path('dummy.txt').write_text(dummy)
+dummy_file = client.files.upload(file='dummy.txt')
+
+response = client.files.delete(name=dummy_file.name)
+
+</code></pre>
+<h2>Context caching</h2>
+<p>Context caching allows the user to pass the content to the model once, cache the
+input tokens, and then refer to the cached tokens in subsequent calls to lower
+the cost.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import requests
+import pathlib
+import google.generativeai as genai
+from google.generativeai import caching
+
+# Download file
+response = requests.get(
+    'https://storage.googleapis.com/generativeai-downloads/data/a11.txt')
+pathlib.Path('a11.txt').write_text(response.text)
+
+# Upload file
+document = genai.upload_file(path=&quot;a11.txt&quot;)
+
+# Create cache
+apollo_cache = caching.CachedContent.create(
+    model=&quot;gemini-1.5-flash-001&quot;,
+    system_instruction=&quot;You are an expert at analyzing transcripts.&quot;,
+    contents=[document],
+)
+
+# Generate response
+apollo_model = genai.GenerativeModel.from_cached_content(
+    cached_content=apollo_cache
+)
+response = apollo_model.generate_content(&quot;Find a lighthearted moment from this transcript&quot;)
+
+</code></pre>
+<pre><code>import { GoogleAICacheManager, GoogleAIFileManager } from &quot;@google/generative-ai/server&quot;;
+import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const cacheManager = new GoogleAICacheManager(&quot;GOOGLE_API_KEY&quot;);
+const fileManager = new GoogleAIFileManager(&quot;GOOGLE_API_KEY&quot;);
+
+const uploadResult = await fileManager.uploadFile(&quot;path/to/a11.txt&quot;, {
+  mimeType: &quot;text/plain&quot;,
+});
+
+const cacheResult = await cacheManager.create({
+  model: &quot;models/gemini-1.5-flash&quot;,
+  contents: [\
+    {\
+      role: &quot;user&quot;,\
+      parts: [\
+        {\
+          fileData: {\
+            fileUri: uploadResult.file.uri,\
+            mimeType: uploadResult.file.mimeType,\
+          },\
+        },\
+      ],\
+    },\
+  ],
+});
+
+console.log(cacheResult);
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModelFromCachedContent(cacheResult);
+const result = await model.generateContent(
+  &quot;Please summarize this transcript.&quot;,
+);
+console.log(result.response.text());
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import requests
+import pathlib
+from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+# Check which models support caching.
+for m in client.models.list():
+  for action in m.supported_actions:
+    if action == &quot;createCachedContent&quot;:
+      print(m.name)
+      break
+
+# Download file
+response = requests.get(
+    'https://storage.googleapis.com/generativeai-downloads/data/a11.txt')
+pathlib.Path('a11.txt').write_text(response.text)
+
+# Upload file
+document = client.files.upload(file='a11.txt')
+
+# Create cache
+model='gemini-1.5-flash-001'
+apollo_cache = client.caches.create(
+      model=model,
+      config={
+          'contents': [document],
+          'system_instruction': 'You are an expert at analyzing transcripts.',
+      },
+  )
+
+# Generate response
+response = client.models.generate_content(
+    model=model,
+    contents='Find a lighthearted moment from this transcript',
+    config=types.GenerateContentConfig(
+        cached_content=apollo_cache.name,
+    )
+)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+const filePath = path.join(media, &quot;a11.txt&quot;);
+const document = await ai.files.upload({
+  file: filePath,
+  config: { mimeType: &quot;text/plain&quot; },
+});
+console.log(&quot;Uploaded file name:&quot;, document.name);
+const modelName = &quot;gemini-1.5-flash&quot;;
+
+const contents = [\
+  createUserContent(createPartFromUri(document.uri, document.mimeType)),\
+];
+
+const cache = await ai.caches.create({
+  model: modelName,
+  config: {
+    contents: contents,
+    systemInstruction: &quot;You are an expert analyzing transcripts.&quot;,
+  },
+});
+console.log(&quot;Cache created:&quot;, cache);
+
+const response = await ai.models.generateContent({
+  model: modelName,
+  contents: &quot;Please summarize this transcript&quot;,
+  config: { cachedContent: cache.name },
+});
+console.log(&quot;Response text:&quot;, response.text);
+
+</code></pre>
+<h2>Count tokens</h2>
+<p>Count the number of tokens in a request.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import google.generativeai as genai
+
+model = genai.GenerativeModel('gemini-1.5-flash')
+response = model.count_tokens(
+    'The quick brown fox jumps over the lazy dog.')
+
+</code></pre>
+<pre><code> import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+ const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY+);
+ const model = genAI.getGenerativeModel({
+   model: &quot;gemini-1.5-flash&quot;,
+ });
+
+ // Count tokens in a prompt without calling text generation.
+ const countResult = await model.countTokens(
+   &quot;The quick brown fox jumps over the lazy dog.&quot;,
+ );
+
+ console.log(countResult.totalTokens); // 11
+
+ const generateResult = await model.generateContent(
+   &quot;The quick brown fox jumps over the lazy dog.&quot;,
+ );
+
+ // On the response for `generateContent`, use `usageMetadata`
+ // to get separate input and output token counts
+ // (`promptTokenCount` and `candidatesTokenCount`, respectively),
+ // as well as the combined token count (`totalTokenCount`).
+ console.log(generateResult.response.usageMetadata);
+ // candidatesTokenCount and totalTokenCount depend on response, may vary
+ // { promptTokenCount: 11, candidatesTokenCount: 124, totalTokenCount: 135 }
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+
+client = genai.Client()
+
+response = client.models.count_tokens(
+    model='gemini-2.0-flash',
+    contents='The quick brown fox jumps over the lazy dog.',
+)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+const prompt = &quot;The quick brown fox jumps over the lazy dog.&quot;;
+const countTokensResponse = await ai.models.countTokens({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: prompt,
+});
+console.log(countTokensResponse.totalTokens);
+
+const generateResponse = await ai.models.generateContent({
+  model: &quot;gemini-2.0-flash&quot;,
+  contents: prompt,
+});
+console.log(generateResponse.usageMetadata);
+
+</code></pre>
+<h2>Generate images</h2>
+<p>Generate images:</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>#pip install https://github.com/google-gemini/generative-ai-python@imagen
+import google.generativeai as genai
+
+imagen = genai.ImageGenerationModel(
+    &quot;imagen-3.0-generate-001&quot;)
+gen_images = imagen.generate_images(
+    prompt=&quot;Robot holding a red skateboard&quot;,
+    number_of_images=1,
+    safety_filter_level=&quot;block_low_and_above&quot;,
+    person_generation=&quot;allow_adult&quot;,
+    aspect_ratio=&quot;3:4&quot;,
+)
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>from google import genai
+
+client = genai.Client()
+
+gen_images = client.models.generate_images(
+    model='imagen-3.0-generate-001',
+    prompt='Robot holding a red skateboard',
+    config=types.GenerateImagesConfig(
+        number_of_images= 1,
+        safety_filter_level= &quot;BLOCK_LOW_AND_ABOVE&quot;,
+        person_generation= &quot;ALLOW_ADULT&quot;,
+        aspect_ratio= &quot;3:4&quot;,
+    )
+)
+
+for n, image in enumerate(gen_images.generated_images):
+    pathlib.Path(f'{n}.png').write_bytes(
+        image.image.image_bytes)
+
+</code></pre>
+<h2>Embed content</h2>
+<p>Generate content embeddings.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>import google.generativeai as genai
+
+response = genai.embed_content(
+  model='models/text-embedding-004',
+  content='Hello world'
+)
+
+</code></pre>
+<pre><code>import { GoogleGenerativeAI } from &quot;@google/generative-ai&quot;;
+
+const genAI = new GoogleGenerativeAI(&quot;GOOGLE_API_KEY&quot;);
+const model = genAI.getGenerativeModel({
+  model: &quot;text-embedding-004&quot;,
+});
+
+const result = await model.embedContent(&quot;Hello world!&quot;);
+
+console.log(result.embedding);
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a><a href="https://ai.google.dev/gemini-api/docs/migrate#javascript">JavaScript</a>More</p>
+<pre><code>from google import genai
+
+client = genai.Client()
+
+response = client.models.embed_content(
+  model='text-embedding-004',
+  contents='Hello world',
+)
+
+</code></pre>
+<pre><code>import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: &quot;GOOGLE_API_KEY&quot; });
+const text = &quot;Hello World!&quot;;
+const result = await ai.models.embedContent({
+  model: &quot;text-embedding-004&quot;,
+  contents: text,
+  config: { outputDimensionality: 10 },
+});
+console.log(result.embeddings);
+
+</code></pre>
+<h2>Tune a Model</h2>
+<p>Create and use a tuned model.</p>
+<p>The new SDK simplifies tuning with <code>client.tunings.tune</code>, which launches the
+tuning job and polls until the job is complete.</p>
+<p><strong>Before</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>import google.generativeai as genai
+import random
+
+# create tuning model
+train_data = {}
+for i in range(1, 6):
+  key = f'input {i}'
+  value = f'output {i}'
+  train_data[key] = value
+
+name = f'generate-num-{random.randint(0,10000)}'
+operation = genai.create_tuned_model(
+    source_model='models/gemini-1.5-flash-001-tuning',
+    training_data=train_data,
+    id = name,
+    epoch_count = 5,
+    batch_size=4,
+    learning_rate=0.001,
+)
+# wait for tuning complete
+tuningProgress = operation.result()
+
+# generate content with the tuned model
+model = genai.GenerativeModel(model_name=f'tunedModels/{name}')
+response = model.generate_content('55')
+
+</code></pre>
+<p><strong>After</strong></p>
+<p><a href="https://ai.google.dev/gemini-api/docs/migrate#python">Python</a>More</p>
+<pre><code>from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+# Check which models are available for tuning.
+for m in client.models.list():
+  for action in m.supported_actions:
+    if action == &quot;createTunedModel&quot;:
+      print(m.name)
+      break
+
+# create tuning model
+training_dataset=types.TuningDataset(
+        examples=[\
+            types.TuningExample(\
+                text_input=f'input {i}',\
+                output=f'output {i}',\
+            )\
+            for i in range(5)\
+        ],
+    )
+tuning_job = client.tunings.tune(
+    base_model='models/gemini-1.5-flash-001-tuning',
+    training_dataset=training_dataset,
+    config=types.CreateTuningJobConfig(
+        epoch_count= 5,
+        batch_size=4,
+        learning_rate=0.001,
+        tuned_model_display_name=&quot;test tuned model&quot;
+    )
+)
+
+# generate content with the tuned model
+response = client.models.generate_content(
+    model=tuning_job.tuned_model.model,
+    contents='55',
+)
+
+</code></pre>
+<p>Was this helpful?</p>
+<p>Send feedback</p>
+<p>Except as otherwise noted, the content of this page is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>, and code samples are licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>. For details, see the <a href="https://developers.google.com/site-policies">Google Developers Site Policies</a>. Java is a registered trademark of Oracle and/or its affiliates.</p>
+<p>Last updated 2025-04-21 UTC.</p>
+
+</article>
+</body>
+</html>
