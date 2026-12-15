@@ -1,4 +1,4 @@
-<button onclick="history.back()">← Back</button>
+<a href="/">← Back to index</a>
 
 [Skip to main content](https://ai.google.dev/gemini-api/docs/migrate#main-content)
 

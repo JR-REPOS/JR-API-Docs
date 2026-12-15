@@ -1,4 +1,4 @@
-<button onclick="history.back()">← Back</button>
+<a href="/">← Back to index</a>
 
 # Accelerate discovery with Gemini for Research
 

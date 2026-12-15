@@ -1,4 +1,4 @@
-<button onclick="history.back()">← Back</button>
+<a href="/">← Back to index</a>
 
 [ข้ามไปที่เนื้อหาหลัก](https://ai.google.dev/gemini-api/docs/available-regions?hl=th#main-content)
 
